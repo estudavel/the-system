@@ -1,0 +1,40 @@
+# Migração para Vercel + Supabase
+
+## Estado
+
+Preparação em branch separada; não substituir a publicação atual até validar a nova hospedagem e importar os estudos do proprietário. Nenhum projeto externo ou banco de produção foi criado ainda. As conexões Vercel e Supabase foram solicitadas nesta conversa e aguardam autorização do proprietário.
+
+## Arquitetura
+
+- Next.js 16 na Vercel: configuração `vercel.json` existente, `next build`, saída `.next`.
+- Supabase Auth identifica a conta. O cliente usa somente URL e chave publicável; nunca uma chave administrativa.
+- `study_state` armazena o estado completo da versão 2 em JSONB, mantendo o modelo existente e relações do catálogo. Revisão e identificador de operação permitem detectar conflitos e repetir uma requisição sem duplicar recompensas.
+- RLS permite apenas leitura do proprietário. Escritas passam por função com `auth.uid()` e comparação da revisão. Escrita direta é negada.
+- A função grava somente na conta autenticada, sem aceitar identificador de proprietário enviado pelo cliente.
+- Sincronização verifica mudanças da conta a cada 15 segundos quando não há portal em andamento. Relógios ativos são locais; sessões concluídas são sincronizadas.
+- Cópias pendentes são separadas por conta. Conflitos exigem exportar/revisar a cópia local; não há mesclagem automática.
+
+## Configuração após as conexões
+
+1. Inspecionar organizações, projetos existentes e planos das contas conectadas. Reutilizar um projeto explicitamente destinado ao System; se não existir, criar um projeto dedicado após avaliar os limites disponíveis. Não ativar upgrades pagos silenciosamente.
+2. Aplicar `supabase/migrations/202609110001_study_state.sql` no projeto novo e testar autenticação, RLS e função no ambiente real. O teste local usa PostgreSQL via PGlite, com duas identidades simuladas; não substitui a validação no Supabase.
+3. Configurar a conta do proprietário com convite/login, desativar cadastro público e configurar o envio de e-mails de autenticação. O formulário oferece senha e link por e-mail apenas para contas existentes.
+4. Conectar o repositório privado `estudavel/the-system` à Vercel. Primeiro publicar a branch de migração em Preview. Node 22; comando `npm run build:vercel`; instalação `npm ci`. Usar Supabase de teste em previews de mudanças futuras, sem expor dados de produção.
+5. Adicionar `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Definir Site URL e Redirect URLs no Supabase para os endereços exatos aprovados, sem curingas amplos.
+6. Compilar na Vercel e verificar no desktop e celular: login, sessão, resumo, revisões, importação, logout, queda de conexão, reabertura com pendências e conflito entre dispositivos. Confirmar que uma conta não lê nem modifica outra.
+7. No navegador onde há estudos, exportar o backup em Configurações do endereço antigo. É uma operação no dispositivo do usuário: o servidor e o novo domínio não leem o localStorage antigo.
+8. Importar no portal novo: conferir contagens, confirmar importação, verificar sessões, XP, recalls e configurações. Não mesclar backups de dois dispositivos sem análise para evitar duplicação.
+9. Somente após validação, promover a versão da Vercel e definir main como branch de produção. Manter o endereço antigo disponível para recuperação, avisando que estudos posteriores feitos ali não são sincronizados.
+
+## Validação já executada
+
+- 43 testes existentes de regras de estudo aprovados.
+- Testes de importação e PostgreSQL: isolamento entre duas contas, rejeição de escrita direta, ausência de autenticação, conflito de revisão e repetição idempotente.
+- TypeScript validado durante a preparação.
+- Compilação Next.js local bloqueada pelo ambiente: `uv_resident_set_memory` / ENOENT, tanto Turbopack quanto webpack. Validar build real na Vercel antes de promover; não foi constatado sucesso de build ou publicação.
+
+## Operação e recuperação
+
+GitHub guarda o código; não guarda os estudos. Manter exportação JSON disponível e definir política de backup do banco compatível com o plano escolhido antes do corte definitivo. Não considerar histórico Git como backup do Supabase.
+
+Se a nova publicação falhar, o site antigo permanece disponível. Os estudos posteriores realizados na versão nova devem ser exportados dela antes de voltar; não existe sincronização reversa automática.

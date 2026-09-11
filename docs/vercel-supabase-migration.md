@@ -2,7 +2,7 @@
 
 ## Estado
 
-Preparação em branch separada; não substituir a publicação atual até validar a nova hospedagem e importar os estudos do proprietário. Nenhum projeto externo ou banco de produção foi criado ainda. As conexões Vercel e Supabase foram solicitadas nesta conversa e aguardam autorização do proprietário.
+Preparação em branch separada; não substituir a publicação atual até validar a nova hospedagem e importar os estudos do proprietário. Supabase criado em 2026-09-11: `rmzbbgwzemdmslqxfxwx` (the-system), região sa-east-1, organização estudavel's projects. Custo de criação consultado e confirmado: 0/mês. Migração `study_state` aplicada. RLS ativo; acesso anônimo e escrita direta bloqueados. Banco ainda sem estudos e sem usuários de autenticação. Vercel: projeto `system` (`prj_Y3jgvu3wbf2oCPB9k4WU7RpAGvid`), integração GitHub funcionando. A branch migration/vercel-supabase já gera previews automaticamente. Configuração pública do projeto Supabase vinculada no cliente; overrides de ambiente continuam disponíveis.
 
 ## Arquitetura
 
@@ -38,3 +38,11 @@ Preparação em branch separada; não substituir a publicação atual até valid
 GitHub guarda o código; não guarda os estudos. Manter exportação JSON disponível e definir política de backup do banco compatível com o plano escolhido antes do corte definitivo. Não considerar histórico Git como backup do Supabase.
 
 Se a nova publicação falhar, o site antigo permanece disponível. Os estudos posteriores realizados na versão nova devem ser exportados dela antes de voltar; não existe sincronização reversa automática.
+
+## Verificação da infraestrutura em 2026-09-11
+
+Build da migração na Vercel: compilação, TypeScript e geração estática concluídos com sucesso no commit `648779ebfd323c14d02666cb0a055695ef5dd542`, deployment `dpl_DZ1BfmaxrNeMBtRQpKY2WUFT7xKR`. Isso resolve a limitação do build local relatada acima.
+
+O advisor sinaliza a função SECURITY DEFINER executável por authenticated. Esse acesso é intencional: a função checa auth.uid(), não recebe owner_id do cliente, tem search_path vazio, bloqueia chamadas anônimas e compara revisão sob lock por proprietário. Manter revisão de segurança ao alterar esse código; não conceder escrita direta na tabela para remover o aviso.
+
+Próximo bloqueio: os conectores disponíveis não expõem operações de administração do Supabase Auth (usuários/configuração/SMTP/URLs). O proprietário precisa criar sua conta no painel Authentication → Users → Add user (e-mail/senha, confirmação apropriada) e configurar Site URL/Redirect URLs para o endereço definitivo antes de usar links por e-mail. Não inserir manualmente registros em auth.users por SQL e não colocar chaves administrativas no cliente. Não alterar a produção até autenticação, importação e sincronização entre dispositivos serem verificadas.

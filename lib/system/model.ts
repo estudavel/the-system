@@ -1,0 +1,88 @@
+import { z } from 'zod';
+export const today = () => localDay(new Date());
+export function localDay(d: Date) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+export function shiftDay(day: string, n: number) { const d = new Date(day+'T12:00:00'); d.setDate(d.getDate()+n); return localDay(d); }
+export const uid = () => crypto.randomUUID();
+const text = z.string().max(20000);
+const id = z.string().min(1).max(200);
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(s => localDay(new Date(s+'T12:00:00')) === s);
+const number = z.number().int().min(0).max(10000000);
+const stamp = z.string().datetime();
+export const preferencesSchema = z.object({theme:z.string(),fontFamily:z.enum(['system','modern','humanist','editorial','mono']),fontScale:z.enum(['small','normal','large']),density:z.enum(['comfortable','compact']),highContrast:z.boolean(),reducedMotion:z.boolean(),showGlow:z.boolean(),primary:z.string().regex(/^#[0-9a-fA-F]{6}$/),secondary:z.string().regex(/^#[0-9a-fA-F]{6}$/),background:z.string().regex(/^#[0-9a-fA-F]{6}$/),sidebarVisible:z.boolean().optional()});
+const subjectSchema=z.object({id,name:text,discipline:text,pillar:id,theory:z.boolean(),revisions:z.array(z.boolean()).length(5),notes:text,updatedAt:stamp,archived:z.boolean()});
+const batterySchema=z.object({id,subjectId:id,index:z.number().int().min(0).max(3),questions:number,hits:number}).refine(b=>b.hits<=b.questions);
+const entrySchema=z.object({id,kind:z.enum(['task','routine','knowledge','philosophy','plan','weekly','checklist']),title:text,body:text,date:day.nullable(),done:z.boolean(),createdAt:stamp});
+const reviewSchema=z.object({id,title:text,kind:z.enum(['subject','portal','flashcard','recall']),subjectId:id.nullable(),due:day.nullable(),done:z.boolean(),answer:text,completedAt:stamp.nullable(),microtopicId:id.nullable().optional(),stage:z.number().int().min(0).max(4).optional(),seriesId:id.optional()});
+const percent=z.number().finite().min(0).max(100).nullable();
+export const contestSubjectSchema=z.object({id,name:text,discipline:text,macrogroup:text,weight:z.number().finite().min(0).max(100).nullable(),macro:percent,incidence:percent,subjectId:id.nullable()});
+export const microtopicSchema=z.object({id,courseId:id,title:text,incidence:percent,done:z.boolean(),completedAt:stamp.nullable(),notes:text});
+export const sessionSummarySchema=z.object({minutes:z.number().finite().min(0).max(1440),durationEdited:z.boolean().default(false),activity:z.enum(['theory','questions','review','practice']),questions:number,hits:number,note:text,cycleComplete:z.boolean(),selections:z.array(z.object({microtopicId:id,status:z.enum(['ongoing','done']),due:day})),recalls:z.array(z.object({reviewId:id,attempt:text,revealed:z.boolean(),rating:z.enum(['hard','good','easy']),nextDue:day.nullable()}))}).refine(v=>v.hits<=v.questions,{message:'Acertos não podem superar as questões.'});
+export type SessionSummary=z.infer<typeof sessionSummarySchema>;
+export const focusSchema=z.object({id,courseId:id.nullable().optional(),reviewIds:z.array(id).optional(),phase:z.enum(['focus','summary']).optional(),summary:sessionSummarySchema.optional(),kind:z.enum(['free','portal','recall','cycle','reinforcement']),title:text,subtitle:text,subjectId:id.nullable(),microtopicId:id.nullable(),reviewId:id.nullable(),blockId:id.nullable(),startedAt:z.number().finite().min(0).nullable(),accumulatedMs:z.number().finite().min(0),lastSeenAt:z.number().finite().min(0),goalMinutes:z.number().min(1).max(180),notes:text,attempt:text,answerRevealed:z.boolean(),createdAt:stamp,recovered:z.boolean()});
+export const stateSchema=z.object({version:z.literal(2),catalogImports:z.array(z.string()).default([]),agentDeferrals:z.array(z.object({id:text,title:text,until:day})).default([]),agentChoice:z.object({id:text,date:day}).nullable().default(null),profile:z.object({name:z.string().min(1).max(80),hp:z.number().min(0).max(100),gold:z.number(),level:number,lastStudyDate:day.nullable(),lastDailyClaim:day.nullable(),createdDay:day,lastCheck:day,hpReason:text,lastRecoveryDate:day.nullable().optional(),levelFloor:number.optional()}),subjects:z.array(subjectSchema),batteries:z.array(batterySchema),reviews:z.array(reviewSchema),quests:z.array(z.object({date:day,steps:z.array(z.boolean()).length(6),claimed:z.boolean()})),cycleBlocks:z.array(z.object({id,number:z.number().int().min(1).max(20),subject:text,weight:z.number().positive(),relevance:z.number().min(0).max(100),done:z.boolean(),completedAt:stamp.nullable()})).length(20),sessions:z.array(z.object({id,courseId:id.nullable().optional(),activity:z.enum(['theory','questions','review','practice']).optional(),questions:number.optional(),hits:number.optional(),studied:z.array(z.object({microtopicId:id,title:text,status:z.enum(['ongoing','done'])})).optional(),subjectId:id.nullable(),title:text,date:day,minutes:z.number().finite().min(0).max(10000000),kind:z.enum(['study','questions','review','cycle','simulation','daily','portal','free-focus','recall','reinforcement']),seconds:z.number().finite().min(0).optional(),note:text.optional(),origin:z.enum(['manual','agent','focus','cycle','system']).optional(),microtopicId:id.nullable().optional(),focusId:id.optional(),completed:z.boolean().optional(),simulationId:id.optional(),blockId:id.optional(),startedAt:stamp.optional()}).refine(v=>(v.hits??0)<=(v.questions??0),{message:'Acertos da caçada inválidos.'})),simulations:z.array(z.object({id,title:text,questions:number,hits:number,minutes:z.number().finite().min(0).max(10000000),date:day}).refine(v=>v.hits<=v.questions)),errors:z.array(z.object({id,title:text,subject:text,answer:text,done:z.boolean(),date:day})),rewards:z.array(z.object({id,name:text,description:text,cost:number,icon:z.enum(['film','book','moon','gift','coffee','game']),active:z.boolean()})),purchases:z.array(z.object({id,rewardId:id,name:text,cost:number,createdAt:stamp})),pillars:z.array(z.object({id,name:text,description:text})).length(4),entries:z.array(entrySchema),feed:z.array(z.object({id,text,createdAt:stamp})),contestProfile:z.object({id,name:text}).default({id:'bb',name:'Banco do Brasil'}),contestSubjects:z.array(contestSubjectSchema).default([]),microtopics:z.array(microtopicSchema).default([]),recallHistory:z.array(z.object({id,reviewId:id,seriesId:id,title:text,stage:z.number().int().min(0).max(4),rating:z.enum(['hard','good','easy']),attempt:text,date:day,nextDue:day.nullable()})).default([]),activeFocus:focusSchema.nullable().default(null),preferences:preferencesSchema});
+export type State=z.infer<typeof stateSchema>;
+export type Subject=State['subjects'][number];
+export type Entry=State['entries'][number];
+export type Review=State['reviews'][number];
+export type Reward=State['rewards'][number];
+export type ContestSubject=State['contestSubjects'][number];
+export type Microtopic=State['microtopics'][number];
+export type ActiveFocus=NonNullable<State['activeFocus']>;
+export type StudySession=State['sessions'][number];
+export type Simulation=State['simulations'][number];
+export type StudyError=State['errors'][number];
+export const defaultPreferences:State['preferences']={theme:'shadow-monarch',fontFamily:'system',fontScale:'normal',density:'comfortable',highContrast:false,reducedMotion:false,showGlow:true,primary:'#38d8ec',secondary:'#9a78f7',background:'#080e1a',sidebarVisible:true};
+const cycleNames=['Informática','Vendas e negociação','Língua portuguesa','Matemática financeira','Conhecimentos bancários','Informática','Vendas e negociação','Matemática','Língua portuguesa','Conhecimentos bancários','Informática','Vendas e negociação','Matemática financeira','Língua portuguesa','Conhecimentos bancários','Informática','Vendas e negociação','Informática','Inglês','Atualidades do mercado financeiro'];
+export function initialState(date=today()): State {return {version:2,catalogImports:[],agentDeferrals:[],agentChoice:null,contestProfile:{id:'bb',name:'Banco do Brasil'},contestSubjects:[],microtopics:[],recallHistory:[],activeFocus:null,profile:{name:'the awakened',hp:100,gold:0,level:1,lastStudyDate:null,lastDailyClaim:null,createdDay:date,lastCheck:date,hpReason:'Nenhuma perda de HP. Mantenha a consistência.'},subjects:[],batteries:[],reviews:[],quests:[],sessions:[],simulations:[],errors:[],purchases:[],entries:[],feed:[],pillars:[{id:'knowledge',name:'Conhecimento',description:'Aprender, compreender e aplicar.'},{id:'consistency',name:'Consistência',description:'Construir uma rotina sustentável.'},{id:'body',name:'Corpo',description:'Energia e cuidado para continuar.'},{id:'mind',name:'Mente',description:'Clareza, propósito e equilíbrio.'}],cycleBlocks:cycleNames.map((subject,i)=>({id:`block-${i+1}`,number:i+1,subject,weight:i>=18?1:1.5,relevance:subject==='Informática'||subject==='Vendas e negociação'?22.5:subject==='Língua portuguesa'||subject==='Conhecimentos bancários'?15:i>=18?5:7.5,done:false,completedAt:null})),rewards:[{id:'film',name:'Assistir filme',description:'Uma pausa para entrar em outra história.',cost:2000,icon:'film',active:true},{id:'book',name:'Comprar livro',description:'Uma nova leitura para sua coleção.',cost:250,icon:'book',active:true},{id:'night',name:'Noite livre',description:'Descanse sem nada na lista.',cost:600,icon:'moon',active:true}],preferences:{...defaultPreferences}};}
+export function subjectStats(s:State,subject:Subject) {const rows=s.batteries.filter(b=>b.subjectId===subject.id);const questions=rows.reduce((n,b)=>n+b.questions,0)+s.sessions.filter(x=>x.subjectId===subject.id).reduce((n,x)=>n+(x.questions??0),0),hits=rows.reduce((n,b)=>n+b.hits,0)+s.sessions.filter(x=>x.subjectId===subject.id).reduce((n,x)=>n+(x.hits??0),0),accuracy=questions?hits/questions*100:0,revisions=subject.revisions.filter(Boolean).length;let status='aguardando despertar',tone='muted';const progressed=questions>0||subject.theory||revisions>0;
+if(revisions>=4&&accuracy>=90){status='ergam-se!';tone='purple';}else if(revisions>=4&&accuracy>=75){status='assassino';tone='blue';}else if(progressed&&accuracy<75){status='red intruder';tone='red';}else if(revisions>=2&&accuracy>=85){status='level up!';tone='cyan';}else if(revisions<2&&accuracy<80){status='o mais fraco';tone='muted';}else if(progressed){status='em evolução';tone='cyan';}
+return {questions,hits,accuracy,revisions,status,tone,gold:questions+hits*5,mastered:revisions>=4&&accuracy>=90};}
+export function stats(s:State){
+  const questions=s.batteries.reduce((n,b)=>n+b.questions,0)+s.simulations.reduce((n,b)=>n+b.questions,0)+s.sessions.reduce((n,x)=>n+(x.questions??0),0);
+  const hits=s.batteries.reduce((n,b)=>n+b.hits,0)+s.simulations.reduce((n,b)=>n+b.hits,0)+s.sessions.reduce((n,x)=>n+(x.hits??0),0);
+  const earned=questions+hits*5,spent=s.purchases.reduce((n,b)=>n+b.cost,0);
+  const mastery=s.subjects.filter(x=>subjectStats(s,x).accuracy>=90).length;
+  const seconds=s.sessions.reduce((n,x)=>n+(x.seconds??x.minutes*60),0),minutes=seconds/60;
+  const theories=s.subjects.filter(x=>x.theory).length;
+  const recalls=s.reviews.filter(x=>x.done).length;
+  const conquered=(s.microtopics??[]).filter(x=>x.done).length;
+  const claimed=s.quests.filter(x=>x.claimed).length;
+  const studyDays=new Set(s.sessions.map(x=>x.date)).size;
+  const xpParts={questions,precision:hits*2,theory:theories*25,recalls:recalls*20,focus:Math.floor(minutes),microtopics:conquered*50,mastery:mastery*100,quests:claimed*100,consistency:studyDays*15};
+  const xp=Object.values(xpParts).reduce((a,b)=>a+b,0);
+  const level=Math.max(1+mastery,1+Math.floor(xp/250),s.profile.levelFloor??1);
+  const nextLevelXp=level*250,levelProgress=Math.max(0,Math.min(100,(xp-(level-1)*250)/250*100));
+  const rank=level>=21?'S':level>=16?'A':level>=11?'B':level>=7?'C':level>=4?'D':'E';
+  return {questions,hits,accuracy:questions?hits/questions*100:0,earned,spent,gold:earned-spent,level,rank,mastery,seconds,minutes,theories,recalls,conquered,claimed,studyDays,xp,xpParts,nextLevelXp,levelProgress};
+}
+export function addFeed(s:State,message:string){s.feed.unshift({id:uid(),text:message,createdAt:new Date().toISOString()});s.feed=s.feed.slice(0,200);}
+export function recordStudy(s:State,title:string,kind:State['sessions'][number]['kind'],minutes=0,subjectId:string|null=null,extra:Partial<StudySession>={}){
+  const date=extra.date??today();
+  if(!Number.isFinite(minutes)||minutes<0)throw Error('Informe uma duração válida.');
+  s.sessions.push({id:uid(),subjectId,title,date,minutes,kind,seconds:minutes*60,note:'',origin:'manual',...extra});
+  s.profile.lastStudyDate=[...s.sessions.map(x=>x.date)].sort().at(-1)??null;
+  if(date===today()&&kind!=='daily'&&s.profile.lastRecoveryDate!==date){
+    const gain=Math.min(10,100-s.profile.hp);s.profile.hp+=gain;s.profile.lastRecoveryDate=date;
+    if(gain>0){s.profile.hpReason=`+${gain} HP pela primeira caçada real do dia. Próximo dia protegido.`;addFeed(s,s.profile.hpReason);}
+  }
+}
+export function reconcile(s:State,date=today()):State {if(s.profile.lastCheck>=date)return s;const days=new Set(s.sessions.map(x=>x.date)),claimed=new Set(s.quests.filter(x=>x.claimed).map(x=>x.date));let cursor=s.profile.lastCheck,missed=0,lastMiss='';for(let i=0;cursor<date&&i<366000;i++,cursor=shiftDay(cursor,1)){if(cursor<s.profile.createdDay)continue;if(!days.has(cursor)&&!claimed.has(cursor)&&!days.has(shiftDay(cursor,-1))){missed++;lastMiss=cursor;}}if(missed){const loss=Math.min(s.profile.hp,missed*20);s.profile.hp=Math.max(0,s.profile.hp-missed*20);s.profile.hpReason=`−${loss} HP: ${missed} dia(s) sem estudo registrado, missão concluída ou proteção. Última ausência: ${formatDate(lastMiss)}.`;addFeed(s,s.profile.hpReason);}s.profile.lastCheck=date;return s;}
+export function syncDerived(s:State){const t=stats(s);s.profile.gold=t.gold;s.profile.level=t.level;return s;}
+export function daily(s:State,date=today()){return s.quests.find(q=>q.date===date)??{date,steps:[false,false,false,false,false,false],claimed:false};}
+export function claimDaily(s:State){const q=daily(s);if(q.claimed||!q.steps.every(Boolean))throw Error('Conclua as seis etapas para resgatar a missão.');q.claimed=true;s.profile.hp=100;s.profile.lastDailyClaim=today();s.profile.hpReason='HP restaurado pela missão diária.';recordStudy(s,'Missão diária concluída','daily');addFeed(s,'Missão diária concluída. HP restaurado para 100.');}
+export function buyReward(s:State,id:string){const r=s.rewards.find(x=>x.id===id);if(!r||!r.active)throw Error('Recompensa indisponível.');if(s.profile.hp<30)throw Error('Penalty Zone ativa. Conclua a missão diária para liberar a loja.');if(stats(s).gold<r.cost)throw Error('Gold insuficiente para esta recompensa.');s.purchases.push({id:uid(),rewardId:id,name:r.name,cost:r.cost,createdAt:new Date().toISOString()});addFeed(s,`Recompensa resgatada: ${r.name}. −${r.cost} gold.`);}
+export function streak(s:State){const dates=new Set(s.sessions.map(x=>x.date));let d=today();if(!dates.has(d))d=shiftDay(d,-1);let n=0;while(dates.has(d)){n++;d=shiftDay(d,-1);}return n;}
+export function formatDate(s:string|null){return s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):'—';}
+export function pendingReviews(s:State){return s.reviews.filter(r=>!r.done&&r.due&&r.due<=today());}
+export function validateBackup(data:unknown){const s=stateSchema.parse(normalizeLegacy(data));const subjectIds=new Set(s.subjects.map(x=>x.id));if(s.batteries.some(b=>!subjectIds.has(b.subjectId)))throw Error('Backup contém baterias sem matéria.');const keys=s.batteries.map(b=>`${b.subjectId}:${b.index}`);if(new Set(keys).size!==keys.length)throw Error('Backup contém baterias duplicadas.');for(const list of [s.subjects,s.rewards,s.reviews,s.entries,s.errors,s.sessions,s.purchases,s.cycleBlocks,s.contestSubjects,s.microtopics,s.recallHistory])if(new Set(list.map(x=>x.id)).size!==list.length)throw Error('Backup contém identificadores duplicados.');if(new Set(s.quests.map(q=>q.date)).size!==s.quests.length||s.quests.some(q=>q.claimed&&!q.steps.every(Boolean)))throw Error('Backup contém missões inconsistentes.');if(new Set(s.cycleBlocks.map(b=>b.number)).size!==20)throw Error('Backup contém blocos duplicados.');if(s.reviews.some(r=>r.subjectId&&!subjectIds.has(r.subjectId)))throw Error('Backup contém revisão sem matéria válida.');const courseIds=new Set(s.contestSubjects.map(x=>x.id)),microIds=new Set(s.microtopics.map(x=>x.id));if(s.microtopics.some(x=>!courseIds.has(x.courseId)))throw Error('Backup contém microtema sem matéria de concurso.');if(s.reviews.some(x=>x.microtopicId&&!microIds.has(x.microtopicId)))throw Error('Backup contém recall sem microtema.');if(s.contestSubjects.some(x=>x.subjectId&&!subjectIds.has(x.subjectId)))throw Error('Backup contém vínculo de matéria inválido.');if(stats(s).gold<0)throw Error('Backup possui saldo inconsistente.');return syncDerived(reconcile(s));}
+
+/** Accept the previous complete schema while retaining strict validation of records. */
+export function normalizeLegacy(data:unknown):unknown{
+  if(!data||typeof data!=='object')return data;
+  const s=structuredClone(data) as Record<string,any>;
+  if(s.version!==1&&s.version!==2)return s;
+  if(s.version===1){s.profile={...s.profile,levelFloor:Math.max(1,Number(s.profile?.level)||1)};s.version=2;}
+  s.preferences={...defaultPreferences,...s.preferences};
+  return s;
+}
+export function recomputeStudyDates(s:State){s.profile.lastStudyDate=s.sessions.map(x=>x.date).sort().at(-1)??null;}

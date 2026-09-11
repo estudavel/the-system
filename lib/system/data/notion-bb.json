@@ -1,0 +1,4890 @@
+{
+  "importId": "notion-bb-31c3a740ffc58093982ac6ce293c9939-20260908",
+  "source": "Exportação Notion fornecida pelo usuário",
+  "courses": [
+    {
+      "id": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "name": "1 — COMPREENSÃO DE TEXTOS",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "name": "2 — ORTOGRAFIA OFICIAL",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "name": "3 — CLASSES E EMPREGO DE PALAVRAS",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "name": "4 — CRASE",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "name": "5 — SINTAXE DA ORAÇÃO E DO PERÍODO",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5813ea884cedbb551a963",
+      "name": "6 — PONTUAÇÃO",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5819c8b49f929b6db9203",
+      "name": "7 — CONCORDÂNCIA",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58135930fd45007d8c166",
+      "name": "8 — REGÊNCIA",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58169a841e080ecb1d3ac",
+      "name": "9 — COLOCAÇÃO PRONOMINAL",
+      "discipline": "Língua portuguesa",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "name": "1 — NÚMEROS E CONTAGEM",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5815795acee7100ab86b5",
+      "name": "2 — SISTEMA LEGAL DE MEDIDAS",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581749371e48081eddcf0",
+      "name": "3 — RAZÕES, PROPORÇÕES E PORCENTAGENS",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "name": "4 — LÓGICA PROPOSICIONAL",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58151a327d0507405eafc",
+      "name": "5 — CONJUNTOS",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "name": "6 — RELAÇÕES, FUNÇÕES E TIPOS DE FUNÇÕES",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58189aed0c8eae2cdf884",
+      "name": "7 — MATRIZES",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58175a6c3f08f77fcd293",
+      "name": "8 — DETERMINANTES",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58162b579dd0f14f55985",
+      "name": "9 — SISTEMAS LINEARES",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581c7b8bde5e6c4e7ab02",
+      "name": "10 — SEQUÊNCIAS",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.0,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "name": "11 — PROGRESSÕES",
+      "discipline": "Matemática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 3.0,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "name": "COMPREENSÃO DE TEXTOS",
+      "discipline": "Língua inglesa",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ffa06cd461374740a6",
+      "name": "VOCABULÁRIO FUNDAMENTAL",
+      "discipline": "Língua inglesa",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "name": "ASPECTOS GRAMATICAIS BÁSICOS",
+      "discipline": "Língua inglesa",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "name": "1 — CONCEITOS GERAIS",
+      "discipline": "Matemática financeira",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "name": "2 — JUROS SIMPLES",
+      "discipline": "Matemática financeira",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 14.0,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "name": "3 — JUROS COMPOSTOS",
+      "discipline": "Matemática financeira",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 24.0,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "name": "4 — SISTEMAS DE AMORTIZAÇÃO",
+      "discipline": "Matemática financeira",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 14.0,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "name": "1 — SISTEMA FINANCEIRO NACIONAL (SFN)",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 12.82,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581bdaca4f764a99fb119",
+      "name": "2 — MERCADO FINANCEIRO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 3.85,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "name": "3 — MOEDA E POLÍTICA MONETÁRIA",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 10.26,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5817c9e11e9a27283abf1",
+      "name": "4 — ORÇAMENTO PÚBLICO E DÍVIDA",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 3.21,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58110a0eed34072491999",
+      "name": "5 — PRODUTOS BANCÁRIOS",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 8.97,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "name": "6 — MERCADO DE CAPITAIS",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 8.97,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581a69828f2f308374850",
+      "name": "7 — MERCADO DE CÂMBIO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 25.64,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ea8d60d440aed64ec2",
+      "name": "8 — REGIMES CAMBIAIS",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 25.64,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "name": "9 e 10 — TAXAS DE CÂMBIO E COMÉRCIO EXTERIOR",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 25.64,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581f58b92f4815cd004c3",
+      "name": "11 — DIFERENCIAL DE JUROS E FLUXO DE CAPITAIS",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 25.64,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581efa3dceb21aa50624c",
+      "name": "12 — MERCADO INTERBANCÁRIO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.28,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "name": "13 — MERCADO BANCÁRIO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.28,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581128a9cc3d3a16eb033",
+      "name": "14 — TAXAS DE JUROS E CURVA DE JUROS",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "name": "15 — GARANTIAS DO SFN",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 5.13,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581028036fcc1d964347d",
+      "name": "16 — LAVAGEM DE DINHEIRO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 4.49,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581118633ebdcd1f30c12",
+      "name": "17 — AUTORREGULAÇÃO BANCÁRIA",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581c29f1ef74ee22b65a8",
+      "name": "18 — SIGILO BANCÁRIO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.28,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ab8ac5fba22ea76ece",
+      "name": "19 — LGPD",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 3.85,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "name": "20 — LEGISLAÇÃO ANTICORRUPÇÃO",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.92,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58110bdf5cd186c5e8ac7",
+      "name": "21 — SEGURANÇA CIBERNÉTICA",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 0.64,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581989758fea9ecffe872",
+      "name": "22 — ÉTICA APLICADA",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 5.13,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58103835dd83c072193f9",
+      "name": "23 — RESPONSABILIDADE SOCIOAMBIENTAL DO BB",
+      "discipline": "Conhecimentos bancários",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 15.0,
+      "incidence": 1.28,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "name": "1 — SISTEMAS OPERACIONAIS",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 9.92,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "name": "2 — MICROSOFT OFFICE 365",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.58,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "name": "3 — SEGURANÇA DA INFORMAÇÃO",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 11.45,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "name": "4 — PROTEÇÃO DE ESTAÇÕES DE TRABALHO",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.34,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "name": "5 — ORGANIZAÇÃO DE ARQUIVOS E PROGRAMAS",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 3.82,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "name": "6 — REDES DE COMPUTADORES",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 7.63,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "name": "7 — NAVEGADORES WEB",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 10.69,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5811caf72eccbe7383386",
+      "name": "8 — COMUNICAÇÃO DIGITAL",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 7.63,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "name": "9 — REDES SOCIAIS",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.58,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5816ebdc3ee84297dde86",
+      "name": "10 — SUPORTE À DECISÃO E BI",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.58,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58157967aee741a852fc9",
+      "name": "11 — ANÁLISE DE DADOS",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 6.87,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58195af58d420396c1b20",
+      "name": "12 — EDUCAÇÃO A DISTÂNCIA (EaD)",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 3.05,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5819f9748cd65bd319e2a",
+      "name": "13 — MULTIMÍDIA",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 3.82,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "name": "14 — FERRAMENTAS DE PRODUTIVIDADE REMOTA",
+      "discipline": "Informática",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 10.69,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5817bb82ce30a99e42120",
+      "name": "1 — ESTRATÉGIA EMPRESARIAL",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 7.06,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581469ac7cb1b8201fad3",
+      "name": "2 — SEGMENTAÇÃO DE MERCADO",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.71,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5813684f0cef08128d805",
+      "name": "3 — VALOR PERCEBIDO PELO CLIENTE",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.88,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581328addfe4196981f44",
+      "name": "4 — GESTÃO DA EXPERIÊNCIA DO CLIENTE (CX)",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.29,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581f19cc2d9dcd03c7aef",
+      "name": "5 — APRENDIZAGEM E SUSTENTABILIDADE ORGANIZACIONAL",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 3.53,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ed834de47291d094ab",
+      "name": "6 — CARACTERÍSTICAS DOS SERVIÇOS",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.12,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "name": "7 — GESTÃO DA QUALIDADE EM SERVIÇOS",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 14.71,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "name": "8 — TÉCNICAS DE VENDAS",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.29,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "name": "9 — MARKETING DIGITAL",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 11.76,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581508c63f85ef38c0564",
+      "name": "10 — ÉTICA EM VENDAS",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.71,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581079d61effc49a44877",
+      "name": "11 — QUALIDADE NO ATENDIMENTO",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 0.59,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581c7a627ca857c743426",
+      "name": "12 — CANAIS REMOTOS DE VENDAS",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 4.12,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581539048d222b94d7a77",
+      "name": "13 — COMPORTAMENTO DO CONSUMIDOR",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.88,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5810ab497cdc6a499fedf",
+      "name": "14 — POLÍTICA DE RELACIONAMENTO (Res. 4.949/2021)",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 7.06,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581cb8671d73864e03b6f",
+      "name": "15 — OUVIDORIA (Res. CMN 4.860/2020)",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 3.53,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581368a7ad356bcfa136b",
+      "name": "16 — LEI BRASILEIRA DE INCLUSÃO (Lei 13.146/2015)",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 5.29,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "name": "17 — CÓDIGO DE DEFESA DO CONSUMIDOR (Lei 8.078/1990)",
+      "discipline": "Vendas e negociação",
+      "macrogroup": "",
+      "weight": 1.5,
+      "macro": 22.5,
+      "incidence": 6.47,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581aab1f0e56ec33b3f28",
+      "name": "1 — BANCOS NA ERA DIGITAL",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581d98221f90bfc45c21c",
+      "name": "2 e 3 — INTERNET BANKING E MOBILE BANKING",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "name": "4 — OPEN BANKING / OPEN FINANCE",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581fbafc7d5af3f59f3f5",
+      "name": "5 — NOVOS MODELOS DE NEGÓCIOS",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5815a8a16f646155f9f5c",
+      "name": "6 — FINTECHS, STARTUPS E BIG TECHS",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581269269c5d7f9435e8c",
+      "name": "7 — SHADOW BANKING",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58187bcf4d4006c16cd84",
+      "name": "8 — FUNÇÕES DA MOEDA",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "name": "9 — DINHEIRO DIGITAL, BLOCKCHAIN E CRIPTOMOEDAS",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581dbaf65cf8b4dbc934e",
+      "name": "10 — MARKETPLACE",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581ec964efd518b73eda5",
+      "name": "11 — CORRESPONDENTES BANCÁRIOS",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc58141825edbc51af9fd82",
+      "name": "12 — ARRANJOS DE PAGAMENTO",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "name": "13 — PIX",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581fb8a34c859e0fdd77e",
+      "name": "14 — SEGMENTAÇÃO E INTERAÇÕES DIGITAIS",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    },
+    {
+      "id": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "name": "15 — TRANSFORMAÇÃO DIGITAL NO SFN",
+      "discipline": "Atualidades do mercado financeiro",
+      "macrogroup": "",
+      "weight": 1.0,
+      "macro": 5.0,
+      "incidence": null,
+      "subjectId": null
+    }
+  ],
+  "microtopics": [
+    {
+      "id": "notion-31c3a740ffc581c1b268f1ee356f704d",
+      "courseId": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "title": "Leitura e interpretação de textos de diferentes gêneros e tipologias",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581aab76fe8f2d2abeecc",
+      "courseId": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "title": "Identificação de tema, ideia principal e intenção do autor",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b09563d863b5d11f71",
+      "courseId": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "title": "Inferências, pressupostos e implícitos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ca9377f01a8e36631b",
+      "courseId": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "title": "Relações de sentido entre partes do texto (coesão e coerência)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815992bddaab1fad1055",
+      "courseId": "notion-31c3a740ffc581ae9088f9f41039ce31",
+      "title": "Variedades linguísticas e adequação ao contexto",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581aebe2dcc76a9f5ff61",
+      "courseId": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "title": "Uso correto de letras: c/s/ç/ss/sc/x/ch, g/j, etc.",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58197b700eaeaafd585a5",
+      "courseId": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "title": "Acentuação gráfica: regras gerais e casos especiais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a8bd99c3fafa162206",
+      "courseId": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "title": "Uso do hífen conforme o Acordo Ortográfico",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813cbfeae55296e9bb4c",
+      "courseId": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "title": "Emprego de maiúsculas e minúsculas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e08663c7635ce8b703",
+      "courseId": "notion-31c3a740ffc58196b5b3ea492ec6745b",
+      "title": "Divisão silábica",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58118ad7bff906eca30e9",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Substantivo: classificação e flexão (gênero, número e grau)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58117be21ec46eda12a5c",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Artigo: definido e indefinido",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581eda10ce3808ff30ff4",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Adjetivo: classificação, flexão e grau (comparativo e superlativo)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581838664fa16e2024956",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Numeral: classificação e emprego",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ac88cdc1983574f364",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Pronome: classificação e emprego (pessoal, possessivo, demonstrativo, relativo, indefinido, interrogativo)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f496bacd7cdcd4a1e1",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Verbo: conjugação, modos, tempos, vozes e formas nominais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58156bf7ede6fbdbe3112",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Verbos irregulares, defectivos e abundantes",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f3a90dcf6dbd057615",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Advérbio: classificação e grau",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817a93a9c44efb1276a4",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Preposição: emprego e locuções prepositivas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58154b3bbcfb0cabeb815",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Conjunção: coordenativas e subordinativas — tipos e sentidos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58164b26bfc42732d8fd0",
+      "courseId": "notion-31c3a740ffc58133a0b7f5292cdfa1ef",
+      "title": "Interjeição: classificação e emprego",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581149879ef7659c48318",
+      "courseId": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "title": "Regra geral: fusão da preposição 'a' com o artigo 'a(s)'",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816ea5ebc6e878b24075",
+      "courseId": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "title": "Casos obrigatórios de crase",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810ca249e07f106a49cf",
+      "courseId": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "title": "Casos proibidos de crase",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816e81c2cf5e0aab9aad",
+      "courseId": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "title": "Casos facultativos de crase",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814ea032fa7fb6253e55",
+      "courseId": "notion-31c3a740ffc58197ac9bc5fd8edc20b7",
+      "title": "Crase antes de pronomes e nomes próprios",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581aa8e90e5bd02767c07",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Termos essenciais: sujeito (tipos) e predicado (verbal, nominal, verbo-nominal)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c698a3c50d2bbd2bc3",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Termos integrantes: objeto direto, indireto, complemento nominal e agente da passiva",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814cb4fbeed3ae94cc15",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Termos acessórios: adjunto adnominal, adjunto adverbial, aposto e vocativo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bd86a8f76cf7ceefd1",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Período simples e composto por coordenação: tipos de orações coordenadas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58182af94ee44daf82600",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Período composto por subordinação: substantivas, adjetivas e adverbiais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58141821dc492d0944a19",
+      "courseId": "notion-31c3a740ffc581ec8021f562a9c73b18",
+      "title": "Orações reduzidas de infinitivo, gerúndio e particípio",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d8ad56f0082e8ebc92",
+      "courseId": "notion-31c3a740ffc5813ea884cedbb551a963",
+      "title": "Vírgula: usos obrigatórios e proibidos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58161baafcfe014acaf61",
+      "courseId": "notion-31c3a740ffc5813ea884cedbb551a963",
+      "title": "Ponto e vírgula, dois-pontos e ponto final",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58125b9a1df338621093e",
+      "courseId": "notion-31c3a740ffc5813ea884cedbb551a963",
+      "title": "Travessão, parênteses e aspas: usos e implicações semânticas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fd883ee0bb5c16bbca",
+      "courseId": "notion-31c3a740ffc5813ea884cedbb551a963",
+      "title": "Reticências e ponto de exclamação/interrogação",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58137993bd58a54d6a83f",
+      "courseId": "notion-31c3a740ffc5819c8b49f929b6db9203",
+      "title": "Concordância verbal: regras gerais e casos especiais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815592e1cb82d71302b2",
+      "courseId": "notion-31c3a740ffc5819c8b49f929b6db9203",
+      "title": "Concordância nominal: regras gerais e casos especiais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58179acc0f34e2c42efe5",
+      "courseId": "notion-31c3a740ffc58135930fd45007d8c166",
+      "title": "Regência verbal: verbos de uso frequente com e sem preposição",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e5b0c2c76d91942a86",
+      "courseId": "notion-31c3a740ffc58135930fd45007d8c166",
+      "title": "Regência nominal: nomes que exigem preposição",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d58d4ce8270bd077ce",
+      "courseId": "notion-31c3a740ffc58169a841e080ecb1d3ac",
+      "title": "Próclise: contextos de uso",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819d8757fe749401c5d1",
+      "courseId": "notion-31c3a740ffc58169a841e080ecb1d3ac",
+      "title": "Mesóclise: contextos de uso",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58113ac8bf52b6d31d592",
+      "courseId": "notion-31c3a740ffc58169a841e080ecb1d3ac",
+      "title": "Ênclise: contextos de uso",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e5a85fe2ed0d83e76d",
+      "courseId": "notion-31c3a740ffc58169a841e080ecb1d3ac",
+      "title": "Colocação em orações coordenadas e subordinadas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817cadc1f28e4d7183e8",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Números inteiros: operações, divisibilidade, MDC e MMC",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fb9c4fcb78637ea5cc",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Números racionais: frações, operações e representação decimal",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814c898fdd70fd59ad16",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Números reais: módulo, intervalos e operações",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581848934e999954e30e4",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Problemas de contagem: princípio multiplicativo e aditivo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58173b41efe4b807493a9",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Permutações, arranjos e combinações simples",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58195b62bd81653716d98",
+      "courseId": "notion-31c3a740ffc5818ab1f1c127faad750b",
+      "title": "Fatorial: definição e operações",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812c8924d8eb7ccd4698",
+      "courseId": "notion-31c3a740ffc5815795acee7100ab86b5",
+      "title": "Unidades de comprimento, área, volume e capacidade (SI)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e18a8bdad992b24b87",
+      "courseId": "notion-31c3a740ffc5815795acee7100ab86b5",
+      "title": "Conversão entre unidades do sistema métrico",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f0a9ddeadda306eafe",
+      "courseId": "notion-31c3a740ffc5815795acee7100ab86b5",
+      "title": "Unidades de massa e tempo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811d8666ceac229d538e",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Razão e proporção: definição e propriedades",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f394d9f4d68b468ce8",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Regra de três simples (direta e inversa)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58139a378ca76d010c733",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Divisão proporcional (direta e inversamente proporcional)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819780b1cfc2aa7d161a",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Porcentagem: cálculo de percentual, valor e base",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d8b851c84a5f21219a",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Regra de três composta",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58151aaebf7e2fd3967d7",
+      "courseId": "notion-31c3a740ffc581749371e48081eddcf0",
+      "title": "Aumentos e descontos percentuais simples e sucessivos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812bb505f56521573d75",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Proposições simples e compostas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58154b896ffe3e4a3e9e3",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Conectivos: conjunção (∧), disjunção (∨), condicional (→), bicondicional (↔)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58177aaa2ec266c47ba6f",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Negação de proposições e tabelas-verdade",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581109f53ce2a48c92988",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Tautologias, contradições e contingências",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812fbb57fa00e6ff0622",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Equivalências lógicas e contraposição",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812686acf6528af2552e",
+      "courseId": "notion-31c3a740ffc581b6af09daf2181e477f",
+      "title": "Quantificadores universal (∀) e existencial (∃)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e0ba74d8b87232792f",
+      "courseId": "notion-31c3a740ffc58151a327d0507405eafc",
+      "title": "Definição, pertinência e inclusão",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e8806bea81d9d5d362",
+      "courseId": "notion-31c3a740ffc58151a327d0507405eafc",
+      "title": "Operações: união, interseção, diferença e complementar",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581aca072e0fdf5d662a7",
+      "courseId": "notion-31c3a740ffc58151a327d0507405eafc",
+      "title": "Diagramas de Venn e problemas com conjuntos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a584f9e15355ce26c0",
+      "courseId": "notion-31c3a740ffc58151a327d0507405eafc",
+      "title": "Número de elementos: fórmula de inclusão-exclusão",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58109b3c1ca3e32602c9c",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Relações e funções: definição, domínio, imagem e contradomínio",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819c8fb2c1eb7e8c146e",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Funções injetoras, sobrejetoras e bijetoras",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58122aaaad4795907b2ab",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Função afim (linear): gráfico, coeficientes e raízes",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58141b8ece6833c13d9e8",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Função quadrática: vértice, raízes, Δ e gráfico (parábola)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a89beac8795fcb5cf5",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Variações de sinal e inequações do 1º e 2º grau",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581769eeee424e6cad998",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Função modular: definição, gráfico e equações",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a6a269dae410ec6934",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Função exponencial: definição, gráfico e propriedades",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b1b3d8ea601cecaf66",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Função logarítmica: definição, propriedades e mudança de base",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817d9e20c08fff9b4b57",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Equações e inequações exponenciais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581219f62db6a1f714970",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Equações e inequações logarítmicas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58155a9f0ceded378b3b7",
+      "courseId": "notion-31c3a740ffc581a88172def6e27cfa9f",
+      "title": "Definição e tipos (quadrada, nula, identidade, transposta)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bea062ecaa6572887d",
+      "courseId": "notion-31c3a740ffc58189aed0c8eae2cdf884",
+      "title": "Operações: adição, subtração e multiplicação por escalar",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581039a98e7d7c01d1a47",
+      "courseId": "notion-31c3a740ffc58189aed0c8eae2cdf884",
+      "title": "Multiplicação de matrizes: condições e cálculo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c08f5fe312de6aa299",
+      "courseId": "notion-31c3a740ffc58189aed0c8eae2cdf884",
+      "title": "Matriz inversa: definição e existência",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817b888ce29f61f8df90",
+      "courseId": "notion-31c3a740ffc58175a6c3f08f77fcd293",
+      "title": "Determinante de matrizes 1×1, 2×2 e 3×3",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581288d30c8520d23e931",
+      "courseId": "notion-31c3a740ffc58175a6c3f08f77fcd293",
+      "title": "Regra de Sarrus para matrizes 3×3",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817bae61cbf0b0d6106c",
+      "courseId": "notion-31c3a740ffc58175a6c3f08f77fcd293",
+      "title": "Propriedades dos determinantes",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e7ba25db7584f829c6",
+      "courseId": "notion-31c3a740ffc58175a6c3f08f77fcd293",
+      "title": "Cofatores e expansão de Laplace",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e8ad3fd3d9507f8a36",
+      "courseId": "notion-31c3a740ffc58162b579dd0f14f55985",
+      "title": "Representação matricial de sistemas lineares",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a8a5edfdc557bd40c9",
+      "courseId": "notion-31c3a740ffc58162b579dd0f14f55985",
+      "title": "Classificação: SPD, SPI e SI (regra de Rouché-Capelli)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58159955cd31fda8e22dd",
+      "courseId": "notion-31c3a740ffc58162b579dd0f14f55985",
+      "title": "Resolução por escalonamento (eliminação de Gauss)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ab9559e1728496e994",
+      "courseId": "notion-31c3a740ffc58162b579dd0f14f55985",
+      "title": "Regra de Cramer",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58138af29e90838ecf39c",
+      "courseId": "notion-31c3a740ffc581c7b8bde5e6c4e7ab02",
+      "title": "Sequências numéricas: definição e lei de formação",
+      "incidence": 1.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e59931fd79cfaf39d8",
+      "courseId": "notion-31c3a740ffc581c7b8bde5e6c4e7ab02",
+      "title": "Sequências recursivas e explícitas",
+      "incidence": 1.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f688e2fd42bfad70f6",
+      "courseId": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "title": "Progressão Aritmética (PA): termo geral, interpolação e soma",
+      "incidence": 3.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58140b81efc3a41dfc2b5",
+      "courseId": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "title": "Propriedades da PG e relação com a função exponencial",
+      "incidence": 3.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581efbb7bc655aa0ec1ce",
+      "courseId": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "title": "Propriedades da PA e relação com a função afim",
+      "incidence": 3.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b6a932cfaa827e30c4",
+      "courseId": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "title": "Progressão Geométrica (PG): termo geral, interpolação e soma finita",
+      "incidence": 3.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816a9a28c01e6222a831",
+      "courseId": "notion-31c3a740ffc581259559e5456a81a1b5",
+      "title": "PG infinita: soma com |q| < 1 (dízimas periódicas)",
+      "incidence": 3.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58163adc0fd1af82d5ee7",
+      "courseId": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "title": "Orações relativas (defining e non-defining)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ee80b4c58c6f29d366",
+      "courseId": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "title": "Compreensão global e detalhada de textos autênticos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d1b111c392505f60c1",
+      "courseId": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "title": "Identificação de ideia principal, tema e objetivo do autor",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813aa8e5e6cac4faa6f1",
+      "courseId": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "title": "Reconhecimento de estruturas gramaticais no contexto",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813289cadba6c2d5d263",
+      "courseId": "notion-31c3a740ffc5812e8156fdfd67e9c8ae",
+      "title": "Inferências e relações de sentido entre partes do texto",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cb8bc7d74f792d30cb",
+      "courseId": "notion-31c3a740ffc581ffa06cd461374740a6",
+      "title": "Vocabulário de uso frequente em textos gerais e de negócios",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f2990cc87e7ada16e3",
+      "courseId": "notion-31c3a740ffc581ffa06cd461374740a6",
+      "title": "Vocabulário financeiro e bancário básico em inglês",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581878d68e46a93ba86bc",
+      "courseId": "notion-31c3a740ffc581ffa06cd461374740a6",
+      "title": "Expressões idiomáticas e phrasal verbs comuns",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a48f47dc171eba4536",
+      "courseId": "notion-31c3a740ffc581ffa06cd461374740a6",
+      "title": "Inferência de significado pelo contexto",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a999ebc76617aa650f",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Tempos verbais: simple present, present continuous, simple past, past continuous",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581548e3dd1c13d60315b",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Tempos verbais: present perfect, past perfect, future (will/going to)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581168919c60137917d8f",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Modais: can, could, may, might, must, should, would",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581208673e3b1a9936ca2",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Voz passiva: formação e uso",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816f88b2ede28a1eeaea",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Pronomes, artigos e determiners",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58137bd66de9526a7cfd2",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Preposições de tempo, lugar e movimento",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b59ed1fb4522013560",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Conjunções e conectivos textuais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813eb5a5f00de6de4105",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Comparativos e superlativos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b78918dbf43e0bc133",
+      "courseId": "notion-31c3a740ffc5818aa6fef417c80e179b",
+      "title": "Orações condicionais (0, 1st, 2nd)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ca806ee078ab77b5ea",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Valor do dinheiro no tempo: por que R$1 hoje vale mais que R$1 amanhã",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e9822cc142e748d259",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Capital (principal), juros e montante: definições",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812582f5e063a45bcc1a",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Taxa de juros: nominal, efetiva, periódica e anual",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b3af41d82100ab506a",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Regimes de capitalização: simples e composto",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a6bcffddbf10b4b73d",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Fluxos de caixa: entradas, saídas e saldo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813fb2c7e03713d8fa7d",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Equivalência financeira: comparação de alternativas",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f08d16ddf5ff4cce2f",
+      "courseId": "notion-31c3a740ffc5810fa02ee58b229a6f62",
+      "title": "Diagrama de fluxo de caixa: construção e leitura",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58112ba4eef4d6438e34f",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Fórmula do montante: M = C(1 + i·t)",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a3a5caeb52a7ba3012",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Cálculo dos juros simples: J = C·i·t",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58173bcaada797c50b2d0",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Cálculo da taxa de juros (i)",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5818a9265d1669966a238",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Cálculo do principal (C)",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d8bb1fe4fba98cf369",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Cálculo do prazo (t)",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b39670d67ab21b7367",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Desconto simples: comercial e racional (por dentro e por fora)",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fa8120d0a5646d72ef",
+      "courseId": "notion-31c3a740ffc5818e9186fcba4f70f88d",
+      "title": "Taxas equivalentes em juros simples",
+      "incidence": 17.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58185b222ea3e134bd359",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Fórmula do montante: M = C(1 + i)ⁿ",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5818eb2a6f3c53dd418bc",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Cálculo dos juros compostos: J = M – C",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58105a177f66f57c372b1",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Cálculo da taxa de juros (i) usando logaritmos",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581db984ffc82fea97e01",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Cálculo do principal (C)",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819e9adcf9c3f29b846e",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Cálculo do prazo (n) usando logaritmos",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b0ba48f261c4d05d3e",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Taxas equivalentes em juros compostos",
+      "incidence": 30.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a78d8be26b3419b31b",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Desconto composto: por dentro e por fora",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fe8b2cdadd8f0e8827",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Taxa nominal × taxa efetiva: conversão",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581718570e49b6c1600ce",
+      "courseId": "notion-31c3a740ffc58137a681e4e32e0824ee",
+      "title": "Valor presente líquido (VPL) e valor futuro",
+      "incidence": 24.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5818ca56acd51eea844e7",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Conceito de amortização: principal, juros e prestação",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581058961c1f877946db5",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Tabela Price (SAF): prestações fixas, amortização crescente",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58155b9c3d09548c6d6c5",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Construção e leitura da tabela Price",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58116b53bc09266635718",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Sistema SAC: amortização constante, prestações decrescentes",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d0852afbcdfca4f6d4",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Construção e leitura da tabela SAC",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e59b21c13352606253",
+      "courseId": "notion-31c3a740ffc581639008ff7819cf44f3",
+      "title": "Comparação entre Price e SAC: saldo devedor e custo total",
+      "incidence": 14.0,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a1be06e8ba1a1c4e37",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "Estrutura do SFN: subsistema normativo e operativo",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c4908ce396bcf3f666",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "Instituições supervisoras: BACEN, CVM, SUSEP e Previc",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d8a86fc8a2e4c49507",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "Órgãos normativos: CMN, CNSP e CNPC",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d0968ce17a023c7dd2",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "Instituições executoras e operadoras: bancos, corretoras, distribuidoras",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58119ae38ea4e12b54cf2",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "Banco do Brasil: papel histórico e funções especiais",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581018511e25421a6e771",
+      "courseId": "notion-31c3a740ffc5815aa348d93f147c011a",
+      "title": "BNDES, CEF e demais instituições públicas",
+      "incidence": 12.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581baaff0d9a5b004d669",
+      "courseId": "notion-31c3a740ffc581bdaca4f764a99fb119",
+      "title": "Mercado monetário: liquidez, títulos de curto prazo e operações",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58185b978e20fcaf83d6a",
+      "courseId": "notion-31c3a740ffc581bdaca4f764a99fb119",
+      "title": "Mercado de crédito: empréstimos, financiamentos e leasing",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581758243d93ead00506d",
+      "courseId": "notion-31c3a740ffc581bdaca4f764a99fb119",
+      "title": "Mercado de capitais: ações, debêntures e bolsa de valores",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58147b9a5cfcca2f7b10e",
+      "courseId": "notion-31c3a740ffc581bdaca4f764a99fb119",
+      "title": "Mercado cambial: moedas estrangeiras, operações e agentes",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815288f2f1472f92569a",
+      "courseId": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "title": "Funções da moeda: meio de troca, reserva de valor e unidade de conta",
+      "incidence": 10.26,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c08b03c95c037648ab",
+      "courseId": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "title": "Políticas monetárias convencionais: compulsório, redesconto e open market",
+      "incidence": 10.26,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819e8fcfd2a82d5c5f8e",
+      "courseId": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "title": "Políticas não-convencionais: Quantitative Easing (QE)",
+      "incidence": 10.26,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581faaceec7655aec9544",
+      "courseId": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "title": "Taxa SELIC: definição, meta e operações compromissadas",
+      "incidence": 10.26,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58159baafd34a448f7cd2",
+      "courseId": "notion-31c3a740ffc581cebda9e4313fa22019",
+      "title": "Debate sobre depósitos remunerados dos bancos comerciais no BACEN",
+      "incidence": 10.26,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58155ab11d34ddbe845c2",
+      "courseId": "notion-31c3a740ffc5817c9e11e9a27283abf1",
+      "title": "Orçamento público: PPA, LDO e LOA",
+      "incidence": 3.21,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581eb92fef11805e41bca",
+      "courseId": "notion-31c3a740ffc5817c9e11e9a27283abf1",
+      "title": "Títulos do Tesouro Nacional: LTN, NTN-B, NTN-F, LFT — características",
+      "incidence": 3.21,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58148a30ec430b8e96d62",
+      "courseId": "notion-31c3a740ffc5817c9e11e9a27283abf1",
+      "title": "Tesouro Direto: funcionamento e público-alvo",
+      "incidence": 3.21,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a89249deedb7645735",
+      "courseId": "notion-31c3a740ffc5817c9e11e9a27283abf1",
+      "title": "Dívida pública interna e externa: conceitos e gestão",
+      "incidence": 3.21,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814dbb64d8e628642d01",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Cartões de crédito: funcionamento, limites, faturas e rotativo",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581579fd5f9dd770a1c35",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Cartões de débito: funcionamento e diferenças em relação ao crédito",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c28668e1941a5a0a3d",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Crédito Direto ao Consumidor (CDC): características e uso",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581908182da184cde6554",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Crédito rural: finalidades, modalidades e legislação básica",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58151acb4eb2792362bdf",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Capitalização: funcionamento, títulos e sorteios",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58117991de90c32d8e37d",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Caderneta de poupança: regras de remuneração e garantia do FGC",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815b98cdd07397cdddf5",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Previdência complementar: PGBL e VGBL — diferenças e tributação",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581518fd9e0641bc98475",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Consórcio: funcionamento, administradora e contemplação",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a7960fc2272eb893c5",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Investimentos: CDB, LCI, LCA, fundos de investimento — características básicas",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581039861f390eef19f2f",
+      "courseId": "notion-31c3a740ffc58110a0eed34072491999",
+      "title": "Seguros: vida, residencial, automóvel — conceitos básicos",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812c8fb7ec34792b4e91",
+      "courseId": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "title": "Ações: ordinárias e preferenciais, dividendos e JCP",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e0a13dc96c1b65f11d",
+      "courseId": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "title": "Debêntures e outros títulos de dívida corporativa",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58108ad35dcef56c193db",
+      "courseId": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "title": "IPO (Oferta Pública Inicial) e processo de emissão",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d1abe2ee1a7fc998cb",
+      "courseId": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "title": "Bolsa de valores (B3): funcionamento, índices (IBOVESPA) e operações",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58130812dc8f48dba4270",
+      "courseId": "notion-31c3a740ffc581f281a7d9328213e3ce",
+      "title": "Fundos de investimento: tipos, cotas, taxas e regulação",
+      "incidence": 8.97,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bfb791fb951c2a2325",
+      "courseId": "notion-31c3a740ffc581a69828f2f308374850",
+      "title": "Instituições autorizadas a operar câmbio pelo BACEN",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d796aed7f5b12b3bdc",
+      "courseId": "notion-31c3a740ffc581a69828f2f308374850",
+      "title": "Operações básicas: compra, venda, arbitragem e remessas",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810d8251d327bfb6816c",
+      "courseId": "notion-31c3a740ffc581a69828f2f308374850",
+      "title": "Câmbio comercial e câmbio turismo",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813e86bdc689e022a223",
+      "courseId": "notion-31c3a740ffc581a69828f2f308374850",
+      "title": "Contratos de câmbio: ACC, ACE e NDF",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58135bf51cf58d888ce05",
+      "courseId": "notion-31c3a740ffc581ea8d60d440aed64ec2",
+      "title": "Regime de câmbio fixo: mecanismos e reservas",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b493bbdc7d21f94ef9",
+      "courseId": "notion-31c3a740ffc581ea8d60d440aed64ec2",
+      "title": "Regime de câmbio flutuante (livre): formação pela oferta e demanda",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581259cbbee24609f097d",
+      "courseId": "notion-31c3a740ffc581ea8d60d440aed64ec2",
+      "title": "Histórico do câmbio brasileiro: Plano Real e câmbio flutuante (1999)",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58106bc07cba3d5b17ca6",
+      "courseId": "notion-31c3a740ffc581ea8d60d440aed64ec2",
+      "title": "Regimes intermediários: bandas cambiais, câmbio administrado",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e3a8edf98bc51940f0",
+      "courseId": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "title": "Taxa de câmbio nominal: definição e cotação (R$/US$)",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819da51bc5dc86ef2da7",
+      "courseId": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "title": "Taxa de câmbio real: deflacionamento e poder de compra",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58198817ed95b886c2173",
+      "courseId": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "title": "Impacto da desvalorização cambial sobre exportações e importações",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e7b534dd1cfea40bb9",
+      "courseId": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "title": "Impacto da apreciação cambial sobre a balança comercial",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813ea7a3d0e412368ea5",
+      "courseId": "notion-31c3a740ffc581e0860cdf3add312e87",
+      "title": "Paridade do Poder de Compra (PPC)",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c4b1f8e04d4d7d41d0",
+      "courseId": "notion-31c3a740ffc581f58b92f4815cd004c3",
+      "title": "Diferencial de juros interno e externo: conceito e efeito carry trade",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581caa548e86faca849d6",
+      "courseId": "notion-31c3a740ffc581f58b92f4815cd004c3",
+      "title": "Prêmios de risco: risco-país (EMBI+) e CDS",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815183acc3af257e21be",
+      "courseId": "notion-31c3a740ffc581f58b92f4815cd004c3",
+      "title": "Fluxo de capitais externos: IDE e investimento em carteira",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816f9b3ad8c2507066f1",
+      "courseId": "notion-31c3a740ffc581f58b92f4815cd004c3",
+      "title": "Impacto do fluxo de capitais sobre a taxa de câmbio",
+      "incidence": 25.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58111ae8fe088e869f0fc",
+      "courseId": "notion-31c3a740ffc581efa3dceb21aa50624c",
+      "title": "Operações no mercado interbancário: CDI e DI-over",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bdbc9af5ac1e85c3e4",
+      "courseId": "notion-31c3a740ffc581efa3dceb21aa50624c",
+      "title": "Taxa CDI: relação com a SELIC e uso como benchmark",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f98366f353a2166f85",
+      "courseId": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "title": "Operações compromissadas e mercado aberto (open market)",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5818ba4e8fd850359564d",
+      "courseId": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "title": "Operações de tesouraria: gestão de liquidez e ALM",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bd836ef5f27149cf9a",
+      "courseId": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "title": "Varejo bancário: segmentação de clientes e produtos",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815081edc4e5ea8dd119",
+      "courseId": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "title": "Recuperação de crédito: estágios, provisões (PCLD) e write-off",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d1a97bf3cdb7b31092",
+      "courseId": "notion-31c3a740ffc581d9b1e9d2db2466e21e",
+      "title": "Gestão de riscos: crédito, mercado, liquidez e operacional",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812e904ecad946ab7fe5",
+      "courseId": "notion-31c3a740ffc581128a9cc3d3a16eb033",
+      "title": "Taxas de juros de curto prazo: SELIC, CDI e TJLP",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a78177d7564385916a",
+      "courseId": "notion-31c3a740ffc581128a9cc3d3a16eb033",
+      "title": "Curva de juros (yield curve): estrutura a termo da taxa de juros",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815891e1c2d792cc8934",
+      "courseId": "notion-31c3a740ffc581128a9cc3d3a16eb033",
+      "title": "Taxas nominais vs. reais: deflator (IPCA, IGP-M)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58142ac75f82213e89b45",
+      "courseId": "notion-31c3a740ffc581128a9cc3d3a16eb033",
+      "title": "Taxa real de juros: equação de Fisher",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812ebfaaf1f8e989fbe2",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Aval: conceito, responsabilidade e tipos",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58132af39d6d03dc3b3c4",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Fiança: conceito, benefícios e responsabilidade do fiador",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581dabf6ec1f8169a48a7",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Penhor mercantil: objeto, constituição e execução",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ddaf1cce92c6e8e7c6",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Alienação fiduciária: bem móvel e bem imóvel (lei 9.514/97)",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58149aafdcb051378a7a9",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Hipoteca: conceito, constituição e graus",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58118b0abd2a23c478805",
+      "courseId": "notion-31c3a740ffc581cb9965e93ebec433ec",
+      "title": "Fianças bancárias: uso em contratos e licitações",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d18b37e28d0a61b5aa",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "Fundo Garantidor de Créditos (FGC): cobertura e limites",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cb81dafdc723f57196",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "Conceito e etapas: colocação, ocultação e integração",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581df9617f733d2c5c512",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "Lei nº 9.613/1998 e suas alterações: crimes e obrigações",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810c9560e99e16de9e5b",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "Circular BACEN nº 3.978/2020: política de PLD/FT nas instituições financeiras",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c09ffcd6b657c9eeb7",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "Carta Circular nº 4.001/2020: operações e situações suspeitas",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58114869ac0c08ae9c8a0",
+      "courseId": "notion-31c3a740ffc581028036fcc1d964347d",
+      "title": "COAF: função, comunicações e análise de inteligência financeira",
+      "incidence": 4.49,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816fa49ae94a351eea2f",
+      "courseId": "notion-31c3a740ffc581118633ebdcd1f30c12",
+      "title": "FEBRABAN e o sistema de autorregulação bancária",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b7b675f895d4ba7904",
+      "courseId": "notion-31c3a740ffc581118633ebdcd1f30c12",
+      "title": "Normas de conduta e boas práticas no setor bancário",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581979e25f9cc568bad2d",
+      "courseId": "notion-31c3a740ffc581c29f1ef74ee22b65a8",
+      "title": "Lei Complementar nº 105/2001: conceito e proteção do sigilo",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a6a8fdecbb53d2ad51",
+      "courseId": "notion-31c3a740ffc581c29f1ef74ee22b65a8",
+      "title": "Exceções ao sigilo: autoridades fiscais, judiciais e CPI",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58151a684eaffb24c2ce9",
+      "courseId": "notion-31c3a740ffc581c29f1ef74ee22b65a8",
+      "title": "Compartilhamento de informações entre instituições financeiras",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581028470c2247e5a519d",
+      "courseId": "notion-31c3a740ffc581ab8ac5fba22ea76ece",
+      "title": "Lei nº 13.709/2018: princípios, bases legais e direitos dos titulares",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fa8785cb7f6b63e94b",
+      "courseId": "notion-31c3a740ffc581ab8ac5fba22ea76ece",
+      "title": "Dados pessoais e dados pessoais sensíveis: distinção",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813a9923dfdf3d77fa5f",
+      "courseId": "notion-31c3a740ffc581ab8ac5fba22ea76ece",
+      "title": "Tratamento de dados: coleta, armazenamento, uso e eliminação",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e7adc2cb7a31c8ac28",
+      "courseId": "notion-31c3a740ffc581ab8ac5fba22ea76ece",
+      "title": "ANPD: atribuições e papel regulatório",
+      "incidence": 3.85,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58167b417d0a77b13e070",
+      "courseId": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "title": "Impacto da LGPD no setor bancário e financeiro",
+      "incidence": 1.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58116b0f6f4fead195e7a",
+      "courseId": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "title": "Lei nº 12.846/2013 (Lei Anticorrupção): responsabilidade objetiva de pessoas jurídicas",
+      "incidence": 1.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ff8fa9dc449791eb92",
+      "courseId": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "title": "Atos lesivos à administração pública: tipos e sanções",
+      "incidence": 1.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581eb82e9ec10c2ae73a0",
+      "courseId": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "title": "Decreto nº 11.129/2022: programa de integridade e compliance",
+      "incidence": 1.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814dbcb9d8e4fe87ab31",
+      "courseId": "notion-31c3a740ffc5813eb0bfd9dfaea65fd9",
+      "title": "Acordos de leniência: conceito e requisitos",
+      "incidence": 1.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58155a192d28f3ce60235",
+      "courseId": "notion-31c3a740ffc58110bdf5cd186c5e8ac7",
+      "title": "Resolução CMN nº 4.893/2021: política de segurança cibernética nas IFs",
+      "incidence": 0.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581179fffcae129287f81",
+      "courseId": "notion-31c3a740ffc58110bdf5cd186c5e8ac7",
+      "title": "Requisitos mínimos: governança, gestão de riscos e incidentes",
+      "incidence": 0.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581938750f74eec05ea4f",
+      "courseId": "notion-31c3a740ffc58110bdf5cd186c5e8ac7",
+      "title": "Contratação de serviços de processamento e armazenamento em nuvem",
+      "incidence": 0.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581abbf23e878e3a38a51",
+      "courseId": "notion-31c3a740ffc58110bdf5cd186c5e8ac7",
+      "title": "Plano de ação e resposta a incidentes cibernéticos",
+      "incidence": 0.64,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814f8fe8f4d833627278",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Ética, moral, valores e virtudes: conceitos fundamentais",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d9961ec82e0575ba65",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Noções de ética empresarial e profissional",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cf9887f336fcd02ca2",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Gestão da ética nas empresas públicas e privadas",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58136b7e9ddd710d70849",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Código de Ética do Banco do Brasil: princípios e condutas esperadas",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811ca34cdf5359f453c5",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Conflito de interesses e sigilo profissional",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58105a32eea48bdc8156e",
+      "courseId": "notion-31c3a740ffc581989758fea9ecffe872",
+      "title": "Política de Responsabilidade Socioambiental do Banco do Brasil",
+      "incidence": 5.13,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581708647f23960373b5d",
+      "courseId": "notion-31c3a740ffc58103835dd83c072193f9",
+      "title": "Finanças sustentáveis: ESG e critérios socioambientais no crédito",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cc81f5eb24fdd7dfd9",
+      "courseId": "notion-31c3a740ffc58103835dd83c072193f9",
+      "title": "ODS (Objetivos de Desenvolvimento Sustentável) e agenda 2030",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58126a3a9ff2f7ddbb242",
+      "courseId": "notion-31c3a740ffc58103835dd83c072193f9",
+      "title": "Projetos sociais e ambientais do BB: Fundação BB e iniciativas",
+      "incidence": 1.28,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581699f04e6ea22d247ba",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Windows 10 (32/64 bits): área de trabalho, arquivos, pastas e atalhos",
+      "incidence": 9.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581faabe0f9a1c7712a39",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Windows 10: Painel de Controle, configurações e gerenciador de tarefas",
+      "incidence": 9.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58128a48fdbf4683ae5ff",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Windows 10: gerenciamento de usuários e permissões",
+      "incidence": 9.92,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58195a963ee250c81965e",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Linux SUSE SLES 15 SP2: conceitos básicos de ambiente Linux",
+      "incidence": 1.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d58c8fc6fb8acb6ca7",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Linux: permissões de arquivos (chmod, chown)",
+      "incidence": 1.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d687a5d60486ca53bf",
+      "courseId": "notion-31c3a740ffc5814ba81bfddff1468ba9",
+      "title": "Linux: navegação por terminal, comandos básicos (ls, cd, cp, mv, rm)",
+      "incidence": 1.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ecbc56ee67087baadf",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Word (O365): formatação de texto, parágrafos, estilos e temas",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817a9fb0f8ed9aaff5e4",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Word: tabelas, figuras, índices e mala direta",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f0808ee73136332aa2",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Word: revisão, controle de alterações e comentários",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58132b90dec910e354cb7",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Excel (O365): planilhas, células, fórmulas e funções básicas (SOMA, MÉDIA, SE, PROCV)",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b1bb93f38deb2a1a84",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Excel: filtros, classificação e validação de dados",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c98393cee2e722150f",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "Excel: gráficos, formatação condicional e tabelas dinâmicas",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581199e47ee841ea2e104",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "PowerPoint (O365): criação de slides, layouts, animações e transições",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811f91e0cf0e1b689d67",
+      "courseId": "notion-31c3a740ffc581e39c90d9d7df35eb2d",
+      "title": "PowerPoint: inserção de mídia, gráficos e apresentação em modo exibição",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810f91e5c42369ad0ac4",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Fundamentos: confidencialidade, integridade e disponibilidade (CID)",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58118bfaacce4ffb86444",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Conceitos: autenticação, autorização, não repúdio e auditoria",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581279987e853f157c261",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Criptografia: simétrica (AES), assimétrica (RSA) e hash (SHA)",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581908649f9fd4b8bf2aa",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Certificados digitais, assinatura digital e PKI (ICP-Brasil)",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ea8ca5ebf1d3dd61a0",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Mecanismos de segurança: firewall, IDS/IPS, VPN e proxy",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58122a1a1ef0d1bc7f93c",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Engenharia social: phishing, spear phishing, vishing e smishing",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e99092f5df7733b75d",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Malware: vírus, worms, trojans, ransomware, spyware e adware",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813bb7c1c68694da8ed3",
+      "courseId": "notion-31c3a740ffc58163a103f8bb7c29c8e3",
+      "title": "Política de segurança da informação: ISO 27001 e NIST",
+      "incidence": 11.45,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581308fb1ed6673a713a0",
+      "courseId": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "title": "Controle de dispositivos USB: bloqueio e auditoria",
+      "incidence": 5.34,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813d9f99ffaad1c22359",
+      "courseId": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "title": "Hardening: configurações seguras, desabilitação de serviços desnecessários",
+      "incidence": 5.34,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a0b5e9d8df63a305e3",
+      "courseId": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "title": "Antimalware: funcionamento, atualização de assinaturas e varredura",
+      "incidence": 5.34,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581559643ea7de51071e1",
+      "courseId": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "title": "Firewall pessoal (host-based): regras de entrada e saída",
+      "incidence": 5.34,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f799dbf9712bb80a83",
+      "courseId": "notion-31c3a740ffc581e1b041ecb5a8265376",
+      "title": "Atualizações de segurança (patches) e gerenciamento de vulnerabilidades",
+      "incidence": 5.34,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ccb880d754e3ffc437",
+      "courseId": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "title": "Conceitos de organização de informações: arquivos, pastas e diretórios",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814f914cdb61788d0cf9",
+      "courseId": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "title": "Tipos de arquivos: extensões comuns (.docx, .xlsx, .pdf, .exe, .zip)",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ecaab9f473b76a5fcd",
+      "courseId": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "title": "Compactação e descompactação de arquivos (ZIP, RAR)",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58147bea0cca2c3d311cb",
+      "courseId": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "title": "Gerenciamento de programas: instalação, atualização e desinstalação",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817aab01df60b1df781c",
+      "courseId": "notion-31c3a740ffc581869fa6f647e749f0e6",
+      "title": "Backup: tipos (completo, incremental, diferencial) e recuperação",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581999873d58f7c20a6c4",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "Conceitos básicos: LAN, WAN, MAN e topologias de rede",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813c9558c91cfa61e3d7",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "Protocolos: TCP/IP, HTTP/HTTPS, FTP, DNS, DHCP e SMTP",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58142a2feef8cff9e2762",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "Endereçamento IP: IPv4, IPv6, máscaras de sub-rede e NAT",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f8a2dfc7f745b1da70",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "Internet e intranet: conceitos, diferenças e uso corporativo",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c2b18dc53c61fa26e7",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "Wi-Fi: padrões (802.11), segurança (WPA2, WPA3) e configuração básica",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581de896ee3c77860070e",
+      "courseId": "notion-31c3a740ffc581199f12cd9a0a880a6c",
+      "title": "VPN: conceito, funcionamento e uso corporativo",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812f800fdd6bf8ca92e5",
+      "courseId": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "title": "Mozilla Firefox (versão 78 ESR): recursos, configurações e extensões",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819999c7ebe6abbc27b3",
+      "courseId": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "title": "Microsoft Edge (versão 91): recursos, configurações e extensões",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fab9e2e92e2149a03e",
+      "courseId": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "title": "Busca e pesquisa eficiente na Web: operadores de busca do Google",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58138ba1dc878ceb214d9",
+      "courseId": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "title": "Cookies, cache, histórico e modo privado/anônimo",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ae8c8fdae770eb5936",
+      "courseId": "notion-31c3a740ffc581b0af09c64980d6ff2b",
+      "title": "Segurança em navegadores: HTTPS, certificados e avisos de segurança",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581148addd90620d06633",
+      "courseId": "notion-31c3a740ffc5811caf72eccbe7383386",
+      "title": "Correio eletrônico: funcionamento, protocolo (SMTP, IMAP, POP3) e boas práticas",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f7a582f4887aee4884",
+      "courseId": "notion-31c3a740ffc5811caf72eccbe7383386",
+      "title": "Grupos de discussão, fóruns e wikis: conceito e uso",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815d8605dbcc6089f1c3",
+      "courseId": "notion-31c3a740ffc5811caf72eccbe7383386",
+      "title": "Etiqueta digital (netiqueta) e comunicação profissional por e-mail",
+      "incidence": 7.63,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816ea7b2fec785df6110",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "Twitter/X: funcionamento, tweets, retweets e listas",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e7b415ce3e4608e3c0",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "Facebook: perfis, páginas, grupos e privacidade",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b782e0caf06109dd4e",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "LinkedIn: perfil profissional, conexões e vagas",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819d9d03d8b361cadc86",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "WhatsApp: mensagens, grupos, listas de transmissão e uso corporativo",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810d9f01cf4ca5425612",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "YouTube: canais, playlists e configurações de privacidade",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815a91bdeb74ccef9d31",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "Instagram: feed, stories, reels e perfil profissional",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e8a38ddbc37a96599c",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "Telegram: bots, canais e grupos",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58171bc83c18d7d655f15",
+      "courseId": "notion-31c3a740ffc581ec9ea9ccba79316997",
+      "title": "Segurança e privacidade nas redes sociais",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d58ee2f179aa865d1a",
+      "courseId": "notion-31c3a740ffc5816ebdc3ee84297dde86",
+      "title": "Sistemas de suporte à decisão (DSS): conceito e componentes",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bab4f1de77debb646c",
+      "courseId": "notion-31c3a740ffc5816ebdc3ee84297dde86",
+      "title": "Inteligência de Negócio (BI): ETL, Data Warehouse e OLAP",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810fb53ed5b21d717462",
+      "courseId": "notion-31c3a740ffc5816ebdc3ee84297dde86",
+      "title": "Dashboards e relatórios gerenciais: KPIs e métricas",
+      "incidence": 4.58,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581feb8aaedba802de16f",
+      "courseId": "notion-31c3a740ffc58157967aee741a852fc9",
+      "title": "Fundamentos: dados estruturados, semiestruturados e não estruturados",
+      "incidence": 6.87,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811f8046c289bbf848a1",
+      "courseId": "notion-31c3a740ffc58157967aee741a852fc9",
+      "title": "Big Data: conceito, volume, velocidade e variedade (5 Vs)",
+      "incidence": 6.87,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ee9793f616e6e5732f",
+      "courseId": "notion-31c3a740ffc58157967aee741a852fc9",
+      "title": "Análise descritiva, diagnóstica, preditiva e prescritiva",
+      "incidence": 6.87,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58117aeddf411c1653205",
+      "courseId": "notion-31c3a740ffc58157967aee741a852fc9",
+      "title": "Noções de Machine Learning e Inteligência Artificial aplicados a negócios",
+      "incidence": 6.87,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f3a1d0c174342ace4d",
+      "courseId": "notion-31c3a740ffc58195af58d420396c1b20",
+      "title": "Conceitos de EaD: sincrona, assíncrona e blended learning",
+      "incidence": 3.05,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58155b17cf5ee116b6e83",
+      "courseId": "notion-31c3a740ffc58195af58d420396c1b20",
+      "title": "Plataformas LMS (Moodle, Teams): recursos e funcionalidades",
+      "incidence": 3.05,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581088ff9c69e56bc0584",
+      "courseId": "notion-31c3a740ffc58195af58d420396c1b20",
+      "title": "Formatos de áudio: MP3, WAV, AAC — reprodução e compressão",
+      "incidence": 3.05,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58109bda1d6dd557a0576",
+      "courseId": "notion-31c3a740ffc5819f9748cd65bd319e2a",
+      "title": "Formatos de vídeo: MP4, AVI, MKV — reprodução e streaming",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58149a665c5fee23e07b6",
+      "courseId": "notion-31c3a740ffc5819f9748cd65bd319e2a",
+      "title": "Ferramentas de reprodução e edição básica de multimídia",
+      "incidence": 3.82,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58151bdbdd33ce2da6588",
+      "courseId": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "title": "Microsoft Teams: reuniões, canais, chats e integração com Office",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581be8420d574ef4de924",
+      "courseId": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "title": "Cisco Webex: videoconferência, salas e segurança",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b580dfd0dbe2bb228d",
+      "courseId": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "title": "Google Hangout/Meet: reuniões e compartilhamento de tela",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5812ea804fa70f360cc78",
+      "courseId": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "title": "Google Drive: armazenamento, compartilhamento e edição colaborativa",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815ebb0cd6ad5f2d0267",
+      "courseId": "notion-31c3a740ffc5813db062e556fc2a92a8",
+      "title": "Skype: chamadas, videoconferência e compartilhamento de arquivos",
+      "incidence": 10.69,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5815a92b1c3263338cb3d",
+      "courseId": "notion-31c3a740ffc5817bb82ce30a99e42120",
+      "title": "Análise de mercado: macro e microambiente (PEST e 5 forças de Porter)",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581749f98ecac9b7b6162",
+      "courseId": "notion-31c3a740ffc5817bb82ce30a99e42120",
+      "title": "Forças competitivas de Porter: ameaças e estratégias genéricas",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a98849c460449df04c",
+      "courseId": "notion-31c3a740ffc5817bb82ce30a99e42120",
+      "title": "Imagem institucional: conceito e formação da reputação",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58196b43add0093d61e76",
+      "courseId": "notion-31c3a740ffc5817bb82ce30a99e42120",
+      "title": "Identidade corporativa e posicionamento de marca",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d5bf8fc6d1626a3a9e",
+      "courseId": "notion-31c3a740ffc581469ac7cb1b8201fad3",
+      "title": "Critérios de segmentação: geográfico, demográfico, psicográfico e comportamental",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a99511cf0ec05df4d9",
+      "courseId": "notion-31c3a740ffc581469ac7cb1b8201fad3",
+      "title": "Mercado-alvo e nicho de mercado",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b5aa90e81bfcea0de9",
+      "courseId": "notion-31c3a740ffc581469ac7cb1b8201fad3",
+      "title": "Personas e segmentação no contexto bancário",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cea640ffb036f33db8",
+      "courseId": "notion-31c3a740ffc5813684f0cef08128d805",
+      "title": "Conceito de valor para o cliente: benefícios × custos",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819db8b2f5d4ea41c9be",
+      "courseId": "notion-31c3a740ffc5813684f0cef08128d805",
+      "title": "Ações para aumentar o valor percebido: qualidade, conveniência e relacionamento",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f78563e4590b4337b7",
+      "courseId": "notion-31c3a740ffc5813684f0cef08128d805",
+      "title": "Proposta de valor: diferenciação e vantagem competitiva",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581848cedfe6421fa8639",
+      "courseId": "notion-31c3a740ffc581328addfe4196981f44",
+      "title": "Jornada do cliente (customer journey): mapeamento e pontos de contato",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581919427d8bd26fc99fa",
+      "courseId": "notion-31c3a740ffc581328addfe4196981f44",
+      "title": "Net Promoter Score (NPS): conceito, cálculo e uso",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581248926f3abceadb318",
+      "courseId": "notion-31c3a740ffc581328addfe4196981f44",
+      "title": "Customer success e customer experience: diferenças e aplicação",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581618db3fd7c88b1a4fa",
+      "courseId": "notion-31c3a740ffc581328addfe4196981f44",
+      "title": "Personalização e omnicanalidade (omnichannel)",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c8abc9dd4700b753b7",
+      "courseId": "notion-31c3a740ffc581f19cc2d9dcd03c7aef",
+      "title": "Organização que aprende (Peter Senge): cinco disciplinas",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816cbf04e45e393addcf",
+      "courseId": "notion-31c3a740ffc581f19cc2d9dcd03c7aef",
+      "title": "Gestão do conhecimento e aprendizagem contínua",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58162bfe8df89309f5ce3",
+      "courseId": "notion-31c3a740ffc581f19cc2d9dcd03c7aef",
+      "title": "Sustentabilidade organizacional: triple bottom line (ESG)",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58164b0f3e2e6b6f1c653",
+      "courseId": "notion-31c3a740ffc581ed834de47291d094ab",
+      "title": "Intangibilidade: serviços não podem ser tocados antes da compra",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814b85c1f952b2a0aafd",
+      "courseId": "notion-31c3a740ffc581ed834de47291d094ab",
+      "title": "Inseparabilidade: produção e consumo simultâneos",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b28495c7707bab1b6f",
+      "courseId": "notion-31c3a740ffc581ed834de47291d094ab",
+      "title": "Variabilidade (heterogeneidade): dificuldade de padronização",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e4967fd11a4e4e14b1",
+      "courseId": "notion-31c3a740ffc581ed834de47291d094ab",
+      "title": "Perecibilidade: serviços não podem ser estocados",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cfa2f0f4b2355d6ad9",
+      "courseId": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "title": "Modelo SERVQUAL: cinco dimensões da qualidade em serviços",
+      "incidence": 14.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810184aeebb5191af777",
+      "courseId": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "title": "GAPs de qualidade: identificação e redução",
+      "incidence": 14.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bebf24efd2e197639f",
+      "courseId": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "title": "Indicadores de qualidade no atendimento bancário",
+      "incidence": 14.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814dbd19e386ab598e08",
+      "courseId": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "title": "Melhoria contínua: Kaizen, Ciclo PDCA e Six Sigma",
+      "incidence": 14.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811f8d31c36a7f0e820c",
+      "courseId": "notion-31c3a740ffc581f2a750c2f8fa7976ee",
+      "title": "Pré-abordagem: pesquisa do cliente e planejamento da visita/contato",
+      "incidence": 14.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58175b6cbfabd909164c4",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Abordagem: abertura, rapport e identificação de necessidades",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c09144f921fc59b17b",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Apresentação e demonstração: benefícios e soluções",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f6b491d35f44f7a333",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Tratamento de objeções: técnicas e postura",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816e8ce2e89512c5c1d1",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Fechamento: técnicas de fechamento e sinais de compra",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bca065e6065e76528f",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Pós-vendas: fidelização, follow-up e upselling/cross-selling",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581449c2ac1e111acab49",
+      "courseId": "notion-31c3a740ffc5811e9f0bc5b6fb5a4bd4",
+      "title": "Venda consultiva vs. venda transacional",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5814796d7e0c25b39b6fc",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "Geração de leads: conceito, canais e qualificação (MQL e SQL)",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816cb29ac029efff6f0d",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "Copywriting: técnicas de escrita persuasiva (AIDA, PAS)",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c0958aee24a43b2cea",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "Gatilhos mentais: escassez, urgência, prova social, autoridade, reciprocidade",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581139476c52262eef5e9",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "Inbound marketing: atração, conversão, fechamento e encantamento",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b885ece680fbd34ae3",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "Funil de vendas: topo, meio e fundo (ToFu, MoFu, BoFu)",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581bcb2e5fafdf6f337af",
+      "courseId": "notion-31c3a740ffc5818fbe88ecbb48b51b7b",
+      "title": "SEO, SEM e marketing de conteúdo: conceitos básicos",
+      "incidence": 11.76,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a6b957c5abaf9c0a77",
+      "courseId": "notion-31c3a740ffc581508c63f85ef38c0564",
+      "title": "Princípios éticos na relação com o cliente e na venda de produtos financeiros",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813b8b4cdf8b7c3be7f0",
+      "courseId": "notion-31c3a740ffc581508c63f85ef38c0564",
+      "title": "Venda casada: conceito e proibição legal (CDC)",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58170b9a9f2a596773cfd",
+      "courseId": "notion-31c3a740ffc581508c63f85ef38c0564",
+      "title": "Transparência e adequação do produto ao perfil do cliente (suitability)",
+      "incidence": 4.71,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58115bc01ef4d71441fef",
+      "courseId": "notion-31c3a740ffc581079d61effc49a44877",
+      "title": "Padrões de qualidade no atendimento presencial e remoto",
+      "incidence": 0.59,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fd9a34d9d9f50f9383",
+      "courseId": "notion-31c3a740ffc581079d61effc49a44877",
+      "title": "Atendimento inclusivo: acessibilidade e respeito à diversidade",
+      "incidence": 0.59,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cc8c0debc876bcf955",
+      "courseId": "notion-31c3a740ffc581079d61effc49a44877",
+      "title": "Comunicação não violenta e empatia no atendimento",
+      "incidence": 0.59,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581649400f254850b4648",
+      "courseId": "notion-31c3a740ffc581079d61effc49a44877",
+      "title": "SLA (Service Level Agreement): conceito e metas de atendimento",
+      "incidence": 0.59,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58100a0bffd042af43288",
+      "courseId": "notion-31c3a740ffc581c7a627ca857c743426",
+      "title": "Internet banking e mobile banking: recursos de vendas digitais",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f5af2dd23cd90b28e9",
+      "courseId": "notion-31c3a740ffc581c7a627ca857c743426",
+      "title": "Atendimento por chat, WhatsApp e redes sociais",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58181aee7f56d05f98d87",
+      "courseId": "notion-31c3a740ffc581c7a627ca857c743426",
+      "title": "Call center e SAC: boas práticas e legislação",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581738812d0d1b7c1edb1",
+      "courseId": "notion-31c3a740ffc581c7a627ca857c743426",
+      "title": "Estratégia omnichannel: integração de canais físicos e digitais",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58110b740d5da5156d449",
+      "courseId": "notion-31c3a740ffc581c7a627ca857c743426",
+      "title": "Fatores que influenciam o comportamento: cultural, social, pessoal e psicológico",
+      "incidence": 4.12,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d4bc4ce6d7c0bf912a",
+      "courseId": "notion-31c3a740ffc581539048d222b94d7a77",
+      "title": "Processo de decisão de compra: 5 estágios",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581098fd8c1469389b610",
+      "courseId": "notion-31c3a740ffc581539048d222b94d7a77",
+      "title": "Comportamento do consumidor digital: pesquisa, comparação e avaliação",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811a8f60c43d5c625984",
+      "courseId": "notion-31c3a740ffc581539048d222b94d7a77",
+      "title": "Neuromarketing: emoção e decisão de compra",
+      "incidence": 5.88,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ab8536f705478d58dd",
+      "courseId": "notion-31c3a740ffc5810ab497cdc6a499fedf",
+      "title": "Resolução nº 4.949/2021: atendimento ao cliente nas IFs",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58164b61edf9a0846feeb",
+      "courseId": "notion-31c3a740ffc5810ab497cdc6a499fedf",
+      "title": "Canais de atendimento obrigatórios e prazos de resposta",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58194a0e0ca97c2e21639",
+      "courseId": "notion-31c3a740ffc5810ab497cdc6a499fedf",
+      "title": "Registro e tratamento de reclamações",
+      "incidence": 7.06,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58154a5bee722636f035e",
+      "courseId": "notion-31c3a740ffc581cb8671d73864e03b6f",
+      "title": "Resolução CMN nº 4.860/2020: constituição e funcionamento da ouvidoria",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ca95c0fc1f8ef980bf",
+      "courseId": "notion-31c3a740ffc581cb8671d73864e03b6f",
+      "title": "Atribuições da ouvidoria: última instância de resolução de conflitos",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a29798d2a0fb176189",
+      "courseId": "notion-31c3a740ffc581cb8671d73864e03b6f",
+      "title": "Prazo de resposta e relatório semestral da ouvidoria",
+      "incidence": 3.53,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581469336e20a3328178d",
+      "courseId": "notion-31c3a740ffc581368a7ad356bcfa136b",
+      "title": "Estatuto da Pessoa com Deficiência: princípios e direitos",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817ab448e7a8d5a26ff9",
+      "courseId": "notion-31c3a740ffc581368a7ad356bcfa136b",
+      "title": "Acessibilidade em serviços bancários: canais, agências e produtos",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581939ba2fc0c4ff0bd3e",
+      "courseId": "notion-31c3a740ffc581368a7ad356bcfa136b",
+      "title": "Atendimento prioritário e adequação do ambiente físico e digital",
+      "incidence": 5.29,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c7af86f2859b453106",
+      "courseId": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "title": "Direitos básicos do consumidor: informação, segurança e escolha",
+      "incidence": 6.47,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811c9674d3d1ee05faa8",
+      "courseId": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "title": "Responsabilidade pelo produto e serviço: vício e fato",
+      "incidence": 6.47,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581fb822cd64cb879a418",
+      "courseId": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "title": "Práticas comerciais abusivas e publicidade enganosa",
+      "incidence": 6.47,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813d8023cf9639c82495",
+      "courseId": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "title": "Prazo para reclamação: vícios aparentes (30/90 dias) e ocultos",
+      "incidence": 6.47,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cc9ddde17330d1e75e",
+      "courseId": "notion-31c3a740ffc581a1bef7f3317ad1907a",
+      "title": "SAC e prazos de resposta conforme o CDC",
+      "incidence": 6.47,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cbb9b3eea9f2ebe57f",
+      "courseId": "notion-31c3a740ffc581aab1f0e56ec33b3f28",
+      "title": "Transformação digital no setor bancário: drivers e desafios",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581899920d317a7f2f549",
+      "courseId": "notion-31c3a740ffc581aab1f0e56ec33b3f28",
+      "title": "Tendências: automação, IA, cloud computing e open finance",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581dda200c2a3e5054555",
+      "courseId": "notion-31c3a740ffc581aab1f0e56ec33b3f28",
+      "title": "Desafios: regulação, segurança cibernética e experiência do cliente",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58179a752fab6cc0f0c3a",
+      "courseId": "notion-31c3a740ffc581d98221f90bfc45c21c",
+      "title": "Internet banking: serviços disponíveis, segurança e autenticação",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810d916dfbfcc99b453a",
+      "courseId": "notion-31c3a740ffc581d98221f90bfc45c21c",
+      "title": "Mobile banking: aplicativos, funcionalidades e biometria",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581489e24e148ff93f352",
+      "courseId": "notion-31c3a740ffc581d98221f90bfc45c21c",
+      "title": "Adoção no Brasil: dados de uso e inclusão financeira digital",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581349241f3a1961fb59f",
+      "courseId": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "title": "Conceito de Open Banking: compartilhamento de dados com consentimento",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58128b645cb9abc7e38b2",
+      "courseId": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "title": "Open Finance: expansão para seguros, previdência e câmbio",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810cadfec71e27875c35",
+      "courseId": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "title": "Fases da implementação no Brasil (BACEN)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58152822ceee63d6dd394",
+      "courseId": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "title": "APIs abertas: interoperabilidade entre instituições financeiras",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c0be9de9e28313f427",
+      "courseId": "notion-31c3a740ffc581beb040da94dd9f3b6e",
+      "title": "Impactos para o consumidor e para a competição no setor",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b8a8e6cbbf42948450",
+      "courseId": "notion-31c3a740ffc581fbafc7d5af3f59f3f5",
+      "title": "Plataformas financeiras: marketplace e ecosistema digital",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d49048eed10e839827",
+      "courseId": "notion-31c3a740ffc581fbafc7d5af3f59f3f5",
+      "title": "Banking as a Service (BaaS) e Banking as a Platform (BaaP)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58170a924c90c7e5be32d",
+      "courseId": "notion-31c3a740ffc581fbafc7d5af3f59f3f5",
+      "title": "Embedded finance: serviços financeiros integrados a não-bancos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581e59baaebc479c5d593",
+      "courseId": "notion-31c3a740ffc581fbafc7d5af3f59f3f5",
+      "title": "Fintechs: definição, tipos (pagamentos, crédito, investimentos, seguros)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58162ab81d28d7a3fab5f",
+      "courseId": "notion-31c3a740ffc5815a8a16f646155f9f5c",
+      "title": "Startups financeiras: modelo de negócio e disrupção",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f9bfbbdb47c9f1adc6",
+      "courseId": "notion-31c3a740ffc5815a8a16f646155f9f5c",
+      "title": "Big Techs (Google, Amazon, Apple, Meta) no setor financeiro",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58189978bd4095688ccbb",
+      "courseId": "notion-31c3a740ffc5815a8a16f646155f9f5c",
+      "title": "Regulação de fintechs: SCD, SEP e IP no Brasil (Res. 4.656/2018)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816a86e2ce73353f03a6",
+      "courseId": "notion-31c3a740ffc5815a8a16f646155f9f5c",
+      "title": "Competição e colaboração entre bancos e fintechs (coopetição)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a8a9b1ec68f214d261",
+      "courseId": "notion-31c3a740ffc581269269c5d7f9435e8c",
+      "title": "Sistema de bancos-sombra: definição e riscos sistêmicos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581cabf34d4707a86e49e",
+      "courseId": "notion-31c3a740ffc581269269c5d7f9435e8c",
+      "title": "Regulação e supervisão do shadow banking no Brasil e no mundo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581028550d400f2585b1a",
+      "courseId": "notion-31c3a740ffc581269269c5d7f9435e8c",
+      "title": "Exemplos: fundos de hedge, securitização e SIVs",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581238ca8fb37826cf324",
+      "courseId": "notion-31c3a740ffc58187bcf4d4006c16cd84",
+      "title": "Meio de troca: facilita transações sem necessidade de escambo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581148253e8dd93f0d3dd",
+      "courseId": "notion-31c3a740ffc58187bcf4d4006c16cd84",
+      "title": "Reserva de valor: preservação do poder de compra ao longo do tempo",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581eba5d7f4dfd18b81ac",
+      "courseId": "notion-31c3a740ffc58187bcf4d4006c16cd84",
+      "title": "Unidade de conta: padrão de medida de valor de bens e serviços",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58134b86dd8a031dd9c24",
+      "courseId": "notion-31c3a740ffc58187bcf4d4006c16cd84",
+      "title": "Blockchain: tecnologia de ledger distribuído (DLT) e blocos encadeados",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5817a96f2f87404401232",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "Bitcoin: origem, funcionamento, mineração e halving",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58183a1a5c350a36be324",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "Ethereum e smart contracts: conceitos e aplicações",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58132bf75ce9038a5408f",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "Altcoins e stablecoins: principais exemplos e diferenças",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581b190eae69eeee836b8",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "DeFi (Finanças Descentralizadas): conceito e riscos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c4b376d04b57bf2726",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "NFT (Non-Fungible Tokens): conceito e mercado",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58194abd0fdd7f3c1ea77",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "CBDC (Moeda Digital de Banco Central): DREX no Brasil",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58183b258d3c8424e37b0",
+      "courseId": "notion-31c3a740ffc581b18df9c6f129f1939b",
+      "title": "Regulação de criptoativos no Brasil: Lei nº 14.478/2022",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581dabd00fac6d2e28d87",
+      "courseId": "notion-31c3a740ffc581dbaf65cf8b4dbc934e",
+      "title": "Marketplace financeiro: plataformas de comparação e contratação de produtos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5819db278f90def2de796",
+      "courseId": "notion-31c3a740ffc581dbaf65cf8b4dbc934e",
+      "title": "Marketplace bancário: oferta de produtos de terceiros em ambiente do banco",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5810d87e6e5305dbd73b8",
+      "courseId": "notion-31c3a740ffc581ec964efd518b73eda5",
+      "title": "Definição e regulação (Res. 3.954/2011 e atualizações)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581c6ae8cec9b35923a2b",
+      "courseId": "notion-31c3a740ffc581ec964efd518b73eda5",
+      "title": "Serviços prestados: abertura de contas, pagamentos e crédito",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5811faf39c8bbfa4bbdfb",
+      "courseId": "notion-31c3a740ffc581ec964efd518b73eda5",
+      "title": "Papel na inclusão financeira em municípios sem agências",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58147a590ed660a6ea918",
+      "courseId": "notion-31c3a740ffc58141825edbc51af9fd82",
+      "title": "Lei nº 12.865/2013: regulação dos arranjos e instituições de pagamento",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d7910ff60c3b10017e",
+      "courseId": "notion-31c3a740ffc58141825edbc51af9fd82",
+      "title": "Tipos de IPs: emissor de moeda eletrônica, de instrumentos de pagamento e credenciador",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f08ec7fe565f1cb665",
+      "courseId": "notion-31c3a740ffc58141825edbc51af9fd82",
+      "title": "Interoperabilidade e eficiência nos pagamentos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5816aaf98c21cda4c5ec5",
+      "courseId": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "title": "PIX: conceito, funcionamento e chaves (CPF, CNPJ, celular, e-mail, aleatória)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58131a3c4e6edb1379991",
+      "courseId": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "title": "Modalidades: transferência, QR Code estático e dinâmico, Pix Cobrança",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581a48001c5ebcb2c1422",
+      "courseId": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "title": "Pix Automático, Pix Parcelado e Pix Garantido: novas funcionalidades",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58198a823e90d0d8eb723",
+      "courseId": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "title": "Segurança: limites, bloqueio cautelar e MED (Mecanismo Especial de Devolução)",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581068bd0c14f05c92c07",
+      "courseId": "notion-31c3a740ffc5811989a3e038c9af0478",
+      "title": "Impacto do PIX: redução do uso de TED/DOC e inclusão financeira",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581aa9493c2381f13c9d6",
+      "courseId": "notion-31c3a740ffc581fb8a34c859e0fdd77e",
+      "title": "Segmentação digital de clientes: dados comportamentais e analytics",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5818abe77fd653b2884e1",
+      "courseId": "notion-31c3a740ffc581fb8a34c859e0fdd77e",
+      "title": "Hiper-personalização: ofertas e comunicações baseadas em dados",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc58189bd79ce8221997363",
+      "courseId": "notion-31c3a740ffc581fb8a34c859e0fdd77e",
+      "title": "Interações digitais: chatbots, assistentes virtuais e IA conversacional",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581ee89f1d1b5786e1fa5",
+      "courseId": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "title": "Agenda BC#: inclusão, competitividade, transparência e sustentabilidade",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581f8b2f8db0310172bb2",
+      "courseId": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "title": "PIX, Open Finance, DREX e Cadastro Positivo como pilares da transformação",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581d895bec4e8bf398905",
+      "courseId": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "title": "Impactos da transformação digital na estrutura dos bancos tradicionais",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc581daae8ddb0ff41f48c6",
+      "courseId": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "title": "Bancos digitais vs. bancos tradicionais: modelos de negócio e custos",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "notion-31c3a740ffc5813286dbf0426250a6b9",
+      "courseId": "notion-31c3a740ffc581e1919fe091df115d9e",
+      "title": "Inclusão financeira digital: desbancarizados e acesso a serviços",
+      "incidence": null,
+      "done": false,
+      "completedAt": null,
+      "notes": ""
+    }
+  ]
+}

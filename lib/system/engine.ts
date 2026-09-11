@@ -1,0 +1,114 @@
+import {type State,type ContestSubject,type Microtopic,type ActiveFocus,type Review,uid,today,shiftDay,recordStudy,addFeed,stats,subjectStats,streak} from './model.ts';
+
+export const recallIntervals=[1,3,7,14,30] as const;
+export type Rating='hard'|'good'|'easy';
+export type PortalRank='S'|'A'|'B'|'C'|'D';
+export type Recommendation={courseId?:string|null;reviewIds?:string[];id:string;kind:'recall'|'portal'|'cycle'|'reinforcement';title:string;subtitle:string;score:number;priority:number;rank:PortalRank;reason:string;subjectId:string|null;microtopicId:string|null;reviewId:string|null;blockId:string|null;group:number};
+export function portalRank(score:unknown):PortalRank {const n=typeof score==='number'&&Number.isFinite(score)?score:0;return n>=20?'S':n>=10?'A':n>=5?'B':n>=2?'C':'D';}
+export function calculatePriority(weight:unknown,macro:unknown,micro:unknown){
+  const read=(v:unknown,fallback:number,max:number)=>v===null||v===undefined||v===''?fallback:typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max?v:NaN;
+  const w=read(weight,1,100),ma=read(macro,0,100)/100,mi=read(micro,0,100)/100;
+  if(![w,ma,mi].every(Number.isFinite))return {score:0,calculated:0,floor:0,rank:'D' as PortalRank,valid:false};
+  const rounded=(n:number)=>Math.round(n*1e12)/1e12;
+  const calculated=rounded(w*ma*mi*1000),floor=rounded(w*ma*15),score=Math.max(calculated,floor);
+  return {score,calculated,floor,rank:portalRank(score),valid:true};
+}
+export function coursePriority(course:ContestSubject,micro?:Microtopic){return calculatePriority(course.weight,course.macro,micro?.incidence??course.incidence);}
+export function daysLate(due:string,date=today()){return Math.max(0,Math.round((Date.parse(date+'T12:00:00Z')-Date.parse(due+'T12:00:00Z'))/86400000));}
+export function recommendations(s:State,date=today()):Recommendation[]{
+  const queue:Recommendation[]=[];
+  for(const r of s.reviews.filter(x=>!x.done&&x.due&&x.due<=date)){
+    const micro=s.microtopics.find(x=>x.id===r.microtopicId),course=s.contestSubjects.find(x=>x.id===micro?.courseId);
+    const base=course?coursePriority(course,micro).score:1,late=daysLate(r.due!,date),multiplier=2+Math.min(late,30)/10;
+    queue.push({id:`review:${r.id}`,kind:'recall',title:r.title,subtitle:`R${(r.stage??0)+1} · ${course?.name??'Recuperação ativa'}`,score:base,priority:Math.max(1,base)*multiplier,rank:portalRank(base),reason:`${late?`${late} dia(s) de atraso`:'Recall previsto para hoje'}. Memória primeiro; multiplicador ${multiplier.toFixed(1)}×.`,subjectId:r.subjectId,microtopicId:r.microtopicId??null,reviewId:r.id,blockId:null,group:0});
+  }
+  for(const course of s.contestSubjects){
+    const all=s.microtopics.filter(m=>m.courseId===course.id),remaining=all.filter(m=>!m.done),factor=all.length?1+remaining.length/all.length:1;
+    for(const micro of remaining){
+      const base=coursePriority(course,micro),started=s.sessions.some(x=>x.microtopicId===micro.id&&(x.seconds??x.minutes*60)>0);
+      const rankGroup={S:1,A:2,B:3,C:4,D:5}[base.rank];
+      queue.push({id:`micro:${micro.id}`,kind:started?'reinforcement':'portal',title:micro.title,subtitle:course.name,score:base.score,priority:base.score*factor,rank:base.rank,reason:`${started?'Caçada anterior ainda incompleta. ':''}Score ${base.score.toFixed(2)} × incompletude ${factor.toFixed(2)}. ${remaining.length}/${all.length} microtemas pendentes. ${course.macro===null?'Defina a representatividade para refinar a prioridade.':''}`,subjectId:course.subjectId,microtopicId:micro.id,reviewId:null,blockId:null,group:started?7:rankGroup});
+    }
+  }
+  const blocks=[...s.cycleBlocks].filter(x=>!x.done).sort((a,b)=>b.weight-a.weight||a.number-b.number);
+  for(const b of blocks)queue.push({id:`cycle:${b.id}`,kind:'cycle',title:b.subject,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:b.weight,rank:'D',reason:`Peso ${b.weight.toFixed(2)}, relevância ${b.relevance.toFixed(1)}%. Desempate pela ordem do ciclo.`,subjectId:null,microtopicId:null,reviewId:null,blockId:b.id,group:6});
+  return queue.sort((a,b)=>a.group-b.group||b.priority-a.priority);
+}
+export function elapsedMs(f:ActiveFocus,now=Date.now()){return Math.max(0,f.accumulatedMs+(f.startedAt===null?0:Math.max(0,now-f.startedAt)));}
+export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=25){
+  if(s.activeFocus)throw Error('Retome ou finalize a caçada em andamento antes de abrir outra.');
+  s.activeFocus={id:uid(),courseId:item?.courseId??(item?.microtopicId?s.microtopics.find(m=>m.id===item.microtopicId)?.courseId:null)??null,reviewIds:item?.reviewIds??(item?.reviewId?[item.reviewId]:[]),kind:item?.kind??'free',title:item?.title??'Foco livre',subtitle:item?.subtitle??'Caçada pessoal',subjectId:item?.subjectId??null,microtopicId:item?.microtopicId??null,reviewId:item?.reviewId??null,blockId:item?.blockId??null,startedAt:now,accumulatedMs:0,lastSeenAt:now,goalMinutes:goal,notes:'',attempt:'',answerRevealed:false,createdAt:new Date(now).toISOString(),recovered:false};
+  const f=s.activeFocus;f.summary={minutes:0,durationEdited:false,activity:f.kind==='recall'?'review':'theory',questions:0,hits:0,note:'',cycleComplete:false,selections:[],recalls:(f.reviewIds??[]).map(id=>{const r=s.reviews.find(x=>x.id===id),stage=(r?.stage??0)+1;return {reviewId:id,attempt:'',revealed:false,rating:'good',nextDue:stage>4?null:shiftDay(today(),recallIntervals[stage])};})};
+}
+export function pauseFocus(s:State,now=Date.now()){if(!s.activeFocus)return;const f=s.activeFocus;f.accumulatedMs=elapsedMs(f,now);f.startedAt=null;f.lastSeenAt=now;}
+export function resumeFocus(s:State,now=Date.now()){if(!s.activeFocus)return;const f=s.activeFocus;if(f.startedAt!==null)return;f.startedAt=now;f.lastSeenAt=now;f.recovered=false;}
+export function recoverFocus(s:State){if(s.activeFocus){pauseFocus(s,s.activeFocus.lastSeenAt);s.activeFocus.recovered=true;}return s;}
+function markQuest(s:State,index:number){let q=s.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};s.quests.push(q);}if(!q.claimed)q.steps[index]=true;}
+export function scheduleFirstReview(s:State,micro:Microtopic){
+  const current=s.reviews.find(r=>r.microtopicId===micro.id&&!r.done);if(current)return current.due;
+  const course=s.contestSubjects.find(c=>c.id===micro.courseId),id=uid(),due=shiftDay(today(),1);
+  s.reviews.push({id,seriesId:id,title:micro.title,kind:'recall',subjectId:course?.subjectId??null,microtopicId:micro.id,due,done:false,answer:micro.notes,completedAt:null,stage:0});return due;
+}
+export function rateRecall(s:State,reviewId:string,rating:Rating,attempt:string,record=true){
+  const r=s.reviews.find(x=>x.id===reviewId);if(!r||r.done)throw Error('Este recall já foi concluído ou removido.');
+  if(!attempt.trim())throw Error('Registre sua tentativa de lembrar antes de classificar o recall.');
+  const stage=r.stage??0,seriesId=r.seriesId??r.id;
+  const nextStage=rating==='hard'?Math.max(0,stage-1):rating==='easy'?stage+2:stage+1;
+  const nextDue=nextStage>4?null:shiftDay(today(),recallIntervals[nextStage]);
+  r.done=true;r.completedAt=new Date().toISOString();
+  s.recallHistory.push({id:uid(),reviewId:r.id,seriesId,title:r.title,stage,rating,attempt:attempt.trim(),date:today(),nextDue});
+  if(r.subjectId){const sub=s.subjects.find(x=>x.id===r.subjectId);if(sub){sub.revisions[stage]=true;sub.updatedAt=new Date().toISOString();}}
+  if(nextDue)s.reviews.push({...r,id:uid(),seriesId,stage:nextStage,due:nextDue,done:false,completedAt:null});
+  if(record)recordStudy(s,r.title,'recall',0,r.subjectId,{origin:'agent',microtopicId:r.microtopicId??null,note:attempt});
+  markQuest(s,5);addFeed(s,`Recall ${rating==='hard'?'difícil':rating==='easy'?'fácil':'bom'}: ${r.title}. ${nextDue?`Próxima revisão: ${nextDue}.`:'Ciclo R1–R5 concluído.'}`);
+  return nextDue;
+}
+// Discard only the active draft; no study, reward, recall or completion is created.
+export function discardFocus(s:State){s.activeFocus=null;}
+export function finishFocus(s:State,complete:boolean,now=Date.now(),rating:Rating='good'){
+  const f=s.activeFocus;if(!f)throw Error('Nenhuma caçada em andamento.');
+  const seconds=Math.floor(elapsedMs(f,now)/1000);
+  if(complete&&seconds<60)throw Error('Estude por pelo menos 1 minuto antes de concluir o portal.');
+  if(complete&&f.kind==='recall'&&(!f.attempt.trim()||!f.answerRevealed))throw Error('Tente lembrar e consulte a resposta antes de classificar.');
+  if(s.sessions.some(x=>x.focusId===f.id))throw Error('Esta caçada já foi registrada.');
+  if(complete&&f.microtopicId&&!s.microtopics.some(x=>x.id===f.microtopicId))throw Error('O microtema foi removido. Salve o tempo sem concluir.');
+  if(complete&&f.reviewId&&!s.reviews.some(x=>x.id===f.reviewId&&!x.done))throw Error('O recall já foi concluído ou removido.');
+  if(complete&&f.blockId&&!s.cycleBlocks.some(x=>x.id===f.blockId))throw Error('O bloco não pertence mais ao ciclo atual. Salve o tempo sem concluir.');
+  let nextDue:string|null=null;
+  if(seconds>0)recordStudy(s,f.title,f.kind==='free'?'free-focus':f.kind==='portal'?'portal':f.kind==='reinforcement'?'reinforcement':f.kind==='recall'?'recall':'cycle',seconds/60,f.subjectId,{seconds,note:f.notes,origin:f.kind==='free'?'focus':'agent',microtopicId:f.microtopicId,focusId:f.id,completed:complete,startedAt:f.createdAt,...(f.blockId?{blockId:f.blockId}:{})});
+  if(complete&&f.microtopicId&&f.kind!=='recall'){
+    const micro=s.microtopics.find(x=>x.id===f.microtopicId);if(!micro)throw Error('O microtema foi removido. Salve a caçada sem concluir o portal.');
+    micro.done=true;micro.completedAt=new Date(now).toISOString();nextDue=scheduleFirstReview(s,micro);markQuest(s,1);
+  }
+  if(complete&&f.reviewId)nextDue=rateRecall(s,f.reviewId,rating,f.attempt,false);
+  if(complete&&f.blockId){const b=s.cycleBlocks.find(x=>x.id===f.blockId);if(b){b.done=true;b.completedAt=new Date(now).toISOString();}}
+  addFeed(s,`${complete?'Caçada concluída':'Caçada interrompida'}: ${f.title}. ${(seconds/60).toFixed(1)} min registrados.${nextDue?` Próximo recall: ${nextDue}.`:''}`);
+  s.activeFocus=null;
+  return {seconds,nextDue,completed:complete};
+}
+export function removeMicrotopic(s:State,id:string){
+  if(s.activeFocus?.microtopicId===id||s.activeFocus?.courseId===s.microtopics.find(m=>m.id===id)?.courseId&&s.activeFocus?.courseId)throw Error('Finalize a caçada ativa antes de remover este microtema.');
+  s.microtopics=s.microtopics.filter(x=>x.id!==id);s.reviews=s.reviews.filter(x=>x.microtopicId!==id||x.done).map(r=>r.microtopicId===id?{...r,microtopicId:null}:r);s.sessions=s.sessions.map(x=>x.microtopicId===id?{...x,microtopicId:null}:x);
+}
+export function removeCourse(s:State,id:string){if(s.activeFocus?.courseId===id)throw Error('Finalize a caçada ativa antes de remover este tema.');for(const m of s.microtopics.filter(x=>x.courseId===id))removeMicrotopic(s,m.id);s.contestSubjects=s.contestSubjects.filter(x=>x.id!==id);}
+export function attributes(s:State){const t=stats(s);return [
+  {name:'Inteligência',value:t.theories+t.conquered,unit:'teorias e microtemas',description:'Teorias marcadas + microtemas concluídos.',hasData:t.theories+t.conquered>0},
+  {name:'Força',value:t.questions,unit:'batalhas realizadas',description:'Questões resolvidas nas baterias e nos simulados.',hasData:t.questions>0},
+  {name:'Percepção',value:t.recalls,unit:'recalls concluídos',description:'Revisões concluídas no seu histórico.',hasData:t.recalls>0},
+  {name:'Vitalidade',value:s.profile.hp,unit:`HP · ${streak(s)} dias de corrente`,description:'HP atual e consistência de estudo.',hasData:s.sessions.length>0}
+];}
+const summons=[{level:1,name:'Sombra batedora',title:'O Desperto',color:'muted',icon:'scout'},{level:3,name:'Lobo de sombra',title:'Rastreador do conhecimento',color:'cyan',icon:'wolf'},{level:5,name:'Formiga de sombra',title:'Arquiteto da disciplina',color:'blue',icon:'ant'},{level:8,name:'Águia de sombra',title:'Olhar do caçador',color:'green',icon:'eagle'},{level:12,name:'Felino de sombra',title:'Predador de erros',color:'purple',icon:'cat'},{level:20,name:'Wyvern de sombra',title:'Monarca do estudo',color:'red',icon:'wyvern'}];
+export function progression(s:State){const t=stats(s),current=[...summons].reverse().find(x=>x.level<=t.level)!,next=summons.find(x=>x.level>t.level);return {...t,current,next};}
+export function achievements(s:State){const t=stats(s),completedCycle=s.cycleBlocks.filter(x=>x.done).length;const rows=[
+ ['despertar','Primeiro despertar','Registre uma caçada real.',s.sessions.filter(x=>x.kind!=='daily').length,1,'zap'],
+ ['teoria','Absorvedor de mana','Conclua a teoria de três matérias.',t.theories,3,'book'],
+ ['batalhas','Cem batalhas','Resolva cem questões.',t.questions,100,'swords'],
+ ['precisao','Olhar infalível','Acerte noventa questões.',t.hits,90,'target'],
+ ['recalls','Guardião da memória','Conclua dez recalls.',t.recalls,10,'brain'],
+ ['microtemas','Conquistador de portais','Conclua cinco microtemas.',t.conquered,5,'portal'],
+ ['corrente','Disciplina de aço','Estude por sete dias seguidos.',longestStreak(s),7,'shield'],
+ ['quests','Sete juramentos','Resgate sete quests diárias.',t.claimed,7,'check'],
+ ['maestria','Ergam-se!','Domine uma matéria: 90% e quatro revisões.',s.subjects.filter(x=>subjectStats(s,x).mastered).length,1,'crown'],
+ ['ciclo','Caminhante dos vinte','Conclua vinte blocos do ciclo.',Math.max(completedCycle,new Set(s.sessions.filter(x=>x.kind==='cycle'&&x.completed!==false).map(x=>x.blockId??x.id)).size),20,'cycle']
+ ] as const;return rows.map(([id,name,description,current,goal,icon])=>({id,name,description,current,goal,icon,unlocked:current>=goal,progress:Math.min(100,current/goal*100)}));}
+export function longestStreak(s:State){const dates=[...new Set(s.sessions.map(x=>x.date))].sort();let count=0,best=0,prev='';for(const d of dates){count=prev&&shiftDay(prev,1)===d?count+1:1;best=Math.max(best,count);prev=d;}return best;}

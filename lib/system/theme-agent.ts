@@ -1,0 +1,95 @@
+import {type State,type SessionSummary,sessionSummarySchema,recordStudy,today,shiftDay,uid,addFeed} from './model.ts';
+import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,recallIntervals,type Recommendation,type Rating} from './engine.ts';
+
+export function themeRecommendations(s:State,date=today(),includeDeferred=false):Recommendation[]{
+ const legacy=recommendations(s,date),queue:Recommendation[]=[],groups=new Map<string,Recommendation>();
+ for(const item of legacy.filter(x=>x.kind==='recall')){
+  const courseId=s.microtopics.find(m=>m.id===item.microtopicId)?.courseId,course=s.contestSubjects.find(c=>c.id===courseId),key=courseId??item.id;
+  const prior=groups.get(key);
+  if(prior){prior.reviewIds!.push(item.reviewId!);prior.priority=Math.max(prior.priority,item.priority);prior.reason=`${prior.reviewIds!.length} recalls devidos neste tema. Memória primeiro.`;}
+  else groups.set(key,{...item,id:`recall-theme:${key}`,courseId:courseId??null,title:course?.name??item.title,subtitle:course?.discipline??item.subtitle,microtopicId:null,reviewIds:[item.reviewId!],reason:'Recall devido. Revise os conteúdos deste tema antes de avançar.'});
+ }
+ queue.push(...groups.values());
+ for(const c of s.contestSubjects){
+  if(groups.has(c.id))continue;
+  const all=s.microtopics.filter(m=>m.courseId===c.id),pending=all.filter(m=>!m.done);if(all.length&&!pending.length)continue;
+  const p=coursePriority(c),base=p.score,factor=all.length?1+pending.length/all.length:1;
+  const sessions=s.sessions.filter(x=>x.courseId===c.id||all.some(m=>m.id===x.microtopicId)),last=sessions.map(x=>x.date).sort().at(-1);
+  const resume=sessions.length>0,rank=portalRank(base),group={S:1,A:2,B:3,C:4,D:5}[rank];
+  queue.push({id:`theme:${c.id}`,courseId:c.id,kind:resume?'reinforcement':'portal',title:c.name,subtitle:c.discipline,score:base,priority:base*factor*(resume?1.15:1),rank,reason:`Score ${base.toFixed(2)} × incompletude ${factor.toFixed(2)}${resume?' × retomada 1,15':''}. ${pending.length}/${all.length} microtemas pendentes.${last?` Última caçada: ${last}.`:''}`,subjectId:c.subjectId,microtopicId:null,reviewId:null,blockId:null,group});
+ }
+ queue.push(...legacy.filter(x=>x.kind==='cycle'));
+ const deferred=new Set((s.agentDeferrals??[]).filter(x=>x.until>date).map(x=>x.id));
+ const ordered=queue.filter(x=>includeDeferred||!deferred.has(x.id)).sort((a,b)=>a.group-b.group||b.priority-a.priority);
+ const choice=s.agentChoice?.date===date?ordered.find(x=>x.id===s.agentChoice?.id):undefined;
+ return choice?[{...choice,reason:`Escolhido por você para hoje. ${choice.reason}`},...ordered.filter(x=>x.id!==choice.id)]:ordered;
+}
+export function deferRecommendation(s:State,id:string,date=today()) {
+ if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de ajustar a fila.');
+ const row=themeRecommendations(s,date,true).find(x=>x.id===id);if(!row)throw Error('Esta sugestão não está mais disponível.');
+ s.agentDeferrals=[...(s.agentDeferrals??[]).filter(x=>x.id!==id&&x.until>date),{id,title:row.title,until:shiftDay(date,1)}];
+ if(s.agentChoice?.id===id)s.agentChoice=null;
+}
+export function restoreRecommendation(s:State,id:string) {s.agentDeferrals=(s.agentDeferrals??[]).filter(x=>x.id!==id);}
+export function chooseRecommendation(s:State,id:string,date=today()) {
+ if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de ajustar a fila.');
+ if(!themeRecommendations(s,date,true).some(x=>x.id===id))throw Error('Esta sugestão não está mais disponível.');
+ restoreRecommendation(s,id);s.agentChoice={id,date};
+}
+export function openStudiedSummary(s:State,item:Recommendation,now=Date.now()) {
+ startFocus(s,item,now);openSessionSummary(s,now);
+ s.activeFocus!.summary!.durationEdited=true;
+}
+export function nextRecallDate(stage:number,rating:Rating,date=today()){
+ const next=rating==='hard'?Math.max(0,stage-1):stage+(rating==='easy'?2:1);
+ return next>4?null:shiftDay(date,recallIntervals[next]);
+}
+export function openSessionSummary(s:State,now=Date.now()){
+ const f=s.activeFocus;if(!f)throw Error('Nenhuma caçada em andamento.');f.courseId??=s.microtopics.find(m=>m.id===f.microtopicId)?.courseId??null;pauseFocus(s,now);
+ const minutes=Math.floor(elapsedMs(f,now)/1000)/60;
+ if(!f.summary)f.summary={minutes,durationEdited:false,activity:f.kind==='recall'?'review':'theory',questions:0,hits:0,note:f.notes,cycleComplete:false,selections:[],recalls:(f.reviewIds??(f.reviewId?[f.reviewId]:[])).map(id=>{const r=s.reviews.find(x=>x.id===id);return {reviewId:id,attempt:id===f.reviewId?f.attempt:'',revealed:id===f.reviewId?f.answerRevealed:false,rating:'good',nextDue:nextRecallDate(r?.stage??0,'good')};})};
+ else {if(!f.summary.durationEdited)f.summary.minutes=minutes;f.summary.note=f.notes;}
+ f.phase='summary';
+}
+/** Atomic even outside the React store: validate and apply to a draft, then commit once. */
+export function saveSessionSummary(s:State){
+ const draft=structuredClone(s),f=draft.activeFocus;
+ if(!f?.summary||f.phase!=='summary')throw Error('Abra o resumo antes de salvar.');
+ const data=sessionSummarySchema.parse(f.summary),seconds=Math.round(data.minutes*60);
+ if(seconds<=0)throw Error('Informe uma duração maior que zero.');
+ if(draft.sessions.some(x=>x.focusId===f.id))throw Error('Esta caçada já foi salva.');
+ if(f.courseId&&!draft.contestSubjects.some(c=>c.id===f.courseId))throw Error('O tema foi removido.');
+ if(data.activity!=='questions'&&(data.questions||data.hits))throw Error('Selecione Questões para registrar os resultados.');
+ if(new Set(data.selections.map(x=>x.microtopicId)).size!==data.selections.length)throw Error('Microtema duplicado.');
+ const studied=data.selections.map(x=>{
+  const m=draft.microtopics.find(m=>m.id===x.microtopicId);
+  if(!m||m.courseId!==f.courseId)throw Error('Microtema não pertence ao tema da caçada.');
+  if(x.status==='done'&&x.due<today())throw Error('A próxima revisão não pode ficar no passado.');
+  return {...x,title:m.title};
+ });
+ const allowed=f.reviewIds??(f.reviewId?[f.reviewId]:[]),performed=data.recalls.filter(x=>x.revealed);
+ if(new Set(data.recalls.map(x=>x.reviewId)).size!==data.recalls.length)throw Error('Recall duplicado.');
+ for(const r of performed){
+  if(!allowed.includes(r.reviewId)||!draft.reviews.some(x=>x.id===r.reviewId&&!x.done))throw Error('Recall indisponível.');
+  if(!r.attempt.trim())throw Error('Escreva sua tentativa antes de concluir o recall.');
+  if(r.nextDue&&r.nextDue<today())throw Error('A próxima revisão não pode ficar no passado.');
+ }
+ const scheduled:{title:string;due:string|null}[]=[];
+ for(const item of studied){
+  const m=draft.microtopics.find(m=>m.id===item.microtopicId)!;
+  if(item.status==='done'&&!m.done){m.done=true;m.completedAt=new Date().toISOString();scheduleFirstReview(draft,m);const r=draft.reviews.find(r=>r.microtopicId===m.id&&!r.done)!;r.due=item.due;scheduled.push({title:m.title,due:r.due});}
+ }
+ for(const entry of performed){
+  const old=draft.reviews.find(r=>r.id===entry.reviewId)!,seriesId=old.seriesId??old.id;
+  const next=rateRecall(draft,old.id,entry.rating,entry.attempt,false);
+  if(next){const pending=draft.reviews.find(r=>r.seriesId===seriesId&&!r.done)!;pending.due=entry.nextDue??next;scheduled.push({title:old.title,due:pending.due});}
+  else scheduled.push({title:old.title,due:null});
+ }
+ if(data.cycleComplete&&f.blockId){const b=draft.cycleBlocks.find(x=>x.id===f.blockId);if(!b)throw Error('Bloco removido.');b.done=true;b.completedAt=new Date().toISOString();}
+ recordStudy(draft,f.title,f.kind==='free'?'free-focus':f.kind==='recall'?'recall':f.kind==='cycle'?'cycle':f.kind==='reinforcement'?'reinforcement':'portal',seconds/60,f.subjectId,{seconds,focusId:f.id,courseId:f.courseId??null,activity:data.activity,questions:data.questions,hits:data.hits,studied:studied.map(({microtopicId,title,status})=>({microtopicId,title,status})),note:data.note,origin:f.kind==='free'?'focus':'agent',completed:f.kind==='cycle'?data.cycleComplete:true,blockId:f.blockId??undefined});
+ if(studied.some(x=>x.status==='done')&&data.activity==='theory'){
+  let q=draft.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};draft.quests.push(q);}q.steps[1]=true;
+ }
+ draft.activeFocus=null;draft.agentChoice=null;addFeed(draft,`Caçada salva: ${f.title}. ${(seconds/60).toFixed(1)} min · ${studied.length} microtemas abordados.`);
+ Object.assign(s,draft);return {title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
+}

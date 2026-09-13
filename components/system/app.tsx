@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import {useEffect,useState,useRef,type ReactNode} from 'react';
 import {Hexagon,LayoutDashboard,Crosshair,Columns3,Repeat2,Swords,Workflow,BookOpen,Target,Layers,Compass,Orbit,CalendarDays,ClipboardCheck,BarChart3,NotebookPen,ListChecks,Crown,Gift,Settings as SettingsIcon,Trophy,ShieldAlert,Flame,Coins,Heart,Zap,Scan,CheckCheck,Plus,Play,Pause,RotateCcw,Timer,PanelLeftClose,Landmark,Radio,Radar} from 'lucide-react';
 import {SidebarProvider,Sidebar,SidebarHeader,SidebarContent,SidebarMenu,SidebarMenuItem,SidebarMenuButton,SidebarTrigger,useSidebar} from '@/components/ui/sidebar';
@@ -9,23 +10,39 @@ import {Toaster} from '@/components/ui/sonner';
 import {SystemProvider,useSystem} from '@/lib/system/store';
 import {type Subject,type Entry,type Review,type Reward,type Simulation,type StudyError,stats,daily,claimDaily,streak,formatDate,recordStudy,addFeed} from '@/lib/system/model';
 import {Dashboard,DailyMission,Evolution} from './dashboard';
-import {Training,SubjectForm,StudyForm,Cycle} from './training';
-import {Entries,EntryForm,entrySections,Reviews,ReviewForm,Simulations,SimulationForm,Errors,ErrorForm,Pillars} from './records';
-import {Shop,ShopPage,Settings,RewardForm} from './rewards-settings';
 import {Bar,Help,PageHeading} from './common';
-import {Contests} from './contests';
 import {AgentQueue,PortalFocus,RadarPage} from './command';
-import {GuildReport} from './guild';
 import {HunterHUD,SystemTopbar} from './hunter-hud';
 import {CloudSync,type CloudAccountProps,useAccount} from './cloud-sync';
 import {HunterEmblem} from './hunter-identity';
-import {AccountPage} from './account-page';
 import {SessionSavedDialog} from './session-saved';
 import type {SessionReceipt} from './session-summary';
 import {openStudiedSummary} from '@/lib/system/theme-agent';
 import {type VisitorIntent} from '@/lib/system/visitor';
 import {themeRecommendations} from '@/lib/system/theme-agent';
 import {startFocus,type Recommendation} from '@/lib/system/engine';
+import {entrySections} from './entry-sections';
+const Training=dynamic(()=>import('./training').then(m=>m.Training),{loading:SectionLoading});
+const SubjectForm=dynamic(()=>import('./training').then(m=>m.SubjectForm),{loading:SectionLoading});
+const StudyForm=dynamic(()=>import('./training').then(m=>m.StudyForm),{loading:SectionLoading});
+const Cycle=dynamic(()=>import('./training').then(m=>m.Cycle),{loading:SectionLoading});
+const Entries=dynamic(()=>import('./records').then(m=>m.Entries),{loading:SectionLoading});
+const EntryForm=dynamic(()=>import('./records').then(m=>m.EntryForm),{loading:SectionLoading});
+const Reviews=dynamic(()=>import('./records').then(m=>m.Reviews),{loading:SectionLoading});
+const ReviewForm=dynamic(()=>import('./records').then(m=>m.ReviewForm),{loading:SectionLoading});
+const Simulations=dynamic(()=>import('./records').then(m=>m.Simulations),{loading:SectionLoading});
+const SimulationForm=dynamic(()=>import('./records').then(m=>m.SimulationForm),{loading:SectionLoading});
+const Errors=dynamic(()=>import('./records').then(m=>m.Errors),{loading:SectionLoading});
+const ErrorForm=dynamic(()=>import('./records').then(m=>m.ErrorForm),{loading:SectionLoading});
+const Pillars=dynamic(()=>import('./records').then(m=>m.Pillars),{loading:SectionLoading});
+const Shop=dynamic(()=>import('./rewards-settings').then(m=>m.Shop),{loading:SectionLoading});
+const ShopPage=dynamic(()=>import('./rewards-settings').then(m=>m.ShopPage),{loading:SectionLoading});
+const Settings=dynamic(()=>import('./rewards-settings').then(m=>m.Settings),{loading:SectionLoading});
+const RewardForm=dynamic(()=>import('./rewards-settings').then(m=>m.RewardForm),{loading:SectionLoading});
+const Contests=dynamic(()=>import('./contests').then(m=>m.Contests),{loading:SectionLoading});
+const GuildReport=dynamic(()=>import('./guild').then(m=>m.GuildReport),{loading:SectionLoading});
+const AccountPage=dynamic(()=>import('./account-page').then(m=>m.AccountPage),{loading:SectionLoading});
+function SectionLoading(){return <div className="panel panel-padding" role="status">Carregando…</div>;}
 const navigation=[{label:'CENTRAL',items:[{id:'hub',label:'Hub central',icon:LayoutDashboard},{id:'agent',label:'Comando do Sistema',icon:Radio},{id:'today',label:'Quests de hoje',icon:Crosshair},{id:'pillars',label:'Quatro pilares',icon:Columns3},{id:'routines',label:'Rotinas do sistema',icon:Repeat2}]},{label:'TREINAMENTO',items:[{id:'contests',label:'Concursos e portais',icon:Landmark},{id:'training',label:'Campo de treinamento',icon:Swords},{id:'cycle',label:'Ciclo de estudos',icon:Workflow},{id:'knowledge',label:'Central de conhecimento',icon:BookOpen},{id:'simulations',label:'Dungeons / simulados',icon:Target},{id:'radar',label:'Radar do caçador',icon:Radar},{id:'reviews',label:'Fila de recalls',icon:Layers}]},{label:'ESTRATÉGIA',items:[{id:'philosophy',label:'Vida e filosofia',icon:Compass},{id:'portals',label:'Portais de reentrada',icon:Orbit},{id:'plans',label:'Calendário e planos',icon:CalendarDays},{id:'weekly',label:'Revisão da semana',icon:ClipboardCheck},{id:'metrics',label:'Métricas',icon:BarChart3},{id:'errors',label:'Caderno de erros',icon:NotebookPen}]},{label:'EVOLUÇÃO',items:[{id:'rank',label:'Checklist do rank',icon:ListChecks},{id:'skills',label:'Skills e conquistas',icon:Crown},{id:'shop',label:'Loja de loot',icon:Gift}]},{label:'SISTEMA',items:[{id:'settings',label:'Configurações',icon:SettingsIcon}]}];
 const ids=[...navigation.flatMap(g=>g.items.map(i=>i.id)),'account'];
 type Modal={type:'subject';subject?:Subject}|{type:'study'}|{type:'entry';kind:Entry['kind'];entry?:Entry}|{type:'review';kind?:Review['kind'];review?:Review}|{type:'simulation';simulation?:Simulation}|{type:'error';error?:StudyError}|{type:'reward';reward?:Reward}|null;
@@ -64,7 +81,7 @@ if(modal?.type==='review'){modalTitle=modal.review?'Editar revisão':'Nova revis
 if(modal?.type==='simulation'){modalTitle='Registrar simulado';modalDescription='Adicione o resultado de uma prova ou bloco cronometrado realizado.';modalBody=<SimulationForm onDone={close} simulation={modal.simulation}/>;}
 if(modal?.type==='error'){modalTitle='Novo erro para revisar';modalDescription='Capture a dificuldade e o aprendizado.';modalBody=<ErrorForm onDone={close} error={modal.error}/>;}
 if(modal?.type==='reward'){modalTitle=modal.reward?'Editar recompensa':'Nova recompensa';modalDescription='Escolha algo que faça seu esforço valer a pena.';modalBody=<RewardForm reward={modal.reward} onDone={close}/>;}
-return <><SideNav view={view} navigate={navigate}/><div className="main-shell"><SystemTopbar navigate={navigate} openFocus={()=>begin()}/><>{account?.problem&&view!=='account'&&<button className="account-sync-notice" onClick={()=>navigate('account')}>{account.status} · Ver minha conta</button>}</><>{visitor&&<div className="visitor-banner"><span><strong>Prévia do Sistema</strong><span>Dados fictícios. Explore à vontade; sua jornada começa ao entrar.</span></span><button className="btn secondary" onClick={requestAccess}>Começar minha jornada</button></div>}</><HunterHUD navigate={navigate} openShop={()=>setShop(true)}/>{storageError&&<div className="storage-error" role="alert">{storageError}<button className="text-link" onClick={()=>navigate('settings')}>Abrir configurações</button></div>}<main id="main-content" className="main-content">{!ready?<div aria-label="Carregando seus registros" className="loading-layout"><Skeleton className="h-16 w-60"/><Skeleton className="h-96 w-full"/></div>:content}</main></div><Dialog open={modal!==null} onOpenChange={v=>{if(!v)close();}}><DialogContent className={modal?.type==='subject'?'system-modal wide':'system-modal'}><DialogHeader><DialogTitle>{modalTitle}</DialogTitle><DialogDescription>{modalDescription}</DialogDescription></DialogHeader>{modalBody}</DialogContent></Dialog><Shop open={shop} onOpenChange={setShop} edit={editReward} confirm={confirm}/><PortalFocus open={focus} setOpen={setFocus} onSaved={setReceipt}/><SessionSavedDialog receipt={receipt} onClose={()=>setReceipt(null)} onReviews={()=>{setReceipt(null);navigate('reviews');}}/><AlertDialog open={confirmation!==null} onOpenChange={v=>{if(!v)setConfirmation(null);}}><AlertDialogContent className="system-modal"><AlertDialogHeader><AlertDialogTitle>{confirmation?.title}</AlertDialogTitle><AlertDialogDescription>{confirmation?.description}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={()=>{confirmation?.action();setConfirmation(null);}}>Confirmar</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog><Toaster position="bottom-right" theme="dark" richColors closeButton/></>;}
+return <><SideNav view={view} navigate={navigate}/><div className="main-shell"><SystemTopbar navigate={navigate} openFocus={()=>begin()}/><>{account?.problem&&view!=='account'&&<button className="account-sync-notice" onClick={()=>navigate('account')}>{account.status} · Ver minha conta</button>}</><>{visitor&&<div className="visitor-banner"><span><strong>Prévia do Sistema</strong><span>Dados fictícios. Explore à vontade; sua jornada começa ao entrar.</span></span><button className="btn secondary" onClick={requestAccess}>Começar minha jornada</button></div>}</><HunterHUD navigate={navigate} openShop={()=>setShop(true)}/>{storageError&&<div className="storage-error" role="alert">{storageError}<button className="text-link" onClick={()=>navigate('settings')}>Abrir configurações</button></div>}<main id="main-content" className="main-content">{!ready?<div aria-label="Carregando seus registros" className="loading-layout"><Skeleton className="h-16 w-60"/><Skeleton className="h-96 w-full"/></div>:content}</main></div><Dialog open={modal!==null} onOpenChange={v=>{if(!v)close();}}><DialogContent className={modal?.type==='subject'?'system-modal wide':'system-modal'}><DialogHeader><DialogTitle>{modalTitle}</DialogTitle><DialogDescription>{modalDescription}</DialogDescription></DialogHeader>{modalBody}</DialogContent></Dialog>{shop&&<Shop open={shop} onOpenChange={setShop} edit={editReward} confirm={confirm}/>}<PortalFocus open={focus} setOpen={setFocus} onSaved={setReceipt}/><SessionSavedDialog receipt={receipt} onClose={()=>setReceipt(null)} onReviews={()=>{setReceipt(null);navigate('reviews');}}/><AlertDialog open={confirmation!==null} onOpenChange={v=>{if(!v)setConfirmation(null);}}><AlertDialogContent className="system-modal"><AlertDialogHeader><AlertDialogTitle>{confirmation?.title}</AlertDialogTitle><AlertDialogDescription>{confirmation?.description}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={()=>{confirmation?.action();setConfirmation(null);}}>Confirmar</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog><Toaster position="bottom-right" theme="dark" richColors closeButton/></>;}
 function CardTitleLocal(){return <h2 className="title-with-icon"><Layers size={19}/>Runas · flashcards</h2>;}
 
 function VisitorAccount(){const {requestAccess}=useSystem();return <><PageHeading eyebrow="SUA JORNADA" title="Um Sistema do seu jeito" description="Crie seus conteúdos e acompanhe sua evolução com uma conta pessoal."/><section className="panel settings-panel"><h2>Seu perfil, suas escolhas</h2><p className="muted">Emblemas por nível e conquistas, aparência personalizada, backups e progresso sincronizado entre dispositivos.</p><button className="btn primary" onClick={requestAccess}>Entrar para personalizar</button><p className="muted small">O acesso é por convite. Novas contas começam sem conteúdos pré-carregados.</p></section></>;}

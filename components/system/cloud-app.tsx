@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import type {User} from '@supabase/supabase-js';
 import {cloudClient,cloudConfigured} from '@/lib/cloud/client';
@@ -9,8 +10,8 @@ import SystemApp from './app';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {visitorState,visitorIntent,type VisitorIntent} from '@/lib/system/visitor';
 import {LoginBackdrop} from './login-backdrop';
-import {AccessRequestForm} from './access-request';
-import {PasswordSetup} from './account-access';
+const AccessRequestForm=dynamic(()=>import('./access-request').then(m=>m.AccessRequestForm));
+const PasswordSetup=dynamic(()=>import('./account-access').then(m=>m.PasswordSetup));
 import {pendingKey,type Pending} from './cloud-sync';
 type Loaded={state:State;revision:number;pending?:Pending};
 

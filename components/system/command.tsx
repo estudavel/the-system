@@ -1,5 +1,6 @@
 'use client';
 import {themeRecommendations as recommendations,openSessionSummary} from '@/lib/system/theme-agent';
+import {useVisibleMotion} from './use-visible-motion';
 import {useEffect,useState,useRef} from 'react';
 import {Orbit,ArrowUpRight,Play,Pause,Timer,Brain,Check,LogOut,ShieldAlert,Radio,Radar,NotebookPen,Target,Trash2,ChevronDown,ScanLine} from 'lucide-react';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
@@ -8,13 +9,14 @@ import {toast} from 'sonner';
 import {useSystem} from '@/lib/system/store';
 import {today,formatDate,subjectStats} from '@/lib/system/model';
 import {elapsedMs,pauseFocus,resumeFocus,finishFocus,discardFocus,type Recommendation,type Rating} from '@/lib/system/engine';
-import {RankTag} from './contests';
+import {RankTag} from './rank-tag';
 import {AgentAdjustments,DeferredRecommendations} from './agent-adjustments';
 import {SessionSummary,RecallChecklist,type SessionReceipt} from './session-summary';
 import {PageHeading,CardTitle,Bar,Picker,Blank} from './common';
 export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendation,mode?:'summary')=>void;navigate:(id:string)=>void;compact?:boolean}) {
  const {state}=useSystem();
  const next=recommendations(state)[0],active=state.activeFocus;
+ const {ref:motionRef,visible:motionVisible}=useVisibleMotion<HTMLDivElement>();
  const [entering,setEntering]=useState(false);
  const entryTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(entryTimer.current!==null)clearTimeout(entryTimer.current);},[]);
@@ -24,7 +26,7 @@ export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendat
   setEntering(true);
   entryTimer.current=setTimeout(()=>{entryTimer.current=null;setEntering(false);start(next);},220);
  };
- return <div className={compact?'command-embedded':'panel command-panel'}>
+ return <div ref={motionRef} data-motion-visible={motionVisible} className={compact?'command-embedded':'panel command-panel'}>
   <div className="command-label"><Radio size={15} aria-hidden="true"/><span className="eyebrow">COMANDO DO SISTEMA</span>{!compact&&<button className="text-link command-queue-link" onClick={()=>navigate('agent')}>Ver fila<ArrowUpRight size={15}/></button>}</div>
   {next||active?<div className="command-target-row">
    <div className="command-target-copy">

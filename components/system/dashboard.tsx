@@ -6,7 +6,7 @@ import {Checkbox} from '@/components/ui/checkbox';
 import {useSystem} from '@/lib/system/store';
 import {daily,stats,claimDaily,uid,today,streak,pendingReviews,formatDate,subjectStats} from '@/lib/system/model';
 import {CardTitle,Help,Bar,LinkButton,Blank} from './common';
-import {RewardList} from './rewards-settings';
+import {RewardList} from './reward-list';
 import {CommandCard} from './command';
 import {TodayJourney} from './today-journey';
 import {MonarchEvolution,HunterAttributes} from './progression';

@@ -10,7 +10,7 @@ import {type ContestSubject,type Microtopic,uid} from '@/lib/system/model';
 import {coursePriority,removeCourse,removeMicrotopic,type Recommendation} from '@/lib/system/engine';
 import {PageHeading,Blank,Picker,Bar,Help} from './common';
 export type Confirm=(title:string,description:string,action:()=>void)=>void;
-export function RankTag({rank}:{rank:string}){return <span className={`portal-rank rank-${rank.toLowerCase()}`}>Rank-{rank}</span>;}
+import {RankTag} from './rank-tag';
 const num=(v:FormDataEntryValue|null)=>v===null||String(v).trim()===''?null:Number(v);
 export function Contests({start,confirm}:{start:(item:Recommendation)=>void;confirm:Confirm}){
  const {state,update,visitor,requestAccess}=useSystem();const [edit,setEditState]=useState<{type:'course';row?:ContestSubject}|{type:'micro';courseId:string;row?:Microtopic}|null>(null);const [profile,setProfile]=useState(false);

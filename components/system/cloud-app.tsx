@@ -1,22 +1,28 @@
 'use client';
-import {useEffect,useState,type FormEvent} from 'react';
+import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import type {User} from '@supabase/supabase-js';
 import {cloudClient,cloudConfigured} from '@/lib/cloud/client';
 import {cloudSnapshot,readImport,importCounts} from '@/lib/cloud/snapshot';
 import {initialState,validateBackup,type State} from '@/lib/system/model';
 import {downloadBackup} from '@/lib/system/store';
 import SystemApp from './app';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {visitorState,visitorIntent,type VisitorIntent} from '@/lib/system/visitor';
 import {LoginBackdrop} from './login-backdrop';
 import {PasswordSetup} from './account-access';
 import {pendingKey,type Pending} from './cloud-sync';
 type Loaded={state:State;revision:number;pending?:Pending};
 
 export default function CloudApp(){
+ const [demo]=useState(()=>visitorState()),[loginOpen,setLoginOpen]=useState(false),[intent,setIntent]=useState<VisitorIntent|null>(null);
+ const requestAccess=useCallback((action?:'focus'|'agent')=>{const next=visitorIntent(window.location.hash.slice(1)||'hub',action);setIntent(next);try{sessionStorage.setItem('the-system:visitor-intent',JSON.stringify(next));}catch{}setLoginOpen(true);},[]);
+ const resumed=useCallback(()=>{setIntent(null);try{sessionStorage.removeItem('the-system:visitor-intent');}catch{}},[]);
+ useEffect(()=>{try{const raw=sessionStorage.getItem('the-system:visitor-intent');if(raw){const next=JSON.parse(raw);if(typeof next.view==='string')setIntent(visitorIntent(next.view,next.action==='focus'||next.action==='agent'?next.action:undefined));}}catch{}},[]);
  const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState('');
  useEffect(()=>{
   if(!cloudConfigured){setChecking(false);return;}
   const client=cloudClient();
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{setUser(session?.user??null);if(_event==='PASSWORD_RECOVERY'||session?.user.app_metadata?.needs_password)setSetup(true);setChecking(false);});
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{setUser(session?.user??null);if(_event==='SIGNED_OUT'){setSetup(false);setLoginOpen(false);resumed();}if(_event==='PASSWORD_RECOVERY'||session?.user.app_metadata?.needs_password)setSetup(true);setChecking(false);});
   const url=new URL(window.location.href),token=url.searchParams.get('invite_token');
   if(token){window.history.replaceState({},'',url.pathname);void client.auth.verifyOtp({token_hash:token,type:'invite'}).then(({error})=>{if(error)setAuthError('O convite expirou ou já foi utilizado. Entre com sua senha ou peça um novo acesso.');else setSetup(true);});}
   return()=>subscription.unsubscribe();
@@ -25,15 +31,15 @@ export default function CloudApp(){
  if(checking)return <Frame title="Abrindo o portal…"/>;
  if(user&&setup)return <PasswordSetup onDone={()=>setSetup(false)}/>;
  if(authError&&!user)return <Frame title="Convite indisponível"><p>{authError}</p><button className="btn secondary" onClick={()=>setAuthError('')}>Voltar ao login</button></Frame>;
- return user?<Account key={user.id} user={user}/>:<Login/>;
+ return user?<Account key={user.id} user={user} intent={intent} onResumed={resumed}/>:<><SystemApp key="visitor" seed={demo} storageKey="the-system:visitor" onAccess={requestAccess}/><Dialog open={loginOpen} onOpenChange={open=>{setLoginOpen(open);if(!open)resumed();}}><DialogContent className="system-modal visitor-login-modal"><DialogHeader><DialogTitle>Sua jornada começa aqui</DialogTitle><DialogDescription>Entre para registrar seus estudos e acompanhar sua evolução.</DialogDescription></DialogHeader><Login embedded/><LoginBackdrop/><p className="visitor-invite-note">Ainda não tem acesso? Peça um convite ao administrador que compartilhou o Sistema com você.</p></DialogContent></Dialog></>;
 }
 function Frame({title,children}:{title:string;children?:React.ReactNode}){return <main id="main-content" className="cloud-screen"><LoginBackdrop/><section className="panel cloud-panel"><div className="auth-sigil" aria-hidden="true">◇</div><span className="eyebrow auth-brand">THE SYSTEM</span><h1>{title}</h1>{children}</section></main>;}
-function Login(){
+function Login({embedded=false}:{embedded?:boolean}){
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{const {error}=await cloudClient().auth.signInWithPassword({email,password});if(error)throw error;}catch{setError('Não foi possível entrar. Confira seu e-mail, senha e conexão.');}finally{setBusy(false);}}
- return <Frame title="Desperte seu potencial"><p>Seu próximo nível começa aqui. Entre para retomar sua jornada.</p><form className="auth-form" onSubmit={submit}><label className="field">E-mail<input type="email" autoComplete="username" required placeholder="seu@email.com" value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="field">Senha<input type="password" autoComplete="current-password" required placeholder="Sua senha" value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<button className="btn primary" disabled={busy}>{busy?'Entrando…':'Entrar no Sistema'}</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);setError('');try{const {error}=await cloudClient().auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin}});if(error)throw error;setError('Se o e-mail estiver autorizado, você receberá um link para entrar.');}catch{setError('Não foi possível enviar o link. Tente novamente em instantes.');}finally{setBusy(false);}}}>Receber um link de acesso por e-mail</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);try{const {error}=await cloudClient().auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error)throw error;setError('Se a conta existir, você receberá as instruções de recuperação por e-mail.');}catch{setError('Não foi possível enviar a recuperação. Tente novamente mais tarde.');}finally{setBusy(false);}}}>Esqueci minha senha</button></form></Frame>;
+ const form=<><p className="muted">Use sua conta para continuar com seus próprios conteúdos.</p><form className="auth-form" onSubmit={submit}><label className="field">E-mail<input type="email" autoComplete="username" required placeholder="seu@email.com" value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="field">Senha<input type="password" autoComplete="current-password" required placeholder="Sua senha" value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<button className="btn primary" disabled={busy}>{busy?'Entrando…':'Entrar no Sistema'}</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);setError('');try{const {error}=await cloudClient().auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin}});if(error)throw error;setError('Se o e-mail estiver autorizado, você receberá um link para entrar.');}catch{setError('Não foi possível enviar o link. Tente novamente em instantes.');}finally{setBusy(false);}}}>Receber um link de acesso por e-mail</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);try{const {error}=await cloudClient().auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error)throw error;setError('Se a conta existir, você receberá as instruções de recuperação por e-mail.');}catch{setError('Não foi possível enviar a recuperação. Tente novamente mais tarde.');}finally{setBusy(false);}}}>Esqueci minha senha</button></form></>;return embedded?form:<Frame title="Desperte seu potencial">{form}</Frame>;
 }
-function Account({user}:{user:User}){
+function Account({user,intent,onResumed}:{user:User;intent:VisitorIntent|null;onResumed:()=>void}){
  const [member,setMember]=useState<{role:string;active:boolean}|null>(null),[name,setName]=useState(''),[goal,setGoal]=useState('');
  const [loaded,setLoaded]=useState<Loaded|null>(null),[error,setError]=useState(''),[empty,setEmpty]=useState(false),[candidate,setCandidate]=useState<State|null>(null),[busy,setBusy]=useState(false),[conflict,setConflict]=useState<Pending|null>(null);
  async function load(){
@@ -65,7 +71,7 @@ function Account({user}:{user:User}){
    localStorage.removeItem(pendingKey(user.id));setLoaded({state:pending.state,revision:data[0].revision});
   }catch{setError('O envio não foi confirmado. Sua cópia foi preservada. Use “Tentar novamente” para conferir antes de repetir.');}finally{setBusy(false);}
  }
- if(loaded)return <SystemApp seed={loaded.state} storageKey={`the-system:account:${user.id}`} account={{userId:user.id,email:user.email??'',admin:member?.role==='admin',initial:loaded}}/>;
+ if(loaded)return <SystemApp intent={intent} onResumed={onResumed} seed={loaded.state} storageKey={`the-system:account:${user.id}`} account={{userId:user.id,email:user.email??'',admin:member?.role==='admin',initial:loaded}}/>;
  if(conflict)return <Frame title="Duas versões da sua jornada"><p>Há alterações neste dispositivo e na sua conta. Exporte a cópia local antes de carregar a versão da conta.</p><button className="btn secondary" onClick={()=>downloadBackup(conflict.state)}>Exportar cópia local</button><button className="btn secondary" onClick={()=>{if(window.confirm('Carregar a conta? A cópia local será arquivada neste dispositivo.')){localStorage.setItem(`${pendingKey(user.id)}:archive:${Date.now()}`,JSON.stringify(conflict));localStorage.removeItem(pendingKey(user.id));setConflict(null);void load();}}}>Carregar versão da conta</button></Frame>;
  if(!empty)return <Frame title="Carregando sua jornada">{error&&<p role="alert">{error}</p>}<button className="btn secondary" disabled={busy} onClick={()=>void load()}>Tentar novamente</button><button className="text-link" onClick={()=>void cloudClient().auth.signOut()}>Sair</button></Frame>;
  const counts=candidate?importCounts(candidate):null;

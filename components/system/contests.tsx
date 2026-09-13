@@ -13,7 +13,8 @@ export type Confirm=(title:string,description:string,action:()=>void)=>void;
 export function RankTag({rank}:{rank:string}){return <span className={`portal-rank rank-${rank.toLowerCase()}`}>Rank-{rank}</span>;}
 const num=(v:FormDataEntryValue|null)=>v===null||String(v).trim()===''?null:Number(v);
 export function Contests({start,confirm}:{start:(item:Recommendation)=>void;confirm:Confirm}){
- const {state,update}=useSystem();const [edit,setEdit]=useState<{type:'course';row?:ContestSubject}|{type:'micro';courseId:string;row?:Microtopic}|null>(null);const [profile,setProfile]=useState(false);
+ const {state,update,visitor,requestAccess}=useSystem();const [edit,setEditState]=useState<{type:'course';row?:ContestSubject}|{type:'micro';courseId:string;row?:Microtopic}|null>(null);const [profile,setProfile]=useState(false);
+ const setEdit=(next:typeof edit)=>{if(visitor&&next){requestAccess();return;}setEditState(next);};
  const close=()=>setEdit(null);
  const hasBancoDoBrasil=state.catalogImports.includes(notionCatalog.importId);
  const addBancoDoBrasil=()=>confirm('Adicionar Banco do Brasil?',`Adicionar ${notionCatalog.courses.length} temas e ${notionCatalog.microtopics.length} microtemas à sua conta, com os pesos e incidências da tabela importada. Seus conteúdos e seu progresso serão preservados.`,()=>{
@@ -24,7 +25,7 @@ export function Contests({start,confirm}:{start:(item:Recommendation)=>void;conf
  const disciplines=[...new Set(state.contestSubjects.map(c=>c.discipline))].filter(Boolean);
  const match=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
  const visible=state.contestSubjects.filter(c=>(discipline==='all'||c.discipline===discipline)&&(!query.trim()||match(c.name)||state.microtopics.some(m=>m.courseId===c.id&&match(m.title))));
- return <><PageHeading eyebrow="PERFIL DE CONCURSO" title={state.contestProfile.name} description="Pesos, incidências e microtemas orientam o comando do Sistema."><div className="button-row"><button className="btn secondary" onClick={()=>setProfile(true)}><Pencil size={16}/>Editar perfil</button><button className="btn primary" onClick={()=>setEdit({type:'course'})}><Plus size={16}/>Novo tema</button></div></PageHeading><p className="notice"><Landmark size={18}/>Use os dados do seu edital ou da sua tabela. Percentuais são informados de 0 a 100; campos vazios usam o piso de relevância.<Help text="Score = máximo entre (peso × macro/100 × micro/100 × 1000) e (peso × macro/100 × 15). Peso vazio = 1. Macro ou micro vazios = 0. A fila também considera incompletude e recalls."/></p>
+ return <><PageHeading eyebrow="PERFIL DE CONCURSO" title={state.contestProfile.name} description="Pesos, incidências e microtemas orientam o comando do Sistema."><div className="button-row"><button className="btn secondary" onClick={()=>visitor?requestAccess():setProfile(true)}><Pencil size={16}/>Editar perfil</button><button className="btn primary" onClick={()=>setEdit({type:'course'})}><Plus size={16}/>Novo tema</button></div></PageHeading><p className="notice"><Landmark size={18}/>Use os dados do seu edital ou da sua tabela. Percentuais são informados de 0 a 100; campos vazios usam o piso de relevância.<Help text="Score = máximo entre (peso × macro/100 × micro/100 × 1000) e (peso × macro/100 × 15). Peso vazio = 1. Macro ou micro vazios = 0. A fila também considera incompletude e recalls."/></p>
  <details className="panel" style={{padding:'16px 20px',marginBottom:16}}>
   <summary style={{cursor:'pointer'}}>Catálogos disponíveis</summary>
   <div className="section-toolbar" style={{marginTop:16,gap:16,flexWrap:'wrap'}}>

@@ -46,3 +46,13 @@ Build da migração na Vercel: compilação, TypeScript e geração estática co
 O advisor sinaliza a função SECURITY DEFINER executável por authenticated. Esse acesso é intencional: a função checa auth.uid(), não recebe owner_id do cliente, tem search_path vazio, bloqueia chamadas anônimas e compara revisão sob lock por proprietário. Manter revisão de segurança ao alterar esse código; não conceder escrita direta na tabela para remover o aviso.
 
 Próximo bloqueio: os conectores disponíveis não expõem operações de administração do Supabase Auth (usuários/configuração/SMTP/URLs). O proprietário precisa criar sua conta no painel Authentication → Users → Add user (e-mail/senha, confirmação apropriada) e configurar Site URL/Redirect URLs para o endereço definitivo antes de usar links por e-mail. Não inserir manualmente registros em auth.users por SQL e não colocar chaves administrativas no cliente. Não alterar a produção até autenticação, importação e sincronização entre dispositivos serem verificadas.
+
+## Atualização aprovada em 2026-09-13
+
+Código correspondente ao Sites v20, origem `b14a04f9ba36382e3d297bfd1b831882c9e91f62`, enviado ao GitHub com autorização explícita do proprietário. Inclui contas por convite sem catálogo obrigatório, Minha conta com perfil/senha/backups/administração, login transparente animado com pausa e emblemas por nível/conquistas. Os emblemas são cosméticos e não alteram XP ou gold.
+
+A conta atual do proprietário foi confirmada como administrador ativo no Supabase em 2026-09-13. A estrutura de membros e a função de administração já foram aplicadas durante a preparação no Sites; não reaplicar migrações ou recriar usuários para publicar esta interface.
+
+Validação desta atualização: TypeScript, compilação Sites, carregamento HTML e testes de identidade, backups e isolamento de contas aprovados. A validação visual e o fluxo completo entre dispositivos permanecem pendentes. O envio atual atualiza a branch de migração e seu Preview; não promove automaticamente a main.
+
+Fluxo permanente solicitado pelo proprietário: publicar mudanças primeiro no Sites e sempre pedir autorização antes de cada atualização no GitHub.

@@ -1,18 +1,18 @@
 # Espelho do código no GitHub
 
-Repositório: https://github.com/estudavel/the-system (privado).
+Repositório privado: https://github.com/estudavel/the-system
 Site: https://the-system-awakened.estudavel.chatgpt.site
 
-Importação inicial: versão 16 do Sites, commit de origem `87607f56299ed8f48980093667474c3881273cf7`. Os arquivos desta importação são uma cópia do código dessa versão; o histórico anterior do Sites não foi importado.
+## Fluxo autorizado
 
-## Atualizações pelo ChatGPT
+Publicar alterações primeiro no Sites para o proprietário conferir. Sempre pedir autorização explícita antes de escrever, enviar, mesclar ou atualizar este repositório. A autorização de uma atualização não autoriza as próximas. A publicação de código no repositório interno do Sites é uma operação separada.
 
-Ao atualizar o System nesta conversa, atualizar também este repositório usando a integração GitHub. Antes de gravar, ler o estado atual da branch main e preservar mudanças realizadas diretamente no GitHub. Se houver mudanças concorrentes, usar uma branch e pull request. Não forçar a atualização da branch.
+Preservar mudanças realizadas diretamente no GitHub e nunca forçar a atualização de branches. A migração Vercel/Supabase permanece em `migration/vercel-supabase` e no PR #1 até a conclusão das verificações de acesso, importação e sincronização. Pushes nessa branch geram previews na Vercel; mudanças na main podem atualizar a produção.
 
-Registrar em cada commit o identificador do commit de origem do Sites e verificar os arquivos enviados. Enviar somente código versionado; excluir credenciais, arquivos de ambiente, dependências instaladas e dados pessoais do navegador. Preservar este documento nas próximas atualizações.
+Enviar apenas código versionado, sem credenciais administrativas, arquivos de ambiente, dependências instaladas ou dados privados de estudo. URLs e chaves publicáveis de cliente não substituem autenticação e RLS.
 
-A conexão do plugin permite enviar as alterações durante o atendimento; ela não instala sincronização automática em segundo plano. Alterações feitas diretamente no GitHub não publicam o Site automaticamente. Não há GitHub Actions ou webhook de publicação configurado.
+## Versão enviada
 
-## Dados de estudo
+Origem: Sites v20, commit `b14a04f9ba36382e3d297bfd1b831882c9e91f62`. Envio autorizado pelo proprietário em 2026-09-13. Inclui Minha conta, login transparente e animado, emblemas evolutivos e as dependências de acesso por convite publicadas anteriormente no Sites.
 
-Sessões, progresso e preferências continuam no armazenamento local do navegador. Este espelho não sincroniza esses dados entre dispositivos. O catálogo de assuntos faz parte do código.
+GitHub guarda código e histórico. Os estudos da versão com login são sincronizados pelo Supabase; os backups JSON continuam disponíveis em Minha conta. A integração não sincroniza alterações do GitHub de volta ao Sites automaticamente.

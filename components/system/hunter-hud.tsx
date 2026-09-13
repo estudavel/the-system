@@ -1,11 +1,13 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Heart,Zap,Trophy,Coins,Hexagon,Scan,Play,Pause,CheckCheck,Crosshair,ArrowUpRight} from 'lucide-react';
+import {Heart,Zap,Trophy,Coins,Hexagon,Scan,Play,Pause,CheckCheck,Crosshair,ArrowUpRight,LogOut} from 'lucide-react';
 import {Popover,PopoverTrigger,PopoverContent} from '@/components/ui/popover';
 import {SidebarTrigger} from '@/components/ui/sidebar';
 import {useSystem} from '@/lib/system/store';
 import {stats,daily,claimDaily,type ActiveFocus} from '@/lib/system/model';
 import {elapsedMs} from '@/lib/system/engine';
+import {HunterEmblem} from './hunter-identity';
+import {useAccount} from './cloud-sync';
 import {Bar} from './common';
 
 function useStatusPulse(value:number,ready:boolean) {
@@ -59,6 +61,6 @@ function SessionTime({focus}:{focus:ActiveFocus}) {
 }
 
 export function SystemTopbar({navigate,openFocus}:{navigate:(id:string)=>void;openFocus:()=>void}) {
- const {state,ready,update}=useSystem(),q=daily(state),count=q.steps.filter(Boolean).length,canClaim=count===6&&!q.claimed;
- return <header className="topbar compact-topbar"><div className="topbar-context"><SidebarTrigger aria-label="Abrir ou recolher menu" className="sidebar-toggle"/><button type="button" className="topbar-logo" aria-label="The System, voltar ao Hub central" onClick={()=>navigate('hub')}><Hexagon size={17} aria-hidden="true"/><span>THE SYSTEM</span></button></div><div className="button-row topbar-actions"><button className="btn secondary topbar-focus" disabled={!ready} onClick={openFocus}>{state.activeFocus?<Play size={16}/>:<Scan size={16}/>}<span>{state.activeFocus?'Retomar':'Foco livre'}</span>{state.activeFocus&&<SessionTime focus={state.activeFocus}/>}</button><button className={`btn topbar-mission ${canClaim?'mission-ready':'secondary'} ${q.claimed?'mission-claimed':''}`} disabled={!ready} onClick={()=>{if(canClaim)update(claimDaily,'Missão concluída! HP restaurado.');else navigate('today');}} aria-label={q.claimed?'Missão resgatada. Ver etapas.':canClaim?'Resgatar missão e restaurar HP':`Missão diária: ${count} de 6 etapas. Ver etapas.`}>{q.claimed||canClaim?<CheckCheck size={16}/>:<Crosshair size={16}/>}<span>{q.claimed?'Resgatada':canClaim?'Resgatar missão':`Missão · ${count}/6`}</span></button></div></header>;
+ const account=useAccount();const {state,ready,update}=useSystem(),q=daily(state),count=q.steps.filter(Boolean).length,canClaim=count===6&&!q.claimed;
+ return <header className="topbar compact-topbar"><div className="topbar-context"><SidebarTrigger aria-label="Abrir ou recolher menu" className="sidebar-toggle"/><button type="button" className="topbar-logo" aria-label="The System, voltar ao Hub central" onClick={()=>navigate('hub')}><Hexagon size={17} aria-hidden="true"/><span>THE SYSTEM</span></button></div><div className="button-row topbar-actions"><button className="btn secondary topbar-focus" disabled={!ready} onClick={openFocus}>{state.activeFocus?<Play size={16}/>:<Scan size={16}/>}<span>{state.activeFocus?'Retomar':'Foco livre'}</span>{state.activeFocus&&<SessionTime focus={state.activeFocus}/>}</button><button className={`btn topbar-mission ${canClaim?'mission-ready':'secondary'} ${q.claimed?'mission-claimed':''}`} disabled={!ready} onClick={()=>{if(canClaim)update(claimDaily,'Missão concluída! HP restaurado.');else navigate('today');}} aria-label={q.claimed?'Missão resgatada. Ver etapas.':canClaim?'Resgatar missão e restaurar HP':`Missão diária: ${count} de 6 etapas. Ver etapas.`}>{q.claimed||canClaim?<CheckCheck size={16}/>:<Crosshair size={16}/>}<span>{q.claimed?'Resgatada':canClaim?'Resgatar missão':`Missão · ${count}/6`}</span></button>{account&&<div className="topbar-account-actions"><button className="icon-button" title="Minha conta" aria-label="Minha conta" onClick={()=>navigate('account')}><HunterEmblem size="small"/></button><button className="icon-button" title="Sair da conta" aria-label="Sair da conta" onClick={account.signOut}><LogOut size={19}/></button></div>}</div></header>;
 }

@@ -1,0 +1,73 @@
+'use client';
+import {useEffect,useState,type FormEvent} from 'react';
+import type {User} from '@supabase/supabase-js';
+import {cloudClient,cloudConfigured} from '@/lib/cloud/client';
+import {cloudSnapshot,readImport,importCounts} from '@/lib/cloud/snapshot';
+import {initialState,validateBackup,type State} from '@/lib/system/model';
+import {downloadBackup} from '@/lib/system/store';
+import SystemApp from './app';
+import {LoginBackdrop} from './login-backdrop';
+import {PasswordSetup} from './account-access';
+import {pendingKey,type Pending} from './cloud-sync';
+type Loaded={state:State;revision:number;pending?:Pending};
+
+export default function CloudApp(){
+ const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState('');
+ useEffect(()=>{
+  if(!cloudConfigured){setChecking(false);return;}
+  const client=cloudClient();
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{setUser(session?.user??null);if(_event==='PASSWORD_RECOVERY'||session?.user.app_metadata?.needs_password)setSetup(true);setChecking(false);});
+  const url=new URL(window.location.href),token=url.searchParams.get('invite_token');
+  if(token){window.history.replaceState({},'',url.pathname);void client.auth.verifyOtp({token_hash:token,type:'invite'}).then(({error})=>{if(error)setAuthError('O convite expirou ou já foi utilizado. Entre com sua senha ou peça um novo acesso.');else setSetup(true);});}
+  return()=>subscription.unsubscribe();
+ },[]);
+ if(!cloudConfigured)return <Frame title="Portal em preparação"><p>A conexão da sua conta está sendo configurada. Seus registros continuam disponíveis no endereço anterior.</p></Frame>;
+ if(checking)return <Frame title="Abrindo o portal…"/>;
+ if(user&&setup)return <PasswordSetup onDone={()=>setSetup(false)}/>;
+ if(authError&&!user)return <Frame title="Convite indisponível"><p>{authError}</p><button className="btn secondary" onClick={()=>setAuthError('')}>Voltar ao login</button></Frame>;
+ return user?<Account key={user.id} user={user}/>:<Login/>;
+}
+function Frame({title,children}:{title:string;children?:React.ReactNode}){return <main id="main-content" className="cloud-screen"><LoginBackdrop/><section className="panel cloud-panel"><div className="auth-sigil" aria-hidden="true">◇</div><span className="eyebrow auth-brand">THE SYSTEM</span><h1>{title}</h1>{children}</section></main>;}
+function Login(){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{const {error}=await cloudClient().auth.signInWithPassword({email,password});if(error)throw error;}catch{setError('Não foi possível entrar. Confira seu e-mail, senha e conexão.');}finally{setBusy(false);}}
+ return <Frame title="Desperte seu potencial"><p>Seu próximo nível começa aqui. Entre para retomar sua jornada.</p><form className="auth-form" onSubmit={submit}><label className="field">E-mail<input type="email" autoComplete="username" required placeholder="seu@email.com" value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="field">Senha<input type="password" autoComplete="current-password" required placeholder="Sua senha" value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<button className="btn primary" disabled={busy}>{busy?'Entrando…':'Entrar no Sistema'}</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);setError('');try{const {error}=await cloudClient().auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin}});if(error)throw error;setError('Se o e-mail estiver autorizado, você receberá um link para entrar.');}catch{setError('Não foi possível enviar o link. Tente novamente em instantes.');}finally{setBusy(false);}}}>Receber um link de acesso por e-mail</button><button type="button" className="text-link" disabled={busy||!email} onClick={async()=>{setBusy(true);try{const {error}=await cloudClient().auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error)throw error;setError('Se a conta existir, você receberá as instruções de recuperação por e-mail.');}catch{setError('Não foi possível enviar a recuperação. Tente novamente mais tarde.');}finally{setBusy(false);}}}>Esqueci minha senha</button></form></Frame>;
+}
+function Account({user}:{user:User}){
+ const [member,setMember]=useState<{role:string;active:boolean}|null>(null),[name,setName]=useState(''),[goal,setGoal]=useState('');
+ const [loaded,setLoaded]=useState<Loaded|null>(null),[error,setError]=useState(''),[empty,setEmpty]=useState(false),[candidate,setCandidate]=useState<State|null>(null),[busy,setBusy]=useState(false),[conflict,setConflict]=useState<Pending|null>(null);
+ async function load(){
+  setError('');setBusy(true);
+  try{
+   const {data:access,error:accessError}=await cloudClient().from('app_members').select('role,active').eq('user_id',user.id).maybeSingle();if(accessError)throw accessError;setMember(access);if(!access?.active){setError('Esta conta não tem um convite ativo. Fale com o administrador.');return;}
+   const {data,error}=await cloudClient().from('study_state').select('payload,revision,mutation_id').eq('user_id',user.id).maybeSingle();if(error)throw error;
+   const raw=localStorage.getItem(pendingKey(user.id));let pending:Pending|undefined;
+   if(raw){const p=JSON.parse(raw);if(!Number.isSafeInteger(p.revision)||p.revision<0||typeof p.id!=='string')throw Error('Rascunho inválido.');readImport(JSON.stringify(p.state));pending=p as Pending;}
+   const recoveryRaw=localStorage.getItem(`the-system:recovery:${user.id}`);
+   const recovery=recoveryRaw?readImport(recoveryRaw):undefined;
+   if(pending&&data?.mutation_id===pending.id){
+    if(recovery&&JSON.stringify(recovery)!==JSON.stringify(pending.state))pending={state:recovery,revision:data.revision,id:crypto.randomUUID()};
+    else{localStorage.removeItem(pendingKey(user.id));localStorage.removeItem(`the-system:recovery:${user.id}`);pending=undefined;}
+   }
+   if(pending&&pending.revision!==(data?.revision??0)){setConflict({...pending,state:recovery??pending.state});return;}
+   if(pending){setLoaded({state:recovery??pending.state,revision:pending.revision,pending});return;}
+   if(data){setLoaded({state:validateBackup(data.payload),revision:data.revision});return;}
+   setEmpty(true);
+  }catch{setError('Não foi possível carregar seus dados. Nenhum registro foi substituído. Tente novamente.');}finally{setBusy(false);}
+ }
+ useEffect(()=>{void load();},[]);
+ async function importState(state:State){
+  setBusy(true);setError('');
+  const pending:Pending={state:cloudSnapshot(state),revision:0,id:crypto.randomUUID()};
+  try{
+   localStorage.setItem(pendingKey(user.id),JSON.stringify(pending));
+   const {data,error}=await cloudClient().rpc('save_study_state',{p_payload:pending.state,p_expected_revision:0,p_mutation_id:pending.id});if(error)throw error;
+   localStorage.removeItem(pendingKey(user.id));setLoaded({state:pending.state,revision:data[0].revision});
+  }catch{setError('O envio não foi confirmado. Sua cópia foi preservada. Use “Tentar novamente” para conferir antes de repetir.');}finally{setBusy(false);}
+ }
+ if(loaded)return <SystemApp seed={loaded.state} storageKey={`the-system:account:${user.id}`} account={{userId:user.id,email:user.email??'',admin:member?.role==='admin',initial:loaded}}/>;
+ if(conflict)return <Frame title="Duas versões da sua jornada"><p>Há alterações neste dispositivo e na sua conta. Exporte a cópia local antes de carregar a versão da conta.</p><button className="btn secondary" onClick={()=>downloadBackup(conflict.state)}>Exportar cópia local</button><button className="btn secondary" onClick={()=>{if(window.confirm('Carregar a conta? A cópia local será arquivada neste dispositivo.')){localStorage.setItem(`${pendingKey(user.id)}:archive:${Date.now()}`,JSON.stringify(conflict));localStorage.removeItem(pendingKey(user.id));setConflict(null);void load();}}}>Carregar versão da conta</button></Frame>;
+ if(!empty)return <Frame title="Carregando sua jornada">{error&&<p role="alert">{error}</p>}<button className="btn secondary" disabled={busy} onClick={()=>void load()}>Tentar novamente</button><button className="text-link" onClick={()=>void cloudClient().auth.signOut()}>Sair</button></Frame>;
+ const counts=candidate?importCounts(candidate):null;
+ return <Frame title="Sua jornada começa aqui"><label className="field">Como podemos chamar você?<input value={name} onChange={e=>setName(e.target.value)} maxLength={80} placeholder="Seu nome"/></label><label className="field">O que você quer estudar?<input value={goal} onChange={e=>setGoal(e.target.value)} maxLength={120} placeholder="Seu curso, concurso ou objetivo"/></label><p>Você começa sem matérias, temas, microtemas ou histórico. Pode cadastrar seus próprios conteúdos ou importar um backup seu.</p><p>No System anterior, abra Configurações e exporte seu backup. Selecione o arquivo aqui para conferir os registros antes de importar.</p>{member?.role==='admin'&&<button className="btn secondary" disabled={busy} onClick={()=>{try{const raw=localStorage.getItem('the-system:v1');if(!raw)throw Error();setCandidate(readImport(raw));setError('');}catch{setError('Não há um backup válido neste navegador. Importe o arquivo JSON.');}}}>Recuperar meus dados anteriores deste navegador</button>}<label className="field">Backup do System<input type="file" accept=".json,application/json" disabled={busy} onChange={async e=>{try{const f=e.target.files?.[0];if(f){if(f.size>8_000_000)throw Error('Arquivo grande demais.');setCandidate(readImport(await f.text()));setError('');}}catch{setCandidate(null);setError('Esse arquivo não é um backup válido do System.');}}}/></label>{counts&&<><p>{counts.sessions} sessões · {counts.themes} temas · {counts.microtopics} microtemas · {counts.reviews} revisões</p><p>O portal em andamento não será transferido. Conclua a sessão no endereço anterior antes de exportar.</p><button className="btn primary" disabled={busy} onClick={()=>void importState(candidate!)}>Confirmar importação</button></>}{error&&<><p role="alert">{error}</p><button className="btn secondary" disabled={busy} onClick={()=>void load()}>Tentar novamente</button></>}<button className="btn secondary" disabled={busy} onClick={()=>{if(window.confirm('Começar uma jornada vazia nesta conta? Os dados do site anterior continuarão lá.')){const fresh=initialState();fresh.profile.name=name.trim()||'Novo caçador';fresh.contestProfile.name=goal.trim()||'Meu objetivo';void importState(fresh);}}}>Começar minha jornada</button><button className="text-link" onClick={()=>void cloudClient().auth.signOut()}>Sair da conta</button></Frame>;
+}

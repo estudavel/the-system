@@ -30,7 +30,7 @@ export function recommendations(s:State,date=today()):Recommendation[]{
       queue.push({id:`micro:${micro.id}`,kind:started?'reinforcement':'portal',title:micro.title,subtitle:course.name,score:base.score,priority:base.score*factor,rank:base.rank,reason:`${started?'Caçada anterior ainda incompleta. ':''}Score ${base.score.toFixed(2)} × incompletude ${factor.toFixed(2)}. ${remaining.length}/${all.length} microtemas pendentes. ${course.macro===null?'Defina a representatividade para refinar a prioridade.':''}`,subjectId:course.subjectId,microtopicId:micro.id,reviewId:null,blockId:null,group:started?7:rankGroup});
     }
   }
-  const blocks=[...s.cycleBlocks].filter(x=>!x.done).sort((a,b)=>b.weight-a.weight||a.number-b.number);
+  const blocks=[...s.cycleBlocks].filter(x=>!x.done&&x.subject.trim()).sort((a,b)=>b.weight-a.weight||a.number-b.number);
   for(const b of blocks)queue.push({id:`cycle:${b.id}`,kind:'cycle',title:b.subject,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:b.weight,rank:'D',reason:`Peso ${b.weight.toFixed(2)}, relevância ${b.relevance.toFixed(1)}%. Desempate pela ordem do ciclo.`,subjectId:null,microtopicId:null,reviewId:null,blockId:b.id,group:6});
   return queue.sort((a,b)=>a.group-b.group||b.priority-a.priority);
 }
@@ -97,7 +97,7 @@ export function attributes(s:State){const t=stats(s);return [
   {name:'Percepção',value:t.recalls,unit:'recalls concluídos',description:'Revisões concluídas no seu histórico.',hasData:t.recalls>0},
   {name:'Vitalidade',value:s.profile.hp,unit:`HP · ${streak(s)} dias de corrente`,description:'HP atual e consistência de estudo.',hasData:s.sessions.length>0}
 ];}
-const summons=[{level:1,name:'Sombra batedora',title:'O Desperto',color:'muted',icon:'scout'},{level:3,name:'Lobo de sombra',title:'Rastreador do conhecimento',color:'cyan',icon:'wolf'},{level:5,name:'Formiga de sombra',title:'Arquiteto da disciplina',color:'blue',icon:'ant'},{level:8,name:'Águia de sombra',title:'Olhar do caçador',color:'green',icon:'eagle'},{level:12,name:'Felino de sombra',title:'Predador de erros',color:'purple',icon:'cat'},{level:20,name:'Wyvern de sombra',title:'Monarca do estudo',color:'red',icon:'wyvern'}];
+export const summons=[{level:1,name:'Sombra batedora',title:'O Desperto',color:'muted',icon:'scout'},{level:3,name:'Lobo de sombra',title:'Rastreador do conhecimento',color:'cyan',icon:'wolf'},{level:5,name:'Formiga de sombra',title:'Arquiteto da disciplina',color:'blue',icon:'ant'},{level:8,name:'Águia de sombra',title:'Olhar do caçador',color:'green',icon:'eagle'},{level:12,name:'Felino de sombra',title:'Predador de erros',color:'purple',icon:'cat'},{level:20,name:'Wyvern de sombra',title:'Monarca do estudo',color:'red',icon:'wyvern'}];
 export function progression(s:State){const t=stats(s),current=[...summons].reverse().find(x=>x.level<=t.level)!,next=summons.find(x=>x.level>t.level);return {...t,current,next};}
 export function achievements(s:State){const t=stats(s),completedCycle=s.cycleBlocks.filter(x=>x.done).length;const rows=[
  ['despertar','Primeiro despertar','Registre uma caçada real.',s.sessions.filter(x=>x.kind!=='daily').length,1,'zap'],

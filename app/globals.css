@@ -922,3 +922,14 @@ body:has(.focus-discard-confirm) [data-slot="alert-dialog-overlay"] { z-index: 8
   .login-portal-ring.inner { width: 85vw; }
   .login-portal-ring { box-shadow: none; }
 }
+
+/* Hide scrollbar chrome without disabling scrolling in pages or panels. */
+html, body, body * {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

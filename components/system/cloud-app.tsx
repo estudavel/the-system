@@ -1,6 +1,6 @@
 'use client';
 import dynamic from 'next/dynamic';
-import {useCallback,useEffect,useState,type FormEvent} from 'react';
+import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';
 import type {User} from '@supabase/supabase-js';
 import {cloudClient,cloudConfigured} from '@/lib/cloud/client';
 import {cloudSnapshot,readImport,importCounts} from '@/lib/cloud/snapshot';
@@ -20,18 +20,34 @@ export default function CloudApp(){
  const requestAccess=useCallback((action?:'focus'|'agent')=>{const next=visitorIntent(window.location.hash.slice(1)||'hub',action);setIntent(next);try{sessionStorage.setItem('the-system:visitor-intent',JSON.stringify(next));}catch{}setLoginOpen(true);},[]);
  const resumed=useCallback(()=>{setIntent(null);try{sessionStorage.removeItem('the-system:visitor-intent');}catch{}},[]);
  useEffect(()=>{try{const raw=sessionStorage.getItem('the-system:visitor-intent');if(raw){const next=JSON.parse(raw);if(typeof next.view==='string')setIntent(visitorIntent(next.view,next.action==='focus'||next.action==='agent'?next.action:undefined));}}catch{}},[]);
+ const recoveryMode=useRef(false);
  const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState('');
  useEffect(()=>{
   if(!cloudConfigured){setChecking(false);return;}
   const client=cloudClient();
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{setUser(session?.user??null);if(_event==='SIGNED_OUT'){setSetup(false);setLoginOpen(false);resumed();}if(_event==='PASSWORD_RECOVERY'||session?.user.app_metadata?.needs_password)setSetup(true);setChecking(false);});
+  let active=true,authVersion=0;
+  const {data:{subscription}}=client.auth.onAuthStateChange((event,session)=>{
+   const version=++authVersion;
+   setUser(session?.user??null);
+   if(event==='SIGNED_OUT'){recoveryMode.current=false;setSetup(false);setLoginOpen(false);resumed();}
+   if(event==='PASSWORD_RECOVERY'){recoveryMode.current=true;setSetup(true);}
+   else if(session?.user.app_metadata?.needs_password===true&&!recoveryMode.current){
+    // Cached SIGNED_IN events can fire when a tab regains focus. Verify the
+    // server flag outside the auth callback before replacing the study screen.
+    setTimeout(()=>{if(!active||version!==authVersion)return;void client.auth.getUser().then(({data,error})=>{
+     if(active&&version===authVersion&&!error&&data.user?.id===session.user.id&&!recoveryMode.current)
+      setSetup(data.user.app_metadata?.needs_password===true);
+    }).catch(()=>{});},0);
+   }
+   setChecking(false);
+  });
   const url=new URL(window.location.href),token=url.searchParams.get('invite_token');
   if(token){window.history.replaceState({},'',url.pathname);void client.auth.verifyOtp({token_hash:token,type:'invite'}).then(({error})=>{if(error)setAuthError('O convite expirou ou já foi utilizado. Entre com sua senha ou peça um novo acesso.');else setSetup(true);});}
-  return()=>subscription.unsubscribe();
+  return()=>{active=false;authVersion++;subscription.unsubscribe();};
  },[]);
  if(!cloudConfigured)return <Frame title="Portal em preparação"><p>A conexão da sua conta está sendo configurada. Seus registros continuam disponíveis no endereço anterior.</p></Frame>;
  if(checking)return <Frame title="Abrindo o portal…"/>;
- if(user&&setup)return <PasswordSetup onDone={()=>setSetup(false)}/>;
+ if(user&&setup)return <PasswordSetup onDone={()=>{recoveryMode.current=false;setSetup(false);}}/>;
  if(authError&&!user)return <Frame title="Convite indisponível"><p>{authError}</p><button className="btn secondary" onClick={()=>setAuthError('')}>Voltar ao login</button></Frame>;
  return user?<Account key={user.id} user={user} intent={intent} onResumed={resumed}/>:<><SystemApp key="visitor" seed={demo} storageKey="the-system:visitor" onAccess={requestAccess}/><Dialog open={loginOpen} onOpenChange={open=>{setLoginOpen(open);if(!open)resumed();}}><DialogContent className="system-modal visitor-login-modal"><DialogHeader><DialogTitle>Sua jornada começa aqui</DialogTitle><DialogDescription>Entre para registrar seus estudos e acompanhar sua evolução.</DialogDescription></DialogHeader><Login embedded/><LoginBackdrop/></DialogContent></Dialog></>;
 }

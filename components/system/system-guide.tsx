@@ -1,0 +1,61 @@
+'use client';
+import {PageHeading} from './common';
+const chapters=[
+ {title:'Revisões: quando o conteúdo volta?',paragraphs:[
+ 'Ao salvar uma caçada e concluir um microtema pela primeira vez, você agenda sua primeira revisão, normalmente para amanhã. É possível ajustar a data no resumo. Marcar apenas “em andamento” registra o estudo sem iniciar essa sequência.',
+ 'Os intervalos padrão são: R1 em 1 dia após concluir o conteúdo; R2 em 3 dias após realizar R1; R3 em 7 dias após R2; R4 em 14 dias após R3; R5 em 30 dias após R4. São intervalos contados da revisão realizada, não do primeiro estudo.',
+ 'Primeiro escreva o que conseguiu lembrar. Depois consulte a resposta e avalie: Difícil volta uma etapa, sem passar de R1; Bom avança uma; Fácil avança duas. Ao ultrapassar R5, a sequência termina.',
+ 'Exemplo: na R3, Difícil sugere outra revisão em 3 dias; Bom, em 14 dias; Fácil encerra a sequência. Confira a próxima data antes de salvar.',
+ 'Revisões atrasadas continuam pendentes e ganham prioridade no agente. Não existe perda de HP específica por revisão atrasada. Cada conteúdo mantém sua própria etapa, mesmo quando aparece agrupado com outros.',
+ 'As caixas de revisão no cadastro de uma matéria são controles de progresso. Marcar uma caixa ali não cria, por si só, uma revisão com data na fila.'
+ ]},
+ {title:'Missão diária: marcar e resgatar são passos diferentes',paragraphs:[
+ 'A missão reúne seis etapas: preparação, teoria, questões, análise de erros, prática de cartões de memória e revisão ativa. Algumas ações preenchem etapas automaticamente; você também pode marcar o que realizou.',
+ 'Após completar as seis, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
+ 'No dia seguinte, começa uma missão nova. Etapas incompletas não passam para o outro dia.',
+ 'Deixar a missão incompleta não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
+ ]},
+ {title:'HP, proteção e zona de perigo',paragraphs:[
+ 'Um dia encerrado gera perda de 20 HP somente se não tiver estudo registrado, missão resgatada ou proteção de uma atividade registrada no dia anterior. O HP nunca fica abaixo de zero.',
+ 'Exemplo: você estuda na segunda e descansa na terça. A terça fica protegida. Se também não registrar atividade na quarta, esse dia gera uma perda de 20 HP quando os dias encerrados forem conferidos.',
+ 'As perdas podem acumular durante sua ausência e são conferidas quando você usa ou reabre o Sistema. Resgatar a missão também registra atividade e protege o dia seguinte.',
+ 'A primeira atividade de estudo registrada no próprio dia, fora o resgate da missão, recupera até 10 HP, uma vez por dia. O limite é 100 HP.',
+ 'A zona de perigo fica ativa abaixo de 30 HP e bloqueia compras na loja. Você continua podendo estudar, revisar e ganhar XP e gold. Seus conteúdos e seu saldo não são apagados.',
+ 'A loja é liberada quando o HP volta a 30 ou mais. Resgatar a missão restaura os 100 HP.'
+ ]},
+ {title:'XP, gold, MP e evolução',paragraphs:[
+ 'XP acompanha seus registros: 1 por questão, mais 2 por acerto; 1 por minuto completo no total estudado; 25 por matéria com teoria concluída; 20 por revisão concluída na fila; 50 por microtema concluído; 100 por missão resgatada; e 15 por dia diferente com atividade registrada.',
+ 'Também há um bônus de 100 XP por matéria com pelo menos 90% de acertos. O nível normalmente avança a cada 250 XP, considerando ainda o número dessas matérias e níveis mínimos preservados de contas antigas.',
+ 'Gold vem das questões: 1 por questão respondida e mais 5 por acerto. Exemplo: 20 questões com 15 acertos rendem 95 gold. Compras descontam o custo da recompensa.',
+ 'MP é sua porcentagem de acertos. Não é energia consumida ao estudar. Sem questões registradas, aparece “—”.',
+ 'Ranks do caçador: E nos níveis 1–3; D em 4–6; C em 7–10; B em 11–15; A em 16–20; S a partir de 21. O rank de um portal indica prioridade e é separado do seu rank.',
+ 'O emblema automático acompanha os desbloqueios por nível. Em Minha conta, você pode escolher um emblema que já desbloqueou por nível ou conquista.',
+ 'Corrigir ou excluir registros pode alterar XP, nível e saldo. Evite registrar as mesmas questões duas vezes em áreas diferentes.'
+ ]},
+ {title:'Como o agente escolhe o próximo estudo',paragraphs:[
+ 'O agente organiza a fila por regras. Normalmente, revisões devidas vêm primeiro; depois, temas pendentes conforme peso, incidência e conteúdos restantes; por último, blocos do ciclo.',
+ 'Temas já estudados recebem um bônus de retomada de 15% na prioridade. Em “Por que este tema?”, você pode conferir o motivo da sugestão.',
+ '“Hoje quero outro tema” coloca sua escolha à frente naquele dia. “Deixar para depois” oculta a sugestão até amanhã, sem alterar a data da revisão ou concluir o conteúdo.',
+ '“Já estudei” abre o registro para você informar o que realizou. Escolher uma opção do agente, por si só, não gera XP.'
+ ]},
+ {title:'Sessões, sequência de dias e seus registros',paragraphs:[
+ 'Salvar a sessão confirma o estudo. Abrir o cronômetro ou chegar ao resumo não concede automaticamente as recompensas.',
+ 'Pausar interrompe a contagem. Salvar uma sessão interrompida conserva o tempo sem contá-la como caçada concluída. Descartar remove o rascunho sem criar estudo, revisão ou recompensa.',
+ 'A Jornada de hoje mostra o tempo registrado, as caçadas concluídas e a sequência de dias. A missão resgatada conta para a sequência, mas não aumenta o contador de caçadas.',
+ 'Proteção de HP e sequência são diferentes: um dia de descanso protegido pode evitar a perda de HP e ainda assim quebrar a sequência.',
+ 'O Sistema considera as datas do seu aparelho e as atividades que você registra. Planejar um estudo, abrir o site ou cadastrar somente o nome de uma matéria não equivale a registrar estudo.',
+ 'Os estudos salvos ficam vinculados à sua conta. Há uma cópia neste aparelho para recuperação. Se dois aparelhos tiverem alterações incompatíveis, o Sistema pede uma conferência antes de substituir seus registros.',
+ 'O cronômetro em andamento pertence ao aparelho em que foi iniciado. Salve a sessão antes de continuar em outro aparelho e exporte uma cópia dos seus dados quando quiser guardá-la.'
+ ]}
+];
+export function SystemGuide(){return <>
+ <PageHeading eyebrow="GUIA DO CAÇADOR" title="Como o Sistema funciona" description="Entenda suas revisões, missões, recompensas e o que acontece em cada dia."/>
+ <p className="muted">Escolha um assunto para abrir a explicação. Estas são as regras atuais do Sistema.</p>
+ <div style={{display:'grid',gap:16}}>
+ {chapters.map((chapter,index)=><details className="panel" key={chapter.title} open={index===0} style={{padding:24}}>
+ <summary style={{cursor:'pointer',fontSize:'1rem',fontWeight:600,lineHeight:1.5}}>{chapter.title}</summary>
+ <div style={{display:'grid',gap:14,paddingTop:18,lineHeight:1.75}}>
+ {chapter.paragraphs.map(text=><p className="muted" key={text}>{text}</p>)}
+ </div></details>)}
+ </div>
+ </>;}

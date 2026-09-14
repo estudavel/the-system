@@ -1,5 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.116.0';
 const origins=new Set(['https://the-system-awakened.estudavel.chatgpt.site','https://estudavel.vercel.app','https://estudavel.app','https://www.estudavel.app','https://system-ten-blue.vercel.app','https://system-estudavels-projects.vercel.app','https://system-git-migration-vercel-supabase-estudavels-projects.vercel.app']);
+// Canonical destination; also allow this URL in Supabase Auth settings.
+const authRedirect='https://www.estudavel.app';
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'';
  const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin',...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'}:{})};
@@ -44,7 +46,7 @@ Deno.serve(async req=>{
     const {data:existing,error:lookupError}=await admin.from('app_members').select('user_id').eq('email',request.email).maybeSingle();
     if(lookupError)throw Error('Não foi possível conferir o cadastro.');
     if(existing)throw Error('Este e-mail já tem uma conta. Gerencie o acesso na lista de usuários.');
-    const result=method==='email'?await admin.auth.admin.inviteUserByEmail(request.email,{redirectTo:origin,data:{name:request.name}}):await admin.auth.admin.generateLink({type:'invite',email:request.email,options:{data:{name:request.name}}});
+    const result=method==='email'?await admin.auth.admin.inviteUserByEmail(request.email,{redirectTo:authRedirect,data:{name:request.name}}):await admin.auth.admin.generateLink({type:'invite',email:request.email,options:{redirectTo:authRedirect,data:{name:request.name}}});
     if(result.error||!result.data?.user)throw Error(method==='email'?'O e-mail não foi enviado. O pedido continua pendente. Confira o serviço de e-mail ou use “Aprovar e copiar convite”.':'Não foi possível gerar o convite. Confira se o e-mail já está cadastrado.');
     const invite=result.data;
     const {error:metadataError}=await admin.auth.admin.updateUserById(invite.user.id,{app_metadata:{...invite.user.app_metadata,needs_password:true}});
@@ -56,7 +58,7 @@ Deno.serve(async req=>{
     finished=true;
     if(method==='email')return reply({ok:true,emailSent:true});
     if(!invite.properties?.hashed_token)throw Error('Conta aprovada, mas não foi possível obter o link. Confira o cadastro.');
-    const link=new URL(origin);link.searchParams.set('invite_token',invite.properties.hashed_token);
+    const link=new URL(authRedirect);link.searchParams.set('invite_token',invite.properties.hashed_token);
     return reply({ok:true,link:link.href,email:request.email});
    }catch(error){return reply({error:error.message||'Não foi possível aprovar este pedido.'},400);}
    finally{if(!finished)await admin.from('access_requests').update({status:'pending'}).eq('id',request.id).eq('status','processing');}
@@ -76,13 +78,13 @@ Deno.serve(async req=>{
    const {data:existing,error:lookupError}=await admin.from('app_members').select('user_id').eq('email',email).maybeSingle();
    if(lookupError)return reply({error:'Não foi possível conferir o cadastro.'},500);
    if(existing)return reply({error:'Este e-mail já tem um acesso. Gerencie-o na lista.'},409);
-   const {data,error}=await admin.auth.admin.generateLink({type:'invite',email});
+   const {data,error}=await admin.auth.admin.generateLink({type:'invite',email,options:{redirectTo:authRedirect}});
    if(error||!data?.user||!data.properties?.hashed_token)return reply({error:'Não foi possível gerar o convite. Confira se o e-mail já está cadastrado.'},400);
    const {error:metadataError}=await admin.auth.admin.updateUserById(data.user.id,{app_metadata:{needs_password:true}});
    const {error:insertError}=await admin.from('app_members').insert({user_id:data.user.id,email,role:'member',active:true});
    if(insertError||metadataError)return reply({error:'O convite ficou incompleto. Contate o administrador antes de tentar novamente.'},500);
    // Token is shown only to the authenticated administrator for deliberate sharing.
-   const link=new URL(origin);link.searchParams.set('invite_token',data.properties.hashed_token);
+   const link=new URL(authRedirect);link.searchParams.set('invite_token',data.properties.hashed_token);
    return reply({link:link.href});
   }
   return reply({error:'Ação desconhecida.'},400);

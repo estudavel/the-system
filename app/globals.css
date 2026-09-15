@@ -121,7 +121,7 @@ body {
     linear-gradient(#acd9ff05 1px, transparent 1px),
     linear-gradient(90deg, #acd9ff05 1px, transparent 1px);
   background-size: auto, auto, auto, 64px 64px, 64px 64px;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
 .main-shell { background: transparent; }
@@ -132,8 +132,9 @@ body {
   border-top-color: #b8eaff50;
   border-radius: 12px;
   box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  /* Translucent surfaces retain the glass palette without filtering every card. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .system-sidebar { border-color: #93d3f42b !important; }
@@ -141,8 +142,8 @@ body {
 [data-slot="sidebar"][data-mobile="true"] {
   background: #0915269c;
   box-shadow: inset -1px 0 0 #d9f4ff09, 12px 0 38px #00040d14;
-  -webkit-backdrop-filter: blur(28px) saturate(145%);
-  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .brand-area {
@@ -181,8 +182,8 @@ body {
   background: #0a192e66;
   border-color: #c0eaff20;
   box-shadow: inset 0 1px 0 #dcf6ff08;
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .topbar { background: #07152870; }
 .level-hud, .gold-hud { border-left-color: #c1e5ff26; }
@@ -353,7 +354,7 @@ input:not([type="file"]):not([type="color"]), textarea, .picker {
   .panel { background: linear-gradient(125deg, #16314e85, #0b192f99); }
   .hub-card { background: linear-gradient(125deg, #16495d70, #08192ea6); }
   .evolution { background: linear-gradient(140deg, #49316552, #101b32a6); }
-  .topbar, .hud { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .topbar, .hud { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .panel, .system-modal, .shop-drawer, .topbar, .hud,
@@ -912,8 +913,7 @@ body:has(.focus-discard-confirm) [data-slot="alert-dialog-overlay"] { z-index: 8
 [data-motion-visible="false"] .portal-entry-ring { animation-play-state: paused !important; }
 @media (max-width: 700px) {
   :root { --glass-blur: 8px; }
-  .topbar, .hunter-hud, .cloud-panel, .visitor-login-modal,
-  [data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"] {
+  .cloud-panel, .visitor-login-modal {
     -webkit-backdrop-filter: blur(10px) saturate(125%);
     backdrop-filter: blur(10px) saturate(125%);
   }
@@ -921,6 +921,17 @@ body:has(.focus-discard-confirm) [data-slot="alert-dialog-overlay"] { z-index: 8
   .login-portal-ring.middle { width: 105vw; }
   .login-portal-ring.inner { width: 85vw; }
   .login-portal-ring { box-shadow: none; }
+}
+
+/* Fixed navigation should not resample moving content during scrolling. */
+.topbar { background: #071528ed; }
+[data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"] {
+  background: #091526ed;
+}
+/* Keep modal glass, but avoid stacking an overlay blur below another blur. */
+[data-slot="dialog-overlay"], [data-slot="sheet-overlay"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Hide scrollbar chrome without disabling scrolling in pages or panels. */

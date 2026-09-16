@@ -10,9 +10,9 @@ const chapters=[
  'As caixas de revisão no cadastro de uma matéria são controles de progresso. Marcar uma caixa ali não cria, por si só, uma revisão com data na fila.'
  ]},
  {title:'Missão diária: marcar e resgatar são passos diferentes',paragraphs:[
- 'Em Personalizar missão, escolha tempo de estudo, questões, revisões e recalls, com metas e dias ativos próprios. As alterações valem amanhã. Até personalizar, as seis etapas anteriores continuam disponíveis.',
+ 'Em Personalizar missão, escolha teoria, questões, revisões e exercícios de memória (recalls), com metas e dias ativos próprios. As alterações valem amanhã. Até personalizar, as seis etapas anteriores continuam disponíveis.',
  'As missões personalizadas acompanham automaticamente os registros do dia. Questões contam nas caçadas e simulados datados, não nas baterias acumuladas. Após completar todas as metas, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
- 'Nos dias ativos, começa uma missão nova. Etapas incompletas não passam para o outro dia. Se faltarem revisões ou recalls, a meta se limita aos itens disponíveis; sem nenhum item, a alternativa é estudar 10 minutos. O mesmo tempo pode atender a mais de uma meta.',
+ 'Nos dias ativos, começa uma missão nova. Etapas incompletas não passam para o outro dia. Se faltarem revisões ou recalls, a meta se limita aos itens disponíveis; sem nenhum item, a etapa fica dispensada do resgate. Se todas estiverem dispensadas, não há recompensa para resgatar. Absorção de mana conta apenas caçadas registradas com a atividade Teoria; registros sem essa classificação não entram nessa meta.',
  'Dias de descanso programados não geram perda de HP nem recompensa. Preservam a sequência, mas não contam como dias estudados. Deixar uma missão incompleta num dia ativo não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
  ]},
  {title:'HP, proteção e zona de perigo',paragraphs:[

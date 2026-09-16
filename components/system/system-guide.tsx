@@ -10,13 +10,13 @@ const chapters=[
  'As caixas de revisão no cadastro de uma matéria são controles de progresso. Marcar uma caixa ali não cria, por si só, uma revisão com data na fila.'
  ]},
  {title:'Missão diária: marcar e resgatar são passos diferentes',paragraphs:[
- 'A missão reúne seis etapas: preparação, teoria, questões, análise de erros, prática de cartões de memória e revisão ativa. Algumas ações preenchem etapas automaticamente; você também pode marcar o que realizou.',
- 'Após completar as seis, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
- 'No dia seguinte, começa uma missão nova. Etapas incompletas não passam para o outro dia.',
- 'Deixar a missão incompleta não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
+ 'Em Personalizar missão, escolha tempo de estudo, questões, revisões e recalls, com metas e dias ativos próprios. As alterações valem amanhã. Até personalizar, as seis etapas anteriores continuam disponíveis.',
+ 'As missões personalizadas acompanham automaticamente os registros do dia. Questões contam nas caçadas e simulados datados, não nas baterias acumuladas. Após completar todas as metas, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
+ 'Nos dias ativos, começa uma missão nova. Etapas incompletas não passam para o outro dia. Se faltarem revisões ou recalls, a meta se limita aos itens disponíveis; sem nenhum item, a alternativa é estudar 10 minutos. O mesmo tempo pode atender a mais de uma meta.',
+ 'Dias de descanso programados não geram perda de HP nem recompensa. Preservam a sequência, mas não contam como dias estudados. Deixar uma missão incompleta num dia ativo não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
  ]},
  {title:'HP, proteção e zona de perigo',paragraphs:[
- 'Um dia encerrado gera perda de 20 HP somente se não tiver estudo registrado, missão resgatada ou proteção de uma atividade registrada no dia anterior. O HP nunca fica abaixo de zero.',
+ 'Um dia ativo encerrado gera perda de 20 HP somente se não tiver estudo registrado, missão resgatada ou proteção de uma atividade registrada no dia anterior. O HP nunca fica abaixo de zero.',
  'Exemplo: você estuda na segunda e descansa na terça. A terça fica protegida. Se também não registrar atividade na quarta, esse dia gera uma perda de 20 HP quando os dias encerrados forem conferidos.',
  'As perdas podem acumular durante sua ausência e são conferidas quando você usa ou reabre o Sistema. Resgatar a missão também registra atividade e protege o dia seguinte.',
  'A primeira atividade de estudo registrada no próprio dia, fora o resgate da missão, recupera até 10 HP, uma vez por dia. O limite é 100 HP.',

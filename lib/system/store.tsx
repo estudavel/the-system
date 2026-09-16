@@ -18,3 +18,5 @@ return <Context.Provider value={{visitor:!!onAccess,requestAccess:()=>onAccess?.
 export function useSystem(){const c=useContext(Context);if(!c)throw Error('SystemProvider required');return c;}
 export function downloadBackup(state:State,raw?:string){const blob=new Blob([raw??JSON.stringify(syncDerived(structuredClone(state)),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`the-system-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export function rawBackup(storageKey=KEY){return localStorage.getItem(storageKey)??'{}';}
+
+export function useOptionalSystem(){return useContext(Context);}

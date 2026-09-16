@@ -961,3 +961,22 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
 @media(max-width:1250px){.quest-grid{--quest-gap:8px}}
 @media(max-width:1050px){.quest-grid>.quest{flex-basis:calc((100% - var(--quest-gap))/2)}}
 @media(max-width:767px){.quest-grid{--quest-gap:10px}.quest-grid>.quest{flex-basis:100%}}
+
+/* First access: lightweight, keyboard-friendly surfaces without animated effects. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;transform:translateY(-160%);padding:12px 18px;background:#082333;color:#e6faff;border:2px solid #77e9ff;border-radius:8px}
+.skip-link:focus{transform:none}
+.main-content:focus{outline:none}
+.onboarding-panel{max-width:780px;width:100%;align-self:flex-start}
+.onboarding-panel .form-stack{min-width:0}
+.onboarding-panel .button-row{flex-wrap:wrap}
+.onboarding-panel .text-link,.glossary-term summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.onboarding-examples{display:grid;gap:12px;padding:16px;border:1px solid #5ed7e833;border-radius:10px}
+.onboarding-examples .btn{white-space:normal;text-align:left;justify-content:flex-start}
+.onboarding-mission{display:grid;gap:12px}
+.glossary-term{border-bottom:1px solid #93c5fd26;padding-bottom:12px}
+.glossary-term summary{display:list-item;cursor:pointer;line-height:1.6;padding:10px 4px}
+.glossary-term p{line-height:1.75;color:#c8d9e9;padding:8px 4px}
+.onboarding-panel :focus-visible,.glossary-term summary:focus-visible{outline:2px solid #85edff;outline-offset:4px}
+[data-contrast="true"] .muted{color:#d2e0ef}
+@media(pointer:coarse){.onboarding-panel .btn,.onboarding-panel .text-link{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

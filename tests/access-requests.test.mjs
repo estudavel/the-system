@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {invitationActions} from '../supabase/functions/account-admin/invitations.js';
 import {PGlite} from '@electric-sql/pglite';
 const sql=await readFile(new URL('../supabase/schema/access-requests.sql',import.meta.url),'utf8');
-const code=(await readFile(new URL('../supabase/functions/account-admin/index.js',import.meta.url),'utf8')).replace(/^import .*;\n/,'');
-function handler(client){let fn;new Function('Deno','createClient',code)({env:{get:()=>''},serve:f=>fn=f},()=>client);return fn;}
+const code=(await readFile(new URL('../supabase/functions/account-admin/index.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
+function handler(client){let fn;new Function('Deno','createClient','invitationActions',code)({env:{get:()=>''},serve:f=>fn=f},()=>client,invitationActions);return fn;}
 const request=body=>new Request('https://example.test',{method:'POST',headers:{Origin:'https://estudavel.app','Content-Type':'application/json'},body:JSON.stringify(body)});
 test('anonymous requests cannot read the queue or approve users; validation precedes storage',async()=>{
  let submissions=0;const run=handler({auth:{getUser:async()=>({data:{user:null},error:true})},rpc:async()=>{submissions++;return {error:null};}});

@@ -980,3 +980,65 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
 [data-contrast="true"] .muted{color:#d2e0ef}
 @media(pointer:coarse){.onboarding-panel .btn,.onboarding-panel .text-link{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.access-tabs{display:flex;flex-wrap:wrap;height:auto;width:100%;gap:4px;padding:5px}.access-tabs [data-slot="tabs-trigger"]{min-height:42px;flex:1 1 140px;white-space:normal}.access-filters{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:12px}.access-filters .field>span{display:flex;gap:6px;align-items:center}.access-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0}.access-bulk label,.access-row-heading{display:flex;align-items:flex-start;gap:12px}.access-row-heading>div{display:grid;gap:5px;min-width:0}.access-row-heading span,.access-confirm-list li{overflow-wrap:anywhere}.access-request-list article{flex-wrap:wrap;gap:16px}.access-request-list small{display:block}.access-confirm-list{max-height:35vh;overflow:auto;padding-left:20px;list-style:disc}.account-import-preview>.form-stack+.form-stack{border-top:1px solid #73c8e333;padding-top:16px;margin-top:16px}@media(max-width:800px){.access-filters{grid-template-columns:1fr 1fr}.access-filters>.field:first-child{grid-column:1/-1}.access-request-list .request-review-actions{width:100%;flex-wrap:wrap}.access-request-list .text-link{min-height:44px}}@media(max-width:420px){.access-filters{grid-template-columns:1fr}.access-tabs [data-slot="tabs-trigger"]{flex-basis:110px}}
+
+/* Administration must fit its container, including phones and desktop sidebars. */
+.account-admin,.request-admin-section,.request-admin-section>[data-slot="tabs"],.access-request-list{min-width:0;max-width:100%}
+.request-admin-section{grid-template-columns:minmax(0,1fr)}
+.account-admin .access-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;height:auto;min-width:0}
+.account-admin .access-tabs [data-slot="tabs-trigger"]{height:auto;min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:10px 8px}
+.account-admin .access-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.access-filters>.field,.access-filters .picker{min-width:0;max-width:100%}
+.account-admin .access-request-list{max-height:none;overflow:visible;grid-template-columns:minmax(0,1fr)}
+.account-admin .access-request-list article{grid-template-columns:minmax(0,1fr);min-width:0}
+.access-row-heading{min-width:0}.access-row-heading>div{flex:1;min-width:0}
+.access-row-heading>[data-slot="checkbox"]{flex-shrink:0;margin-top:4px}
+.access-bulk,.request-review-actions{min-width:0}
+.access-bulk label{min-width:0;align-items:center}
+.account-admin .btn,.account-admin .text-link{white-space:normal;overflow-wrap:anywhere}
+.account-admin .account-import-preview,.account-admin .form-stack{min-width:0;max-width:100%}
+.account-admin .account-import-preview strong{overflow-wrap:anywhere}
+.access-modal{width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.access-modal .form-stack,.access-modal .field{min-width:0}
+@media(max-width:640px){
+ .account-admin.settings-panel{padding:16px;gap:16px}
+ .account-admin .access-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .account-admin .access-filters{grid-template-columns:minmax(0,1fr)}
+ .account-admin .access-filters>.field:first-child{grid-column:auto}
+ .account-admin .section-toolbar>div{min-width:0;max-width:100%}
+ .account-admin .section-toolbar>.button-row{width:100%;justify-content:flex-end}
+ .account-admin .access-request-list article{padding:14px}
+ .account-admin .request-review-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .account-admin .request-review-actions .btn,.account-admin .request-review-actions .text-link{width:100%;min-height:44px;justify-content:center;text-align:center;padding:8px}
+ .account-admin .access-bulk{display:grid;grid-template-columns:minmax(0,1fr)}
+ .account-admin .access-bulk>.btn,.account-admin .access-bulk>.text-link{min-height:44px;justify-content:center;text-align:center}
+ .access-modal{padding:22px 16px}
+ .access-modal input,.access-modal textarea,.access-filters input{font-size:max(16px,1rem)}
+}
+
+/* Native iOS date inputs need a constrained flex item, not intrinsic sizing. */
+.access-panel-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.access-panel-heading{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-width:0}
+.access-panel-heading h3{flex:1;min-width:0;padding-right:8px}
+.access-panel-heading .access-refresh{margin-left:auto;width:44px;height:44px;align-self:flex-start}
+.access-panel-header>p{min-width:0;line-height:1.6}
+.access-new-invite{justify-self:end;min-height:44px}
+.account-admin .access-tabs{align-items:stretch;grid-auto-rows:1fr;gap:6px;padding:6px}
+.account-admin .access-tabs [data-slot="tabs-trigger"]{display:flex;gap:8px;align-self:stretch;justify-content:center;min-height:52px;height:100%;font-size:.8125rem}
+.access-tab-count{flex-shrink:0;font-variant-numeric:tabular-nums;font-size:.75rem;opacity:.8}
+.account-admin .access-filters .access-date-control{display:flex;align-items:center;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--input);border-radius:7px;background:#0c1422;min-height:46px;padding:0 12px}
+.account-admin .access-date-control input[type="date"]{display:block;flex:1 1 0;width:0;min-width:0;min-inline-size:0;max-width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:0;border-radius:0;padding:10px 0;margin:0;background:transparent;min-height:44px;font-size:1rem}
+.access-date-control:focus-within{outline:2px solid var(--primary);outline-offset:3px}
+.access-date-control input[type="date"]:focus-visible{outline:none}
+.access-date-control input::-webkit-date-and-time-value{min-width:0;text-align:left}
+.access-date-control input::-webkit-datetime-edit{min-width:0;padding:0}
+.account-admin .access-filters input[type="search"],.account-admin .access-filters .picker{box-sizing:border-box;width:100%;max-width:100%;min-height:46px}
+.account-admin .access-filters .field{gap:7px}
+@media(max-width:640px){
+ .access-panel-header{grid-template-columns:minmax(0,1fr);gap:8px}
+ .access-panel-header>p{padding-right:0}
+ .access-new-invite{justify-self:start;margin-top:4px}
+ .account-admin .access-tabs [data-slot="tabs-trigger"]{padding:10px 6px;line-height:1.35}
+ .account-admin .access-filters{gap:14px}
+ .account-admin .account-import-preview{padding:14px;gap:12px}
+}

@@ -66,7 +66,7 @@ function Account({user,intent,onResumed}:{user:User;intent:VisitorIntent|null;on
  async function load(){
   setError('');setBusy(true);
   try{
-   const {data:access,error:accessError}=await cloudClient().from('app_members').select('role,active').eq('user_id',user.id).maybeSingle();if(accessError)throw accessError;setMember(access);if(!access?.active){setError('Esta conta não tem um convite ativo. Fale com o administrador.');return;}
+   const {data:access,error:accessError}=await cloudClient().from('app_members').select('role,active,invitation_expires_at').eq('user_id',user.id).maybeSingle();if(accessError)throw accessError;setMember(access);if(!access?.active||(access.invitation_expires_at&&Date.parse(access.invitation_expires_at)<=Date.now())){setError('Esta conta não tem um convite ativo. Fale com o administrador.');return;}
    const {data,error}=await cloudClient().from('study_state').select('payload,revision,mutation_id').eq('user_id',user.id).maybeSingle();if(error)throw error;
    const raw=localStorage.getItem(pendingKey(user.id));let pending:Pending|undefined;
    if(raw){const p=JSON.parse(raw);if(!Number.isSafeInteger(p.revision)||p.revision<0||typeof p.id!=='string')throw Error('Rascunho inválido.');readImport(JSON.stringify(p.state));pending=p as Pending;}

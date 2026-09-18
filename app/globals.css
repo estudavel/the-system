@@ -1057,3 +1057,23 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
 .study-guidance ul{padding-left:18px}
 .focus-stage .study-guidance{width:min(100%,580px);align-self:center}
 @media(max-width:480px){.onboarding-panel nav{grid-template-columns:minmax(0,1fr)}.study-guidance{padding:12px}.session-summary .form-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Mission routine: compact existing trigger, readable planning inside its dialog. */
+.mission-routine-dialog{min-width:0;overflow-wrap:anywhere}
+.mission-routine-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mission-routine-tabs .btn{min-width:0;min-height:44px;white-space:normal;padding:8px}
+.mission-goal-choice{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.mission-plan-goal>div,.mission-plan-goal .field{min-width:0}
+.mission-plan-goal input{width:100%;min-width:0;box-sizing:border-box}
+.mission-goal-list{padding-left:18px;margin:8px 0;line-height:1.7}
+.mission-week-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.mission-week-strip>div{display:grid;gap:6px;padding:10px 8px;border:1px solid var(--border);border-radius:8px;min-width:0;font-size:.875rem}
+.mission-week-strip .active{border-color:color-mix(in srgb,var(--primary) 35%,transparent);background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.mission-week-list,.mission-claim-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.mission-week-list>li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--border);padding:12px 0}
+.mission-week-date{display:flex;flex-direction:column;gap:6px}
+.mission-claim-list>li{display:grid;gap:8px;border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
+.mission-routine-dialog summary{min-height:44px;align-content:center;cursor:pointer;font-size:.875rem}
+.mission-routine-help p{font-size:.875rem;line-height:1.6;margin:10px 0}
+.mission-routine-dialog details ul{padding-left:18px;line-height:1.7}
+@media(max-width:400px){.mission-routine-tabs{gap:5px}.mission-routine-tabs .btn{font-size:.875rem;padding:8px 4px}.mission-week-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-week-list>li{grid-template-columns:54px minmax(0,1fr);gap:8px}}

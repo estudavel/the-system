@@ -10,6 +10,7 @@ const chapters=[
  'As caixas de revisão no cadastro de uma matéria são controles de progresso. Marcar uma caixa ali não cria, por si só, uma revisão com data na fila.'
  ]},
  {title:'Missão diária: marcar e resgatar são passos diferentes',paragraphs:[
+ 'Abra o ícone no canto superior direito da missão. Em Personalizar, ajuste o ritmo e confira a prévia antes de salvar. Próximos dias mostra a programação salva e permite desfazer o ajuste de amanhã antes de ele começar. Resgates guarda as missões confirmadas e suas etapas originais.',
  'Em Personalizar missão, escolha teoria, questões, revisões, exercícios de memória (recalls), simulados, erros e blocos do ciclo, com metas e dias ativos próprios. As alterações valem amanhã. Até personalizar, as seis etapas anteriores continuam disponíveis.',
  'As missões personalizadas acompanham automaticamente os registros do dia. Questões contam nas caçadas e simulados datados, não nas baterias acumuladas. Após completar todas as metas, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
  'Desafio de masmorra reconhece os simulados registrados na data da prova, uma vez por simulado. Análise de drop conta a primeira revisão registrada de cada erro. Avanço do caçador conta a primeira conclusão de cada bloco no histórico. Reabrir itens não gera novas conclusões para essas missões. Erros antigos já revisados ficam preservados, sem inventar uma data de revisão.',

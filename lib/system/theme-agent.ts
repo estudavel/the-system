@@ -1,15 +1,23 @@
-import {type State,type SessionSummary,sessionSummarySchema,recordStudy,today,shiftDay,uid,addFeed} from './model.ts';
+import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed} from './model.ts';
 import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,recallIntervals,type Recommendation,type Rating} from './engine.ts';
 
 export function themeRecommendations(s:State,date=today(),includeDeferred=false):Recommendation[]{
  const legacy=recommendations(s,date),queue:Recommendation[]=[],groups=new Map<string,Recommendation>();
- for(const item of legacy.filter(x=>x.kind==='recall')){
+ const maintenance=isMaintenanceDay(s,date),mission=maintenance?daily(s,date):null;
+ const remaining=mission&&!mission.claimed?Math.max(0,(mission.items?.[0]?.target??0)-(mission.items?.[0]?.progress??0)):0;
+ const reviewItems:Recommendation[]=maintenance?s.reviews.filter(r=>!r.done&&(!r.due||r.due<=date)).sort((a,b)=>(a.due??date).localeCompare(b.due??date)||a.id.localeCompare(b.id)).slice(0,Math.ceil(remaining)).map((r,i)=>({id:`review:${r.id}`,kind:'recall',title:r.title,subtitle:'Manutenção · Revisões',score:1,priority:1000-i,rank:'D',reason:'Consolide o que estudou. Atrasos primeiro, depois as revisões de hoje.',subjectId:r.subjectId,microtopicId:r.microtopicId??null,reviewId:r.id,blockId:null,group:-1})):legacy.filter(x=>x.kind==='recall');
+ for(const item of reviewItems){
   const courseId=s.microtopics.find(m=>m.id===item.microtopicId)?.courseId,course=s.contestSubjects.find(c=>c.id===courseId),key=courseId??item.id;
   const prior=groups.get(key);
   if(prior){prior.reviewIds!.push(item.reviewId!);prior.priority=Math.max(prior.priority,item.priority);prior.reason=`${prior.reviewIds!.length} recalls devidos neste tema. Memória primeiro.`;}
   else groups.set(key,{...item,id:`recall-theme:${key}`,courseId:courseId??null,title:course?.name??item.title,subtitle:course?.discipline??item.subtitle,microtopicId:null,reviewIds:[item.reviewId!],reason:'Recall devido. Revise os conteúdos deste tema antes de avançar.'});
  }
  queue.push(...groups.values());
+ if(maintenance&&remaining>0&&mission?.items?.[0]?.unit==='min'){
+  const prior=s.sessions.filter(x=>x.kind!=='daily'&&x.minutes>0&&x.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  queue.push({id:'maintenance:fallback',goalMinutes:5,kind:'reinforcement',title:prior?.title??'Primeiro passo de hoje',subtitle:'Manutenção · 5 minutos',score:1,priority:1000,rank:'D',reason:prior?'Retome este conteúdo e salve cinco minutos como Revisão.':'Comece com cinco minutos de Teoria ou Revisão e salve sua caçada.',subjectId:prior?.subjectId??null,courseId:prior?.courseId&&s.contestSubjects.some(c=>c.id===prior.courseId)?prior.courseId:null,microtopicId:null,reviewId:null,blockId:null,group:-1});
+ }
+
  for(const c of s.contestSubjects){
   if(groups.has(c.id))continue;
   const all=s.microtopics.filter(m=>m.courseId===c.id),pending=all.filter(m=>!m.done);if(all.length&&!pending.length)continue;
@@ -47,7 +55,7 @@ export function nextRecallDate(stage:number,rating:Rating,date=today()){
 export function openSessionSummary(s:State,now=Date.now()){
  const f=s.activeFocus;if(!f)throw Error('Nenhuma caçada em andamento.');f.courseId??=s.microtopics.find(m=>m.id===f.microtopicId)?.courseId??null;pauseFocus(s,now);
  const minutes=Math.floor(elapsedMs(f,now)/1000)/60;
- if(!f.summary)f.summary={minutes,durationEdited:false,activity:f.kind==='recall'?'review':'theory',questions:0,hits:0,note:f.notes,cycleComplete:false,selections:[],recalls:(f.reviewIds??(f.reviewId?[f.reviewId]:[])).map(id=>{const r=s.reviews.find(x=>x.id===id);return {reviewId:id,attempt:id===f.reviewId?f.attempt:'',revealed:id===f.reviewId?f.answerRevealed:false,rating:'good',nextDue:nextRecallDate(r?.stage??0,'good')};})};
+ if(!f.summary)f.summary={minutes,durationEdited:false,activity:f.kind==='recall'||(isMaintenanceDay(s)&&s.sessions.some(x=>x.kind!=='daily'&&x.minutes>0&&x.date<today()))?'review':'theory',questions:0,hits:0,note:f.notes,cycleComplete:false,selections:[],recalls:(f.reviewIds??(f.reviewId?[f.reviewId]:[])).map(id=>{const r=s.reviews.find(x=>x.id===id);return {reviewId:id,attempt:id===f.reviewId?f.attempt:'',revealed:id===f.reviewId?f.answerRevealed:false,rating:'good',nextDue:nextRecallDate(r?.stage??0,'good')};})};
  else {if(!f.summary.durationEdited)f.summary.minutes=minutes;f.summary.note=f.notes;}
  f.phase='summary';
 }

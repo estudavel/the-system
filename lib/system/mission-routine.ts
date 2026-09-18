@@ -1,11 +1,11 @@
-import {type State,type MissionPlan,missionPlanFor,shiftDay,today} from './model.ts';
+import {type State,type MissionPlan,missionPlanFor,isMissionRestDay,isMaintenanceDay,shiftDay,today} from './model.ts';
 
 /** Future schedule only; never reconstruct completion from today's mutable queues. */
 export function missionWeek(s:State,start=today()){
  return Array.from({length:7},(_,i)=>{
   const date=shiftDay(start,i),plan=missionPlanFor(s,date);
-  const rest=!!plan&&!plan.activeDays.includes(new Date(date+'T12:00:00').getDay());
-  return {date,rest,personalized:!!plan,goals:plan?.goals??null};
+  const rest=isMissionRestDay(s,date),maintenance=isMaintenanceDay(s,date);
+  return {date,rest,maintenance,maintenanceTarget:plan?.maintenance?.reviews??1,personalized:!!plan,goals:plan?.goals??null};
  });
 }
 export function cancelPendingMissionPlan(s:State,date=today()){

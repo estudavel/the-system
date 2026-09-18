@@ -1,9 +1,10 @@
+import {cycleBinding} from './cycle-planner.ts';
 import {type State,type ContestSubject,type Microtopic,type ActiveFocus,type Review,uid,today,shiftDay,recordStudy,addFeed,stats,subjectStats,streak} from './model.ts';
 
 export const recallIntervals=[1,3,7,14,30] as const;
 export type Rating='hard'|'good'|'easy';
 export type PortalRank='S'|'A'|'B'|'C'|'D';
-export type Recommendation={courseId?:string|null;reviewIds?:string[];id:string;kind:'recall'|'portal'|'cycle'|'reinforcement';title:string;subtitle:string;score:number;priority:number;rank:PortalRank;reason:string;subjectId:string|null;microtopicId:string|null;reviewId:string|null;blockId:string|null;group:number};
+export type Recommendation={goalMinutes?:number;courseId?:string|null;reviewIds?:string[];id:string;kind:'recall'|'portal'|'cycle'|'reinforcement';title:string;subtitle:string;score:number;priority:number;rank:PortalRank;reason:string;subjectId:string|null;microtopicId:string|null;reviewId:string|null;blockId:string|null;group:number};
 export function portalRank(score:unknown):PortalRank {const n=typeof score==='number'&&Number.isFinite(score)?score:0;return n>=20?'S':n>=10?'A':n>=5?'B':n>=2?'C':'D';}
 export function calculatePriority(weight:unknown,macro:unknown,micro:unknown){
   const read=(v:unknown,fallback:number,max:number)=>v===null||v===undefined||v===''?fallback:typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max?v:NaN;
@@ -30,12 +31,12 @@ export function recommendations(s:State,date=today()):Recommendation[]{
       queue.push({id:`micro:${micro.id}`,kind:started?'reinforcement':'portal',title:micro.title,subtitle:course.name,score:base.score,priority:base.score*factor,rank:base.rank,reason:`${started?'Caçada anterior ainda incompleta. ':''}Score ${base.score.toFixed(2)} × incompletude ${factor.toFixed(2)}. ${remaining.length}/${all.length} microtemas pendentes. ${course.macro===null?'Defina a representatividade para refinar a prioridade.':''}`,subjectId:course.subjectId,microtopicId:micro.id,reviewId:null,blockId:null,group:started?7:rankGroup});
     }
   }
-  const blocks=[...s.cycleBlocks].filter(x=>!x.done&&x.subject.trim()).sort((a,b)=>b.weight-a.weight||a.number-b.number);
-  for(const b of blocks)queue.push({id:`cycle:${b.id}`,kind:'cycle',title:b.subject,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:b.weight,rank:'D',reason:`Peso ${b.weight.toFixed(2)}, relevância ${b.relevance.toFixed(1)}%. Desempate pela ordem do ciclo.`,subjectId:null,microtopicId:null,reviewId:null,blockId:b.id,group:6});
+  const blocks=[...s.cycleBlocks].filter(x=>!x.done&&x.subject.trim()&&cycleBinding(s,x).available).sort((a,b)=>a.number-b.number);
+  for(const b of blocks){const link=cycleBinding(s,b);queue.push({id:`cycle:${b.id}`,kind:'cycle',title:link.title,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:21-b.number,rank:'D',reason:`Siga a ordem planejada do ciclo. Meta: ${b.durationMinutes??60} minutos.`,subjectId:link.subjectId,courseId:link.courseId,goalMinutes:b.durationMinutes??60,microtopicId:null,reviewId:null,blockId:b.id,group:6});}
   return queue.sort((a,b)=>a.group-b.group||b.priority-a.priority);
 }
 export function elapsedMs(f:ActiveFocus,now=Date.now()){return Math.max(0,f.accumulatedMs+(f.startedAt===null?0:Math.max(0,now-f.startedAt)));}
-export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=25){
+export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item?.goalMinutes??25){
   if(s.activeFocus)throw Error('Retome ou finalize a caçada em andamento antes de abrir outra.');
   s.activeFocus={id:uid(),courseId:item?.courseId??(item?.microtopicId?s.microtopics.find(m=>m.id===item.microtopicId)?.courseId:null)??null,reviewIds:item?.reviewIds??(item?.reviewId?[item.reviewId]:[]),kind:item?.kind??'free',title:item?.title??'Foco livre',subtitle:item?.subtitle??'Caçada pessoal',subjectId:item?.subjectId??null,microtopicId:item?.microtopicId??null,reviewId:item?.reviewId??null,blockId:item?.blockId??null,startedAt:now,accumulatedMs:0,lastSeenAt:now,goalMinutes:goal,notes:'',attempt:'',answerRevealed:false,createdAt:new Date(now).toISOString(),recovered:false};
   const f=s.activeFocus;f.summary={minutes:0,durationEdited:false,activity:f.kind==='recall'?'review':'theory',questions:0,hits:0,note:'',cycleComplete:false,selections:[],recalls:(f.reviewIds??[]).map(id=>{const r=s.reviews.find(x=>x.id===id),stage=(r?.stage??0)+1;return {reviewId:id,attempt:'',revealed:false,rating:'good',nextDue:stage>4?null:shiftDay(today(),recallIntervals[stage])};})};
@@ -75,7 +76,7 @@ export function finishFocus(s:State,complete:boolean,now=Date.now(),rating:Ratin
   if(complete&&f.reviewId&&!s.reviews.some(x=>x.id===f.reviewId&&!x.done))throw Error('O recall já foi concluído ou removido.');
   if(complete&&f.blockId&&!s.cycleBlocks.some(x=>x.id===f.blockId))throw Error('O bloco não pertence mais ao ciclo atual. Salve o tempo sem concluir.');
   let nextDue:string|null=null;
-  if(seconds>0)recordStudy(s,f.title,f.kind==='free'?'free-focus':f.kind==='portal'?'portal':f.kind==='reinforcement'?'reinforcement':f.kind==='recall'?'recall':'cycle',seconds/60,f.subjectId,{seconds,note:f.notes,origin:f.kind==='free'?'focus':'agent',microtopicId:f.microtopicId,focusId:f.id,completed:complete,startedAt:f.createdAt,...(f.blockId?{blockId:f.blockId}:{})});
+  if(seconds>0)recordStudy(s,f.title,f.kind==='free'?'free-focus':f.kind==='portal'?'portal':f.kind==='reinforcement'?'reinforcement':f.kind==='recall'?'recall':'cycle',seconds/60,f.subjectId,{seconds,courseId:f.courseId??null,note:f.notes,origin:f.kind==='free'?'focus':'agent',microtopicId:f.microtopicId,focusId:f.id,completed:complete,startedAt:f.createdAt,...(f.blockId?{blockId:f.blockId}:{})});
   if(complete&&f.microtopicId&&f.kind!=='recall'){
     const micro=s.microtopics.find(x=>x.id===f.microtopicId);if(!micro)throw Error('O microtema foi removido. Salve a caçada sem concluir o portal.');
     micro.done=true;micro.completedAt=new Date(now).toISOString();nextDue=scheduleFirstReview(s,micro);markQuest(s,1);

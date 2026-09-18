@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import {useSystem} from '@/lib/system/store';
+import {type Review,formatDate} from '@/lib/system/model';
+import {reviewContentHistory} from '@/lib/system/review-agenda';
+export function ReviewHistory({review}:{review:Review}){
+ const {state}=useSystem();const [open,setOpen]=useState(false),[limit,setLimit]=useState(5);
+ const history=open?reviewContentHistory(state,review):null;
+ return <details className="review-content-history" onToggle={e=>setOpen(e.currentTarget.open)}><summary>Histórico {review.microtopicId?'deste conteúdo':review.subjectId?'da matéria e desta revisão':'desta revisão'}</summary>{history&&<div className="form-stack"><p className="small muted">Só aparecem registros vinculados. Sessões de um tema inteiro sem microtema selecionado não são atribuídas a este conteúdo.</p><h4>Revisões pendentes</h4>{history.pending.length?<ul>{history.pending.map(r=><li key={r.id}>R{(r.stage??0)+1} · {r.due?formatDate(r.due):'Sem data'}</li>)}</ul>:<p className="small muted">Nenhuma revisão pendente nesta sequência.</p>}<h4>Sessões registradas · {history.sessions.length}</h4>{history.sessions.length?<ul>{history.sessions.slice(0,limit).map(s=><li key={s.id}><strong>{formatDate(s.date)} · {s.minutes.toLocaleString('pt-BR',{maximumFractionDigits:1})} min</strong><p>{s.title}</p>{s.note&&<p className="small muted preserve-lines">{s.note}</p>}</li>)}</ul>:<p className="small muted">Nenhuma sessão vinculada encontrada.</p>}<h4>Exercícios de memória · {history.recalls.length}</h4>{history.recalls.length?<ul>{history.recalls.slice(0,limit).map(h=><li key={h.id}><strong>{formatDate(h.date)} · {h.rating==='hard'?'Difícil':h.rating==='good'?'Bom':'Fácil'}</strong><p className="preserve-lines">{h.attempt}</p><p className="small muted">{h.nextDue?`Data prevista ao concluir: ${formatDate(h.nextDue)}`:'Série concluída naquela tentativa'}</p></li>)}</ul>:<p className="small muted">Nenhuma tentativa registrada.</p>}{(history.sessions.length>limit||history.recalls.length>limit)&&<button className="btn secondary" onClick={()=>setLimit(n=>n+10)}>Ver mais registros</button>}</div>}</details>;
+}

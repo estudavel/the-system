@@ -2,6 +2,7 @@
 import {PageHeading} from './common';
 const chapters=[
  {title:'Revisões: quando o conteúdo volta?',paragraphs:[
+ 'No Calendário, consulte as datas. Em Revisões, use os filtros para consultar atrasadas, de hoje, futuras ou sem data. O histórico de cada item reúne sessões vinculadas e tentativas de memória. Navegar pela agenda não altera datas nem conclui revisões.',
  'Ao salvar uma caçada e concluir um microtema pela primeira vez, você agenda sua primeira revisão, normalmente para amanhã. É possível ajustar a data no resumo. Marcar apenas “em andamento” registra o estudo sem iniciar essa sequência.',
  'Os intervalos padrão são: R1 em 1 dia após concluir o conteúdo; R2 em 3 dias após realizar R1; R3 em 7 dias após R2; R4 em 14 dias após R3; R5 em 30 dias após R4. São intervalos contados da revisão realizada, não do primeiro estudo.',
  'Primeiro escreva o que conseguiu lembrar. Depois consulte a resposta e avalie: Difícil volta uma etapa, sem passar de R1; Bom avança uma; Fácil avança duas. Ao ultrapassar R5, a sequência termina.',
@@ -10,13 +11,14 @@ const chapters=[
  'As caixas de revisão no cadastro de uma matéria são controles de progresso. Marcar uma caixa ali não cria, por si só, uma revisão com data na fila.'
  ]},
  {title:'Missão diária: marcar e resgatar são passos diferentes',paragraphs:[
- 'Abra o ícone no canto superior direito da missão. Em Personalizar, ajuste o ritmo e confira a prévia antes de salvar. Próximos dias mostra a programação salva e permite desfazer o ajuste de amanhã antes de ele começar. Resgates guarda as missões confirmadas e suas etapas originais.',
+ 'Ao personalizar sua semana, os dias fora do treinamento passam a ser manutenção: uma meta menor de revisões ou recalls, limitada aos itens disponíveis. Sem itens na fila, salve cinco minutos de revisão de um conteúdo; quem ainda não tem estudo anterior pode começar com teoria. Descansos de configurações antigas são preservados até você salvar a nova rotina, que vale no dia seguinte.',
+ 'Abra o ícone no canto superior direito da missão. Em Personalizar, ajuste o ritmo e confira a prévia antes de salvar. O Calendário mostra a programação salva. Em Personalizar, você pode desfazer o ajuste de amanhã antes de ele começar. Resgates guarda as missões confirmadas e suas etapas originais.',
  'Em Personalizar missão, escolha teoria, questões, revisões, exercícios de memória (recalls), simulados, erros e blocos do ciclo, com metas e dias ativos próprios. As alterações valem amanhã. Até personalizar, as seis etapas anteriores continuam disponíveis.',
  'As missões personalizadas acompanham automaticamente os registros do dia. Questões contam nas caçadas e simulados datados, não nas baterias acumuladas. Após completar todas as metas, resgate a missão para restaurar o HP para 100 e receber 100 XP. O resgate registra atividade naquele dia e conta para sua sequência. Não concede gold diretamente.',
  'Desafio de masmorra reconhece os simulados registrados na data da prova, uma vez por simulado. Análise de drop conta a primeira revisão registrada de cada erro. Avanço do caçador conta a primeira conclusão de cada bloco no histórico. Reabrir itens não gera novas conclusões para essas missões. Erros antigos já revisados ficam preservados, sem inventar uma data de revisão.',
  'No registro manual, selecione Teoria, Questões, Revisão ou Prática. Em Questões, informe quantidade e acertos. Não registre novamente resultados que já estão nas dungeons ou baterias. Registrar tempo de revisão não conclui itens da fila.',
  'Nos dias ativos, começa uma missão nova. Etapas incompletas não passam para o outro dia. Se faltarem revisões ou recalls, a meta se limita aos itens disponíveis; sem nenhum item, a etapa fica dispensada do resgate. Se todas estiverem dispensadas, não há recompensa para resgatar. Absorção de mana conta apenas caçadas registradas com a atividade Teoria; registros sem essa classificação não entram nessa meta.',
- 'Dias de descanso programados não geram perda de HP nem recompensa. Preservam a sequência, mas não contam como dias estudados. Deixar uma missão incompleta num dia ativo não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
+ 'Somente descansos de configurações antigas preservadas não geram perda de HP nem recompensa. Preservam a sequência, mas não contam como dias estudados. Nos dias de manutenção, estudo e resgate contam para a sequência normalmente. Deixar uma missão incompleta num dia de treinamento ou manutenção não significa perder HP automaticamente: estudos registrados e a proteção do dia anterior também são considerados.'
  ]},
  {title:'HP, proteção e zona de perigo',paragraphs:[
  'Um dia ativo encerrado gera perda de 20 HP somente se não tiver estudo registrado, missão resgatada ou proteção de uma atividade registrada no dia anterior. O HP nunca fica abaixo de zero.',
@@ -36,6 +38,7 @@ const chapters=[
  'Corrigir ou excluir registros pode alterar XP, nível e saldo. Evite registrar as mesmas questões duas vezes em áreas diferentes.'
  ]},
  {title:'Como o agente escolhe o próximo estudo',paragraphs:[
+ 'No Ciclo de estudos, Gerar ciclo combina prioridade escolhida, peso, incidência, desempenho, conteúdos pendentes e tempo sem estudar. Confira os critérios e ajuste a prévia. Aplicar reorganiza apenas blocos sem conclusão anterior, sem criar tempo ou recompensas. Os blocos vinculados usam o cadastro original e levam esse vínculo ao foco e ao histórico. O ciclo segue a ordem numerada e não agenda datas; na manutenção, priorize Revisões.',
  'O agente organiza a fila por regras. Normalmente, revisões devidas vêm primeiro; depois, temas pendentes conforme peso, incidência e conteúdos restantes; por último, blocos do ciclo.',
  'Temas já estudados recebem um bônus de retomada de 15% na prioridade. Em “Por que este tema?”, você pode conferir o motivo da sugestão.',
  '“Hoje quero outro tema” coloca sua escolha à frente naquele dia. “Deixar para depois” oculta a sugestão até amanhã, sem alterar a data da revisão ou concluir o conteúdo.',

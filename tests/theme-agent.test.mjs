@@ -47,3 +47,9 @@ test('discarding the summary discards checklist, corrected time and questions',(
  const {s,micros}=setup();openSessionSummary(s,at+60*60000);s.activeFocus.summary.selections=[{microtopicId:micros[0].id,status:'done',due:shiftDay(today(),1)}];
  discardFocus(s);assert.equal(s.sessions.length,0);assert.equal(s.reviews.length,0);assert.equal(stats(s).gold,0);assert.equal(stats(s).conquered,0);
 });
+
+test('first session receipt guides only the first saved study, never a discarded attempt',()=>{
+ const {s,item}=setup();openSessionSummary(s,at+10*60000);const receipt=saveSessionSummary(s);assert.equal(receipt.firstStudy,true);
+ startFocus(s,item,at+11*60000);openSessionSummary(s,at+12*60000);assert.equal(saveSessionSummary(s).firstStudy,false);
+ const {s:empty,item:other}=setup();discardFocus(empty);startFocus(empty,other,at);openSessionSummary(empty,at+60000);assert.equal(saveSessionSummary(empty).firstStudy,true);
+});

@@ -1042,3 +1042,18 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
  .account-admin .access-filters{gap:14px}
  .account-admin .account-import-preview{padding:14px;gap:12px}
 }
+
+/* First study guidance: intrinsic-safe columns and restrained visuals. */
+.onboarding-panel,.study-guidance,.first-study-checklist,.first-study-checklist li>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.onboarding-panel .field input{width:100%;min-width:0;box-sizing:border-box}
+.onboarding-panel nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.onboarding-panel nav .btn{min-width:0;white-space:normal;height:auto;min-height:44px}
+.first-study-checklist{list-style:none;padding:0;display:grid;gap:18px}
+.first-study-checklist li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.first-study-checklist p{margin:6px 0}
+.study-guidance{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:left;font-size:.875rem;background:rgba(12,25,43,.5)}
+.study-guidance summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--text)}
+.study-guidance p{margin:8px 0;line-height:1.6}
+.study-guidance ul{padding-left:18px}
+.focus-stage .study-guidance{width:min(100%,580px);align-self:center}
+@media(max-width:480px){.onboarding-panel nav{grid-template-columns:minmax(0,1fr)}.study-guidance{padding:12px}.session-summary .form-grid{grid-template-columns:minmax(0,1fr)}}

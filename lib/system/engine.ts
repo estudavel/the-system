@@ -1,4 +1,4 @@
-import {cycleBinding} from './cycle-planner.ts';
+import {cycleBinding,cycleTopics} from './cycle-planner.ts';
 import {type State,type ContestSubject,type Microtopic,type ActiveFocus,type Review,uid,today,shiftDay,recordStudy,addFeed,stats,subjectStats,streak} from './model.ts';
 
 export const recallIntervals=[1,3,7,14,30] as const;
@@ -38,6 +38,7 @@ export function recommendations(s:State,date=today()):Recommendation[]{
 export function elapsedMs(f:ActiveFocus,now=Date.now()){return Math.max(0,f.accumulatedMs+(f.startedAt===null?0:Math.max(0,now-f.startedAt)));}
 export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item?.goalMinutes??25){
   if(s.activeFocus)throw Error('Retome ou finalize a caçada em andamento antes de abrir outra.');
+  if(item?.kind==='cycle'){const block=s.cycleBlocks.find(b=>b.id===item.blockId);if(!block||block.done||!cycleBinding(s,block).available)throw Error('Bloco indisponível. Confira seu ciclo.');if(item.courseId&&!cycleTopics(s,block.id).some(t=>t.courseId===item.courseId))throw Error('O tema não pertence mais a este bloco. Escolha novamente.');}
   s.activeFocus={id:uid(),courseId:item?.courseId??(item?.microtopicId?s.microtopics.find(m=>m.id===item.microtopicId)?.courseId:null)??null,reviewIds:item?.reviewIds??(item?.reviewId?[item.reviewId]:[]),kind:item?.kind??'free',title:item?.title??'Foco livre',subtitle:item?.subtitle??'Caçada pessoal',subjectId:item?.subjectId??null,microtopicId:item?.microtopicId??null,reviewId:item?.reviewId??null,blockId:item?.blockId??null,startedAt:now,accumulatedMs:0,lastSeenAt:now,goalMinutes:goal,notes:'',attempt:'',answerRevealed:false,createdAt:new Date(now).toISOString(),recovered:false};
   const f=s.activeFocus;f.summary={minutes:0,durationEdited:false,activity:f.kind==='recall'?'review':'theory',questions:0,hits:0,note:'',cycleComplete:false,selections:[],recalls:(f.reviewIds??[]).map(id=>{const r=s.reviews.find(x=>x.id===id),stage=(r?.stage??0)+1;return {reviewId:id,attempt:'',revealed:false,rating:'good',nextDue:stage>4?null:shiftDay(today(),recallIntervals[stage])};})};
 }

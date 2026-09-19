@@ -56,5 +56,16 @@ export function applyCycle(s:State,proposal:CycleProposal){
  const slots=cycleEditable(s),ids=new Set(slots.map(b=>b.id));
  if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)))throw Error('Blocos indisponíveis. Gere outra prévia.');
  const rows=proposal.rows.map(r=>({...r,candidate:scoreCycle(s,r.key,r.priority)}));
+ s.cycleCatalogFingerprint=cycleCatalogFingerprint(s);
  for(const block of slots){const row=rows.find(r=>r.blockId===block.id);Object.assign(block,{subject:row?.candidate.title??'',discipline:row?.candidate.discipline??null,courseId:row?.candidate.courseId??null,subjectId:row?.candidate.subjectId??null,weight:row?.candidate.score??1,relevance:row?.candidate.incidence??0,durationMinutes:proposal.minutes,generated:!!row});}
+}
+
+/** Catalog inputs only: studying does not repeatedly invalidate a plan. */
+export function cycleCatalogFingerprint(s:State){return JSON.stringify({courses:s.contestSubjects.map(c=>[c.id,c.name,c.discipline,c.weight,c.incidence,c.macro,c.subjectId]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),subjects:s.subjects.map(c=>[c.id,c.name,c.discipline,c.archived]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))});}
+export function cycleNeedsReview(s:State){return !!s.cycleCatalogFingerprint&&s.cycleBlocks.some(b=>b.generated&&!b.done)&&s.cycleCatalogFingerprint!==cycleCatalogFingerprint(s);}
+export function cycleTopics(s:State,blockId:string){
+ const b=s.cycleBlocks.find(b=>b.id===blockId);if(!b||b.done||!cycleBinding(s,b).available)return [];
+ const ids=b.discipline?cycleCandidates(s).find(c=>c.key===b.discipline)?.courseIds??[]:b.courseId?[b.courseId]:[];
+ const isolated={...s,contestSubjects:s.contestSubjects.map(c=>({...c,discipline:''}))};
+ return ids.map(id=>{const c=scoreCycle(isolated,`course:${id}`);const reasons=[c.incidence!==null?`Incidência: ${Number(c.incidence.toFixed(1))}%`:null,c.weight!==null?`Peso: ${c.weight}`:null,c.accuracy!==null?`${c.accuracy.toFixed(0)}% de acertos em ${c.questions} questões`:null,c.total?`${c.pending} de ${c.total} microtemas pendentes`:null,c.last?`Último estudo: ${c.last}`:'Sem estudo registrado'];return {...c,reason:reasons.filter(Boolean).join(' · ')};}).sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key));
 }

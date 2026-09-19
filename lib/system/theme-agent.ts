@@ -1,3 +1,4 @@
+import {cycleBinding} from './cycle-planner.ts';
 import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed} from './model.ts';
 import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,recallIntervals,type Recommendation,type Rating} from './engine.ts';
 
@@ -100,5 +101,6 @@ export function saveSessionSummary(s:State){
   let q=draft.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};draft.quests.push(q);}if(!q.claimed)q.steps[1]=true;
  }
  draft.activeFocus=null;draft.agentChoice=null;addFeed(draft,`Caçada salva: ${f.title}. ${(seconds/60).toFixed(1)} min · ${studied.length} microtemas abordados.`);
- Object.assign(s,draft);return {firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
+ const nextBlock=f.blockId?[...draft.cycleBlocks].sort((a,b)=>a.number-b.number).find(b=>!b.done&&b.subject.trim()&&cycleBinding(draft,b).available):undefined;
+ Object.assign(s,draft);return {cycle:f.blockId?{completed:data.cycleComplete,next:nextBlock?{title:cycleBinding(draft,nextBlock).title,number:nextBlock.number,minutes:nextBlock.durationMinutes??60}:null}:null,firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
 }

@@ -1180,3 +1180,7 @@ html[data-penalty="true"] :is(.text-link:hover,.nav-button:hover,.icon-button:ho
 html[data-penalty="true"] :is(.penalty-world,.route-memory,.route-combat,.route-rebuild){--route-color:#ff7e8b}
 html[data-penalty="true"][data-contrast="true"]{--muted-foreground:#f4d7de;--border:#c07586;--input:#d68a9c}
 html[data-penalty="true"][data-contrast="true"] .panel{background:#240d16;border-color:#c07586}
+.immersive-penalty[data-slot="dialog-content"]{inset:0;margin:0;transform:none;translate:none;--tw-translate-x:0px;--tw-translate-y:0px;width:100%;max-width:none;height:100dvh;max-height:none;display:block;padding:0 clamp(16px,4vw,48px) max(24px,env(safe-area-inset-bottom));border:0;border-radius:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;isolation:isolate;background:radial-gradient(ellipse at 50% 20%,#71172b38,transparent 65%),#16090ef7;color:#fff0f2}
+.penalty-fullscreen-toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:env(safe-area-inset-top);background:#16090ef5;border-bottom:1px solid #ff869c24}
+.penalty-fullscreen-toolbar .eyebrow{color:#d3aeb7;overflow-wrap:anywhere}.penalty-fullscreen-toolbar .icon-button{width:44px;height:44px;color:#ffd2d9;flex-shrink:0}
+.immersive-penalty .penalty-world{padding-top:16px}.immersive-penalty .penalty-world-header{padding-top:24px}

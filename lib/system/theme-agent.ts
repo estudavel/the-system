@@ -96,7 +96,7 @@ export function saveSessionSummary(s:State){
   else scheduled.push({title:old.title,due:null});
  }
  if(data.cycleComplete&&f.blockId){const b=draft.cycleBlocks.find(x=>x.id===f.blockId);if(!b)throw Error('Bloco removido.');b.done=true;b.completedAt=new Date().toISOString();}
- recordStudy(draft,f.title,f.kind==='free'?'free-focus':f.kind==='recall'?'recall':f.kind==='cycle'?'cycle':f.kind==='reinforcement'?'reinforcement':'portal',seconds/60,f.subjectId,{seconds,focusId:f.id,courseId:f.courseId??null,activity:data.activity,questions:data.questions,hits:data.hits,studied:studied.map(({microtopicId,title,status})=>({microtopicId,title,status})),note:data.note,origin:f.kind==='free'?'focus':'agent',completed:f.kind==='cycle'?data.cycleComplete:true,blockId:f.blockId??undefined});
+ recordStudy(draft,f.title,f.kind==='free'?'free-focus':f.kind==='recall'?'recall':f.kind==='cycle'?'cycle':f.kind==='reinforcement'?'reinforcement':'portal',seconds/60,f.subjectId,{seconds,focusId:f.id,courseId:f.courseId??null,microtopicId:f.microtopicId??null,activity:data.activity,questions:data.questions,hits:data.hits,studied:studied.map(({microtopicId,title,status})=>({microtopicId,title,status})),note:data.note,origin:f.kind==='free'?'focus':'agent',completed:f.kind==='cycle'?data.cycleComplete:true,blockId:f.blockId??undefined});
  if(studied.some(x=>x.status==='done')&&data.activity==='theory'){
   let q=draft.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};draft.quests.push(q);}if(!q.claimed)q.steps[1]=true;
  }

@@ -81,6 +81,17 @@ export function scheduleMissionPlan(s:State,input:Omit<MissionPlan,'effectiveFro
  const plan=missionPlanSchema.parse({...input,effectiveFrom:shiftDay(date,1)});
  s.missionPlans=[...(s.missionPlans??[]).filter(p=>p.effectiveFrom<plan.effectiveFrom),plan];
 }
+/** The first onboarding choice can take effect today; subsequent edits keep the next-day rule. */
+export function canStartFirstMissionToday(s:State,date=today()){
+ return s.profile.createdDay===date&&s.onboarding?.step===2&&!s.preferences.onboardingDismissed&&
+  !(s.missionPlans?.length)&&!s.sessions.length&&!s.simulations.length&&!s.quests.some(q=>q.date===date)&&
+  !s.reviews.some(r=>r.done&&r.completedAt&&localDay(new Date(r.completedAt))===date);
+}
+export function scheduleFirstMission(s:State,input:Omit<MissionPlan,'effectiveFrom'>,date=today()){
+ if(!canStartFirstMissionToday(s,date))throw Error('A primeira missão do dia já foi iniciada. Programe os ajustes para amanhã.');
+ const plan=missionPlanSchema.parse({...input,effectiveFrom:date});
+ s.missionPlans=[...(s.missionPlans??[]),plan];
+}
 /** Preserve first completion evidence when a checklist is reopened. */
 export function completeStudyError(s:State,errorId:string){
  const error=s.errors.find(e=>e.id===errorId);if(!error)throw Error('Erro não encontrado.');if(error.done)return;

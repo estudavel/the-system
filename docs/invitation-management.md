@@ -2,6 +2,16 @@
 
 Published first to Sites. GitHub release requires separate owner approval.
 
+## Access diagnostics and administrative history
+
+The admin panel derives five steps from recorded facts: creation, email submission or link generation, email confirmation, accepted password setup, and first successful study-state load. The email step does **not** claim delivery. Older accepted accounts without a dated confirmation show completion with an unavailable timestamp. Incomplete invitations use a server-side Auth user lookup only for the confirmed timestamp; the account data is never returned wholesale to the browser.
+
+The additive `supabase/schema/access-history.sql` adds `app_members.first_access_at` and a service-only `access_events` table. This migration does not modify existing accounts or study payloads. The first successful account load records the timestamp once; earlier first visits cannot be reconstructed, so historical timestamps remain blank until an account loads again. A member can only call the server action for their own authenticated account, after checking membership and password setup.
+
+The server records administrative creations, approvals, renewals, corrections, revocations, archives, access changes and failures. Events record the actor, target, action, outcome and time. They contain no invitation link, token, password or internal note. Email-related outcomes mean **email submission requested** or **link generated**. Event insertion is separate from the action; if it fails after a successful operation, the response marks `auditWarning`, and the UI asks the administrator to check the result. Only the server role can read and insert events; no client role can query the table directly. The UI loads history in pages of 100; events before this change are still represented by the historical invitation and request rows, not invented audit events.
+
+The account screen interprets expired or invalid authentication-link callbacks and gives two next steps: sign in if the user already has a password, or request a renewed link through support. The administrative filter and sort settings are stored only in the administrator's browser under their account ID; selection, invitation links and notes are not stored in those preferences.
+
 ## Data and service
 
 Apply `supabase/schema/invitation-management.sql` once, after the account-access and access-requests schemas. The hosted migration was applied as `invitation_management`. Deploy both `supabase/functions/account-admin/index.js` and `invitations.js` as `account-admin`. The public request-access route still permits anonymous submissions; every other route verifies the bearer token, current membership and administrator role. The password-completion route is limited to the authenticated account itself.

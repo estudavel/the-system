@@ -14,6 +14,7 @@ import {LoginBackdrop} from './login-backdrop';
 const AccessRequestForm=dynamic(()=>import('./access-request').then(m=>m.AccessRequestForm));
 const PasswordSetup=dynamic(()=>import('./account-access').then(m=>m.PasswordSetup));
 import {pendingKey,type Pending} from './cloud-sync';
+import {authLinkFailure} from '@/lib/cloud/auth-link';
 type Loaded={state:State;revision:number;pending?:Pending};
 
 export default function CloudApp(){
@@ -42,14 +43,15 @@ export default function CloudApp(){
    }
    setChecking(false);
   });
-  const url=new URL(window.location.href),token=url.searchParams.get('invite_token');
-  if(token){window.history.replaceState({},'',url.pathname);void client.auth.verifyOtp({token_hash:token,type:'invite'}).then(({error})=>{if(error)setAuthError('O convite expirou ou já foi utilizado. Entre com sua senha ou peça um novo acesso.');else setSetup(true);});}
+  const url=new URL(window.location.href),token=url.searchParams.get('invite_token'),linkProblem=authLinkFailure(url.hash);
+  if(linkProblem){window.history.replaceState({},'',url.pathname);setAuthError(linkProblem==='expired'?'Este link expirou ou já foi usado.':'Este link de acesso não é válido.');}
+  if(token){window.history.replaceState({},'',url.pathname);void client.auth.verifyOtp({token_hash:token,type:'invite'}).then(({error})=>{if(error)setAuthError('Este convite expirou ou já foi usado.');else setSetup(true);}).catch(()=>setAuthError('Não foi possível conferir o convite. Verifique sua conexão e solicite outro link se o problema continuar.'));}
   return()=>{active=false;authVersion++;subscription.unsubscribe();};
  },[]);
  if(!cloudConfigured)return <Frame title="Portal em preparação"><p>A conexão da sua conta está sendo configurada. Seus registros continuam disponíveis no endereço anterior.</p></Frame>;
  if(checking)return <Frame title="Abrindo o portal…"/>;
  if(user&&setup)return <PasswordSetup onDone={()=>{recoveryMode.current=false;setSetup(false);}}/>;
- if(authError&&!user)return <Frame title="Convite indisponível"><p>{authError}</p><button className="btn secondary" onClick={()=>setAuthError('')}>Voltar ao login</button></Frame>;
+ if(authError&&!user)return <Frame title="Não foi possível abrir o link"><p>{authError}</p><p className="small muted">Se você já definiu uma senha, entre normalmente. Se ainda está criando sua conta, peça ao administrador a renovação do convite. Um link antigo não precisa ser enviado novamente.</p><div className="button-row"><button className="btn secondary" onClick={()=>setAuthError('')}>Entrar com minha senha</button><a className="btn secondary" href="mailto:suporte@estudavel.app?subject=Renova%C3%A7%C3%A3o%20de%20convite%20The%20System">Pedir novo link ao suporte</a></div></Frame>;
  return user?<Account key={user.id} user={user} intent={intent} onResumed={resumed}/>:<><SystemApp key="visitor" seed={demo} storageKey="the-system:visitor" onAccess={requestAccess}/><Dialog open={loginOpen} onOpenChange={open=>{setLoginOpen(open);if(!open)resumed();}}><DialogContent className="system-modal visitor-login-modal"><DialogHeader><DialogTitle>Sua jornada começa aqui</DialogTitle><DialogDescription>Entre para registrar seus estudos e acompanhar sua evolução.</DialogDescription></DialogHeader><Login embedded/><LoginBackdrop/></DialogContent></Dialog></>;
 }
 function Frame({title,children}:{title:string;children?:React.ReactNode}){return <main id="main-content" className="cloud-screen"><LoginBackdrop/><section className="panel cloud-panel"><div className="auth-sigil" aria-hidden="true">◇</div><span className="eyebrow auth-brand">THE SYSTEM</span><h1>{title}</h1>{children}</section></main>;}
@@ -63,6 +65,7 @@ function Login({embedded=false}:{embedded?:boolean}){
 function Account({user,intent,onResumed}:{user:User;intent:VisitorIntent|null;onResumed:()=>void}){
  const [member,setMember]=useState<{role:string;active:boolean}|null>(null);
  const [loaded,setLoaded]=useState<Loaded|null>(null),[error,setError]=useState(''),[empty,setEmpty]=useState(false),[candidate,setCandidate]=useState<State|null>(null),[busy,setBusy]=useState(false),[conflict,setConflict]=useState<Pending|null>(null);
+ const accessRecorded=useRef(false);
  async function load(){
   setError('');setBusy(true);
   try{
@@ -83,6 +86,7 @@ function Account({user,intent,onResumed}:{user:User;intent:VisitorIntent|null;on
   }catch{setError('Não foi possível carregar seus dados. Nenhum registro foi substituído. Tente novamente.');}finally{setBusy(false);}
  }
  useEffect(()=>{void load();},[]);
+ useEffect(()=>{if(!loaded||accessRecorded.current)return;accessRecorded.current=true;void cloudClient().functions.invoke('account-admin',{body:{action:'first-access'}}).catch(()=>{});},[loaded]);
  async function importState(state:State){
   setBusy(true);setError('');
   const pending:Pending={state:cloudSnapshot(state),revision:0,id:crypto.randomUUID()};

@@ -1,4 +1,5 @@
 import {cycleBinding,cycleTopics} from './cycle-planner.ts';
+import {currentObjective,reviewAvailable} from './content-organization.ts';
 import {type State,type ContestSubject,type Microtopic,type ActiveFocus,type Review,uid,today,shiftDay,recordStudy,addFeed,stats,subjectStats,streak} from './model.ts';
 
 export const recallIntervals=[1,3,7,14,30] as const;
@@ -18,12 +19,12 @@ export function coursePriority(course:ContestSubject,micro?:Microtopic){return c
 export function daysLate(due:string,date=today()){return Math.max(0,Math.round((Date.parse(date+'T12:00:00Z')-Date.parse(due+'T12:00:00Z'))/86400000));}
 export function recommendations(s:State,date=today()):Recommendation[]{
   const queue:Recommendation[]=[];
-  for(const r of s.reviews.filter(x=>!x.done&&x.due&&x.due<=date)){
+  for(const r of s.reviews.filter(x=>!x.done&&x.due&&x.due<=date&&(x.objectiveId??s.contestProfile.id)===currentObjective(s)&&reviewAvailable(s,x))){
     const micro=s.microtopics.find(x=>x.id===r.microtopicId),course=s.contestSubjects.find(x=>x.id===micro?.courseId);
     const base=course?coursePriority(course,micro).score:1,late=daysLate(r.due!,date),multiplier=2+Math.min(late,30)/10;
     queue.push({id:`review:${r.id}`,kind:'recall',title:r.title,subtitle:`R${(r.stage??0)+1} · ${course?.name??'Recuperação ativa'}`,score:base,priority:Math.max(1,base)*multiplier,rank:portalRank(base),reason:`${late?`${late} dia(s) de atraso`:'Recall previsto para hoje'}. Memória primeiro; multiplicador ${multiplier.toFixed(1)}×.`,subjectId:r.subjectId,microtopicId:r.microtopicId??null,reviewId:r.id,blockId:null,group:0});
   }
-  for(const course of s.contestSubjects){
+  for(const course of s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)&&!c.archived&&!s.subjects.find(x=>x.id===c.subjectId)?.archived&&!s.disciplines.find(d=>d.id===c.disciplineId)?.archived)){
     const all=s.microtopics.filter(m=>m.courseId===course.id),remaining=all.filter(m=>!m.done),factor=all.length?1+remaining.length/all.length:1;
     for(const micro of remaining){
       const base=coursePriority(course,micro),started=s.sessions.some(x=>x.microtopicId===micro.id&&(x.seconds??x.minutes*60)>0);
@@ -49,7 +50,7 @@ function markQuest(s:State,index:number){let q=s.quests.find(x=>x.date===today()
 export function scheduleFirstReview(s:State,micro:Microtopic){
   const current=s.reviews.find(r=>r.microtopicId===micro.id&&!r.done);if(current)return current.due;
   const course=s.contestSubjects.find(c=>c.id===micro.courseId),id=uid(),due=shiftDay(today(),1);
-  s.reviews.push({id,seriesId:id,title:micro.title,kind:'recall',subjectId:course?.subjectId??null,microtopicId:micro.id,due,done:false,answer:micro.notes,completedAt:null,stage:0});return due;
+  s.reviews.push({id,seriesId:id,title:micro.title,kind:'recall',subjectId:course?.subjectId??null,objectiveId:course?.objectiveId??currentObjective(s),microtopicId:micro.id,due,done:false,answer:micro.notes,completedAt:null,stage:0});return due;
 }
 export function rateRecall(s:State,reviewId:string,rating:Rating,attempt:string,record=true){
   const r=s.reviews.find(x=>x.id===reviewId);if(!r||r.done)throw Error('Este recall já foi concluído ou removido.');

@@ -7,7 +7,7 @@ const admin='11111111-1111-4111-8111-111111111111',invitee='22222222-2222-4222-8
 test('invitation lifecycle enforces expiry, permissions, cooldown, duplicates and completed-account protection',async()=>{
  const db=new PGlite();try{
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb default '{}',raw_app_meta_data jsonb default '{}',encrypted_password text);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;`);
- for(const path of ['supabase/migrations/202609110001_study_state.sql','supabase/migrations/20260912193415_account_access.sql','supabase/schema/access-requests.sql','supabase/schema/invitation-management.sql'])await db.exec(await readFile(path,'utf8'));
+ for(const path of ['supabase/migrations/202609110001_study_state.sql','supabase/migrations/20260912193415_account_access.sql','supabase/schema/access-requests.sql','supabase/schema/invitation-management.sql','supabase/schema/access-history.sql'])await db.exec(await readFile(path,'utf8'));
  await db.exec('grant all on public.app_members to service_role');
  await db.query('insert into auth.users(id,email,encrypted_password) values($1,$2,$3),($4,$5,$6)',[admin,'owner@example.test','hash',invitee,'invitee@example.test','hash']);
  await db.query("insert into public.app_members(user_id,email,role) values($1,'owner@example.test','admin')",[admin]);
@@ -35,10 +35,14 @@ test('invitation lifecycle enforces expiry, permissions, cooldown, duplicates an
  await db.query("update public.account_invitations set expires_at=now()-interval '1 second' where id=$1",[row.id]);await db.query("update public.app_members set invitation_expires_at=now()-interval '1 second' where user_id=$1",[invitee]);
  await assert.rejects(change(invitee,'accept'),/expirado/);
  await db.exec('reset role;set role authenticated');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[invitee]);
+ await assert.rejects(db.query('select * from public.access_events'),/permission denied/);
  await assert.rejects(db.query("select * from public.save_study_state('{\"version\":2}',0,$1)",[admin]),/inactive/);
  for(const table of ['account_invitations','access_requests'])await assert.rejects(db.query('select * from public.'+table),/permission denied/);
  await assert.rejects(change(admin,'create',{email:'evil@example.test'}),/permission denied/);
  await db.exec('reset role;set role service_role');
+ await db.query("insert into public.access_events(actor_id,subject_user_id,subject_email,action,outcome) values($1,$2,'invitee@example.test','invite','email_requested')",[admin,invitee]);
+ assert.equal((await db.query('select count(*)::int as n from public.access_events')).rows[0].n,1);
+ await assert.rejects(db.query('delete from public.access_events'),/permission denied/);
  await db.query("update public.account_invitations set expires_at=now()+interval '1 hour' where id=$1",[row.id]);await db.query("update public.app_members set invitation_expires_at=now()+interval '1 hour' where user_id=$1",[invitee]);
  row=await change(invitee,'accept');assert.equal(row.status,'accepted');assert.ok(row.accepted_at);assert.equal((await db.query('select invitation_expires_at from public.app_members where user_id=$1',[invitee])).rows[0].invitation_expires_at,null);
  await assert.rejects(change(admin,'reserve',{id:row.id,version:row.version,hours:1}),/já concluído/);

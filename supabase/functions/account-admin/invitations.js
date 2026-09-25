@@ -29,7 +29,7 @@ export async function invitationActions(admin,actor,body,redirect){
     if(!link)throw Error('Não foi possível obter o link.');
    }
    await change('finish',{id:held.id,lockId:held.lock_id,method});
-   return {ok:true,email:held.email,emailSent:method==='email',...(link?{link}:{})};
+   return {ok:true,email:held.email,userId:held.user_id,invitationId:held.id,requestId:held.request_id,emailSent:method==='email',...(link?{link}:{})};
   }catch(error){
    await change('fail',{id:held.id,lockId:held.lock_id,error:'Não concluído. Confira o envio antes de tentar novamente.'}).catch(()=>{});
    throw Error('Convite não concluído. O acesso permanece bloqueado. Confira o e-mail ou gere um novo link após 60 segundos.');
@@ -40,7 +40,16 @@ export async function invitationActions(admin,actor,body,redirect){
   // Explicit pagination avoids quietly hiding records past the API's default limit.
   const all=async(table)=>{let rows=[];for(let from=0;;from+=500){const part=check(await admin.from(table).select('*').order('created_at',{ascending:false}).range(from,from+499));rows.push(...part);if(part.length<500)return rows;if(rows.length>=10000)throw Error('A lista excede o limite do painel. Contate o suporte.');}};
   const [requests,invitations,members]=await Promise.all([all('access_requests'),all('account_invitations'),all('app_members')]);
-  return {requests,invitations:invitations.map(({lock_id,...row})=>row),members};
+  // Only return the one confirmation timestamp needed for the admin journey.
+  const identities=new Map();
+  const awaiting=invitations.filter(i=>i.user_id&&i.status==='pending');
+  for(let offset=0;offset<awaiting.length;offset+=8){
+   await Promise.all(awaiting.slice(offset,offset+8).map(async i=>{
+    const {data,error}=await admin.auth.admin.getUserById(i.user_id);
+    if(!error&&data?.user)identities.set(i.id,data.user.email_confirmed_at??null);
+   }));
+  }
+  return {requests,invitations:invitations.map(({lock_id,...row})=>({...row,email_confirmed_at:identities.get(row.id)??null})),members};
  }
  if(body.action==='requests')return {requests:check(await admin.from('access_requests').select('id,name,email,status,created_at,reviewed_at,invitation_method').order('created_at',{ascending:false}).limit(200))};
  if(body.action==='revoke-archive-invitation'){const revoked=await change('revoke',{id:body.id,version:body.version});return {invitation:await change('archive',{id:revoked.id,version:revoked.version})};}
@@ -67,7 +76,7 @@ export async function invitationActions(admin,actor,body,redirect){
   const patch=body.action==='archive-request'?{archived_at:new Date().toISOString()}:body.action==='decline-request'?{status:'declined',reviewed_at:new Date().toISOString(),reviewed_by:actor}:{name:body.name,admin_note:body.note};
   const query=admin.from('access_requests').update(patch).eq('id',body.requestId);
   const rows=check(await (body.action==='decline-request'?query.eq('status','pending'):query.neq('status','processing')).select('id'));
-  if(!rows.length)throw Error('Pedido alterado por outra operação. Atualize a lista.');return {ok:true};
+  if(!rows.length)throw Error('Pedido alterado por outra operação. Atualize a lista.');return {ok:true,requestId:body.requestId};
  }
  return null;
 }

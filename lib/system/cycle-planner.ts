@@ -1,26 +1,28 @@
 import {type State,today,completedCycleDays} from './model.ts';
+import {currentObjective} from './content-organization.ts';
 const disciplineKey=(name:string)=>name.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 type Block=State['cycleBlocks'][number];
 export function cycleBinding(s:State,b:Block){
- if(b.discipline){const c=cycleCandidates(s).find(c=>c.key===b.discipline);return {title:b.done?b.subject:c?.title??b.subject,courseId:null,subjectId:null,available:!!c};}
+ if(b.disciplineId||b.discipline){const c=cycleCandidates(s).find(c=>c.key===(b.disciplineId?`discipline:${b.disciplineId}`:b.discipline));return {title:b.done?b.subject:c?.title??b.subject,courseId:null,subjectId:null,available:!!c};}
  const course=b.courseId?s.contestSubjects.find(c=>c.id===b.courseId):undefined;
  const subjectId=course?.subjectId??b.subjectId??null;
  const subject=subjectId?s.subjects.find(x=>x.id===subjectId):undefined;
  const missing=!!b.courseId&&!course||!b.courseId&&!!b.subjectId&&!subject;
- return {title:b.done?b.subject:course?.name??subject?.name??b.subject,courseId:course?.id??null,subjectId:subject?.id??null,available:!missing&&!subject?.archived};
+ return {title:b.done?b.subject:course?.name??subject?.name??b.subject,courseId:course?.id??null,subjectId:subject?.id??null,available:!missing&&!course?.archived&&!subject?.archived};
 }
 export function cycleCandidates(s:State){
- const linked=new Set(s.contestSubjects.map(c=>c.subjectId).filter(Boolean));
- const items=[...s.contestSubjects.filter(c=>!c.subjectId||!s.subjects.find(x=>x.id===c.subjectId)?.archived).map(c=>({key:`course:${c.id}`,title:c.name,discipline:c.discipline,courseId:c.id,subjectId:c.subjectId,weight:c.weight,incidence:c.incidence,macro:c.macro})),...s.subjects.filter(x=>!x.archived&&!linked.has(x.id)).map(x=>({key:`subject:${x.id}`,title:x.name,discipline:x.discipline,courseId:null,subjectId:x.id,weight:null,incidence:null,macro:null}))];
+ const objective=currentObjective(s),courses=s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===objective&&!c.archived);
+ const linked=new Set(courses.map(c=>c.subjectId).filter(Boolean));
+ const items=[...courses.filter(c=>(!c.subjectId||!s.subjects.find(x=>x.id===c.subjectId)?.archived)&&!s.disciplines.find(d=>d.id===c.disciplineId)?.archived).map(c=>({key:`course:${c.id}`,title:c.name,discipline:c.discipline,disciplineId:c.disciplineId??null,courseId:c.id,subjectId:c.subjectId,weight:c.weight,incidence:c.incidence,macro:c.macro})),...s.subjects.filter(x=>(x.objectiveId??s.contestProfile.id)===objective&&!x.archived&&!linked.has(x.id)&&!s.disciplines.find(d=>d.id===x.disciplineId)?.archived).map(x=>({key:`subject:${x.id}`,title:x.name,discipline:x.discipline,disciplineId:x.disciplineId??null,courseId:null,subjectId:x.id,weight:null,incidence:null,macro:null}))];
  const groups=new Map<string,typeof items>();
- for(const item of items){const key=item.discipline?.trim()?`discipline:${disciplineKey(item.discipline)}`:item.key;groups.set(key,[...(groups.get(key)??[]),item]);}
+ for(const item of items){const key=item.disciplineId?`discipline:${item.disciplineId}`:item.discipline?.trim()?`discipline:${disciplineKey(item.discipline)}`:item.key;groups.set(key,[...(groups.get(key)??[]),item]);}
  const mean=(values:(number|null)[])=>{const known=values.filter((x):x is number=>x!==null);return known.length?known.reduce((a,b)=>a+b,0)/known.length:null;};
- return [...groups].map(([key,rows])=>({key,title:key.startsWith('discipline:')?rows[0].discipline.trim().replace(/\s+/g,' '):rows[0].title,discipline:key.startsWith('discipline:')?key:null,courseId:key.startsWith('discipline:')?null:rows[0].courseId,subjectId:key.startsWith('discipline:')?null:rows[0].subjectId,courseIds:rows.flatMap(x=>x.courseId?[x.courseId]:[]),subjectIds:[...new Set(rows.flatMap(x=>x.subjectId?[x.subjectId]:[]))],count:rows.length,weight:mean(rows.map(x=>x.weight)),incidence:mean(rows.map(x=>x.incidence)),macro:mean(rows.map(x=>x.macro))}));
+ return [...groups].map(([key,rows])=>({key,title:key.startsWith('discipline:')?rows[0].discipline:rows[0].title,discipline:key.startsWith('discipline:')?key:null,disciplineId:key.startsWith('discipline:')?rows[0].disciplineId:null,courseId:key.startsWith('discipline:')?null:rows[0].courseId,subjectId:key.startsWith('discipline:')?null:rows[0].subjectId,courseIds:rows.flatMap(x=>x.courseId?[x.courseId]:[]),subjectIds:[...new Set(rows.flatMap(x=>x.subjectId?[x.subjectId]:[]))],count:rows.length,weight:mean(rows.map(x=>x.weight)),incidence:mean(rows.map(x=>x.incidence)),macro:mean(rows.map(x=>x.macro))}));
 }
 export function scoreCycle(s:State,key:string,priority=1,date=today()){
  const candidate=cycleCandidates(s).find(c=>c.key===key);if(!candidate)throw Error('O conteúdo selecionado não está mais disponível.');
  if(![.5,1,2].includes(priority))throw Error('Prioridade inválida.');
- const sessions=s.sessions.filter(x=>x.kind!=='daily'&&(!!x.courseId&&candidate.courseIds.includes(x.courseId)||!!x.subjectId&&candidate.subjectIds.includes(x.subjectId)||!!candidate.discipline&&!!x.blockId&&s.cycleBlocks.some(b=>b.id===x.blockId&&b.discipline===candidate.discipline)));
+ const sessions=s.sessions.filter(x=>x.kind!=='daily'&&(!!x.courseId&&candidate.courseIds.includes(x.courseId)||!!x.subjectId&&candidate.subjectIds.includes(x.subjectId)||!!candidate.disciplineId&&x.disciplineId===candidate.disciplineId));
  const batteries=s.batteries.filter(x=>candidate.subjectIds.includes(x.subjectId));
  const questions=sessions.reduce((n,x)=>n+(x.questions??0),0)+batteries.reduce((n,x)=>n+x.questions,0);
  const hits=sessions.reduce((n,x)=>n+(x.hits??0),0)+batteries.reduce((n,x)=>n+x.hits,0);
@@ -57,15 +59,15 @@ export function applyCycle(s:State,proposal:CycleProposal){
  if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)))throw Error('Blocos indisponíveis. Gere outra prévia.');
  const rows=proposal.rows.map(r=>({...r,candidate:scoreCycle(s,r.key,r.priority)}));
  s.cycleCatalogFingerprint=cycleCatalogFingerprint(s);
- for(const block of slots){const row=rows.find(r=>r.blockId===block.id);Object.assign(block,{subject:row?.candidate.title??'',discipline:row?.candidate.discipline??null,courseId:row?.candidate.courseId??null,subjectId:row?.candidate.subjectId??null,weight:row?.candidate.score??1,relevance:row?.candidate.incidence??0,durationMinutes:proposal.minutes,generated:!!row});}
+ for(const block of slots){const row=rows.find(r=>r.blockId===block.id);Object.assign(block,{subject:row?.candidate.title??'',discipline:row?.candidate.discipline??null,disciplineId:row?.candidate.disciplineId??null,objectiveId:currentObjective(s),courseId:row?.candidate.courseId??null,subjectId:row?.candidate.subjectId??null,weight:row?.candidate.score??1,relevance:row?.candidate.incidence??0,durationMinutes:proposal.minutes,generated:!!row});}
 }
 
 /** Catalog inputs only: studying does not repeatedly invalidate a plan. */
-export function cycleCatalogFingerprint(s:State){return JSON.stringify({courses:s.contestSubjects.map(c=>[c.id,c.name,c.discipline,c.weight,c.incidence,c.macro,c.subjectId]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),subjects:s.subjects.map(c=>[c.id,c.name,c.discipline,c.archived]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))});}
+export function cycleCatalogFingerprint(s:State){return JSON.stringify({objective:currentObjective(s),courses:s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)).map(c=>[c.id,c.name,c.disciplineId,c.weight,c.incidence,c.macro,c.subjectId]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),subjects:s.subjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)).map(c=>[c.id,c.name,c.disciplineId,c.archived]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))});}
 export function cycleNeedsReview(s:State){return !!s.cycleCatalogFingerprint&&s.cycleBlocks.some(b=>b.generated&&!b.done)&&s.cycleCatalogFingerprint!==cycleCatalogFingerprint(s);}
 export function cycleTopics(s:State,blockId:string){
  const b=s.cycleBlocks.find(b=>b.id===blockId);if(!b||b.done||!cycleBinding(s,b).available)return [];
- const ids=b.discipline?cycleCandidates(s).find(c=>c.key===b.discipline)?.courseIds??[]:b.courseId?[b.courseId]:[];
- const isolated={...s,contestSubjects:s.contestSubjects.map(c=>({...c,discipline:''}))};
+ const ids=b.disciplineId||b.discipline?cycleCandidates(s).find(c=>c.key===(b.disciplineId?`discipline:${b.disciplineId}`:b.discipline))?.courseIds??[]:b.courseId?[b.courseId]:[];
+ const isolated={...s,contestSubjects:s.contestSubjects.map(c=>({...c,discipline:'',disciplineId:null}))};
  return ids.map(id=>{const c=scoreCycle(isolated,`course:${id}`);const reasons=[c.incidence!==null?`Incidência: ${Number(c.incidence.toFixed(1))}%`:null,c.weight!==null?`Peso: ${c.weight}`:null,c.accuracy!==null?`${c.accuracy.toFixed(0)}% de acertos em ${c.questions} questões`:null,c.total?`${c.pending} de ${c.total} microtemas pendentes`:null,c.last?`Último estudo: ${c.last}`:'Sem estudo registrado'];return {...c,reason:reasons.filter(Boolean).join(' · ')};}).sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key));
 }

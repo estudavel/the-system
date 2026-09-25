@@ -1,12 +1,13 @@
 import {cycleBinding} from './cycle-planner.ts';
 import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed} from './model.ts';
 import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,recallIntervals,type Recommendation,type Rating} from './engine.ts';
+import {currentObjective,reviewAvailable} from './content-organization.ts';
 
 export function themeRecommendations(s:State,date=today(),includeDeferred=false):Recommendation[]{
  const legacy=recommendations(s,date),queue:Recommendation[]=[],groups=new Map<string,Recommendation>();
  const maintenance=isMaintenanceDay(s,date),mission=maintenance?daily(s,date):null;
  const remaining=mission&&!mission.claimed?Math.max(0,(mission.items?.[0]?.target??0)-(mission.items?.[0]?.progress??0)):0;
- const reviewItems:Recommendation[]=maintenance?s.reviews.filter(r=>!r.done&&(!r.due||r.due<=date)).sort((a,b)=>(a.due??date).localeCompare(b.due??date)||a.id.localeCompare(b.id)).slice(0,Math.ceil(remaining)).map((r,i)=>({id:`review:${r.id}`,kind:'recall',title:r.title,subtitle:'Manutenção · Revisões',score:1,priority:1000-i,rank:'D',reason:'Consolide o que estudou. Atrasos primeiro, depois as revisões de hoje.',subjectId:r.subjectId,microtopicId:r.microtopicId??null,reviewId:r.id,blockId:null,group:-1})):legacy.filter(x=>x.kind==='recall');
+ const reviewItems:Recommendation[]=maintenance?s.reviews.filter(r=>!r.done&&(r.objectiveId??s.contestProfile.id)===currentObjective(s)&&reviewAvailable(s,r)&&(!r.due||r.due<=date)).sort((a,b)=>(a.due??date).localeCompare(b.due??date)||a.id.localeCompare(b.id)).slice(0,Math.ceil(remaining)).map((r,i)=>({id:`review:${r.id}`,kind:'recall',title:r.title,subtitle:'Manutenção · Revisões',score:1,priority:1000-i,rank:'D',reason:'Consolide o que estudou. Atrasos primeiro, depois as revisões de hoje.',subjectId:r.subjectId,microtopicId:r.microtopicId??null,reviewId:r.id,blockId:null,group:-1})):legacy.filter(x=>x.kind==='recall');
  for(const item of reviewItems){
   const courseId=s.microtopics.find(m=>m.id===item.microtopicId)?.courseId,course=s.contestSubjects.find(c=>c.id===courseId),key=courseId??item.id;
   const prior=groups.get(key);
@@ -15,11 +16,11 @@ export function themeRecommendations(s:State,date=today(),includeDeferred=false)
  }
  queue.push(...groups.values());
  if(maintenance&&remaining>0&&mission?.items?.[0]?.unit==='min'){
-  const prior=s.sessions.filter(x=>x.kind!=='daily'&&x.minutes>0&&x.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const prior=s.sessions.filter(x=>(x.objectiveId??s.contestProfile.id)===currentObjective(s)&&x.kind!=='daily'&&x.minutes>0&&x.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
   queue.push({id:'maintenance:fallback',goalMinutes:5,kind:'reinforcement',title:prior?.title??'Primeiro passo de hoje',subtitle:'Manutenção · 5 minutos',score:1,priority:1000,rank:'D',reason:prior?'Retome este conteúdo e salve cinco minutos como Revisão.':'Comece com cinco minutos de Teoria ou Revisão e salve sua caçada.',subjectId:prior?.subjectId??null,courseId:prior?.courseId&&s.contestSubjects.some(c=>c.id===prior.courseId)?prior.courseId:null,microtopicId:null,reviewId:null,blockId:null,group:-1});
  }
 
- for(const c of s.contestSubjects){
+ for(const c of s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)&&!c.archived&&!s.subjects.find(x=>x.id===c.subjectId)?.archived&&!s.disciplines.find(d=>d.id===c.disciplineId)?.archived)){
   if(groups.has(c.id))continue;
   const all=s.microtopics.filter(m=>m.courseId===c.id),pending=all.filter(m=>!m.done);if(all.length&&!pending.length)continue;
   const p=coursePriority(c),base=p.score,factor=all.length?1+pending.length/all.length:1;

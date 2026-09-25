@@ -20,5 +20,8 @@ const labels:Record<string,string>={...Object.fromEntries(terms.map(([a,b])=>[a,
  'Concursos e portais':'Objetivo e conteúdos','Campo de treinamento':'Matérias e questões',
  'Dungeons / simulados':'Simulados','Radar do caçador':'Panorama dos estudos','Fila de recalls':'Revisões agendadas',
  'Portais de reentrada':'Conteúdos para retomar','Checklist do rank':'Checklist de evolução',
- 'Skills e conquistas':'Habilidades e conquistas','Loja de loot':'Loja de recompensas'};
+ 'Skills e conquistas':'Habilidades e conquistas','Loja de loot':'Loja de recompensas',
+ 'Painel do caçador':'Início','Missão diária':'Tarefas de hoje','Portais':'Objetivos e conteúdos',
+ 'Dungeons':'Simulados','Status do caçador':'Resultados','Jornada do caçador':'Desenvolvimento pessoal',
+ 'Habilidades':'Habilidades e conquistas','Loja do Sistema':'Loja de recompensas','Manual do Sistema':'Ajuda'};
 export function displayTerm(text:string,mode?:string){return mode==='plain'?(labels[text]??text):text;}

@@ -692,6 +692,11 @@ body:has(.focus-discard-confirm) [data-slot="alert-dialog-overlay"] { z-index: 8
 .command-details[open] summary svg { transform: rotate(180deg); }
 .command-details .command-reason { font-size: .8125rem; padding: 8px 12px; margin-top: 5px; border-left: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); background: #a5d9ff05; border-radius: 0 6px 6px 0; }
 .command-resume-note { color: var(--primary); font-size: .75rem; margin-top: 12px; }
+.time-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted-foreground);font-size:.875rem}.time-choice-button{border:1px solid var(--glass-border);background:var(--glass-surface);color:var(--foreground);border-radius:9px;padding:7px 11px;min-height:40px;font-size:.875rem}.time-choice-button.is-selected{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}.time-choice-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.command-objective{font-size:.875rem;line-height:1.55;color:#c4d5e5;margin-top:12px;overflow-wrap:anywhere}.command-objective strong{color:var(--primary)}
+.focus-objective{width:min(100%,580px);display:grid;gap:6px;margin-top:20px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--primary) 7%,transparent);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}.focus-objective strong{color:var(--primary)}
+.focus-recovery{width:min(100%,620px);align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:12px;background:#101b2dda;line-height:1.55;overflow-wrap:anywhere}.focus-recovery>div{min-width:0}.focus-recovery p{margin:7px 0}.focus-recovery .button-row{display:flex;flex-wrap:wrap;margin-top:12px;gap:8px}.focus-recovery .btn{min-height:44px;white-space:normal}
+.summary-objective{padding:16px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,transparent);overflow-wrap:anywhere}.summary-objective>p{margin:8px 0 12px;line-height:1.55}.summary-objective .picker{max-width:390px}
+@media(max-width:390px){.time-choice-button{flex:1 1 70px}.focus-recovery{flex-direction:column}.focus-recovery .button-row{display:grid;width:100%}.focus-recovery .btn{width:100%}}
 .portal-entry { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 108px; padding: 6px; border-radius: 18px; color: var(--primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .portal-entry-art { position: relative; display: grid; place-items: center; width: 92px; height: 92px; isolation: isolate; }
 .portal-entry-art::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 8%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--primary) 13%, transparent); animation: portal-breathe 4s ease-in-out infinite; }
@@ -1203,6 +1208,22 @@ html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) :is
 html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .system-sidebar{border-color:var(--chrome-edge)!important}
 html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .brand-area{background:transparent;border-color:var(--chrome-edge)}
 html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .nav-button[data-active="true"]{background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 10%,transparent),transparent 72%)!important;box-shadow:inset 2px 0 var(--primary)}
+
+/* Compact navigation keeps the study actions visible without removing their detail pages. */
+.player-section{padding:16px 18px 7px}.player-profile{margin-bottom:10px}
+.hp-shortcut{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #5681a343;border-radius:8px;background:#14243875;color:#b8cee0;padding:8px 10px;text-align:left;font-size:.8125rem}
+.hp-shortcut>span{display:flex;align-items:center;gap:6px}.hp-shortcut strong{color:#e7f7ff}.hp-shortcut svg{color:var(--primary)}.hp-shortcut.active{border-color:#ef5472;color:#ffd4dc;background:#6b1c3150}.hp-shortcut.active svg{color:#ff8199}
+.sidebar-hp-meter{height:3px;margin-top:7px}.sidebar-hp-meter .meter{height:3px}
+.nav-group{padding-top:4px}.nav-label{margin-top:7px;margin-bottom:4px}.nav-button{min-height:38px;font-size:.8125rem!important}
+.section-tabs{max-width:100%;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid color-mix(in srgb,var(--primary) 18%,transparent);margin-bottom:3px}
+.section-tabs>div{display:flex;gap:5px;min-width:max-content}.section-tabs button{min-height:44px;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:transparent;color:#9bb0c8;font-size:.875rem;padding:9px 13px;cursor:pointer}
+.section-tabs button:hover,.section-tabs button:focus-visible{color:#e7f6ff;background:color-mix(in srgb,var(--primary) 8%,transparent)}.section-tabs button.active{color:#e7f6ff;border-bottom-color:var(--primary);font-weight:650}
+.mobile-quick-nav{display:none}
+@media(max-width:767px){
+ .mobile-quick-nav{position:fixed;inset:auto 0 0;z-index:35;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:#091625f5;border-top:1px solid color-mix(in srgb,var(--primary) 20%,transparent);backdrop-filter:blur(18px)}
+ .mobile-quick-nav button{min-width:0;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:7px;background:transparent;color:#a5b5ca;font-size:.6875rem;cursor:pointer}.mobile-quick-nav button.active{color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}.mobile-quick-nav button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+ .mobile-quick-nav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.main-shell{padding-bottom:calc(62px + env(safe-area-inset-bottom))}.section-tabs{margin-left:-2px;margin-right:-2px}
+}
 .theme-palette{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap;font-size:.875rem;color:var(--muted-foreground)}.theme-palette>span:not(:last-child){width:27px;height:27px;border-radius:50%;border:1px solid #ffffff40;flex:none}.theme-palette>span:last-child{overflow-wrap:anywhere}
 
 /* Access management: light diagnostic steps and an adaptable saved-filter row. */

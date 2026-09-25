@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialState,stats,today,shiftDay,validateBackup} from '../lib/system/model.ts';
 import {applyNotionCatalog} from '../lib/system/notion-catalog.ts';
-import {themeRecommendations,openSessionSummary,saveSessionSummary} from '../lib/system/theme-agent.ts';
+import {themeRecommendations,recommendationForTime,openSessionSummary,saveSessionSummary} from '../lib/system/theme-agent.ts';
 import {startFocus,resumeFocus,recoverFocus,discardFocus} from '../lib/system/engine.ts';
 const at=Date.now();
 function setup(){const s=applyNotionCatalog(initialState()),item=themeRecommendations(s).find(x=>x.kind==='portal');startFocus(s,item,at);return {s,item,micros:s.microtopics.filter(m=>m.courseId===item.courseId)};}
@@ -11,6 +11,15 @@ test('agent has one academic entry per theme and grouped recalls keep individual
  assert.equal(s.activeFocus.title,item.title);assert.equal(s.activeFocus.microtopicId,null);discardFocus(s);
  for(const [i,m] of micros.slice(0,2).entries())s.reviews.push({id:'r'+i,title:m.title,kind:'recall',subjectId:null,microtopicId:m.id,stage:i,due:today(),done:false,completedAt:null,answer:'Referência'});
  const queue=themeRecommendations(s);assert.equal(queue[0].kind,'recall');assert.equal(queue[0].reviewIds.length,2);assert.equal(queue[0].title,item.title);assert.equal(queue.filter(x=>x.courseId===item.courseId).length,1);
+});
+test('available time selects a bounded action and its objective survives recovery and saving',()=>{
+ const {s,micros}=setup();discardFocus(s);
+ for(let i=0;i<4;i++)s.reviews.push({id:`time-r${i}`,title:micros[i].title,kind:'recall',subjectId:null,microtopicId:micros[i].id,stage:0,due:today(),done:false,completedAt:null,answer:'Referência'});
+ const short=recommendationForTime(s,15);assert.equal(short.kind,'recall');assert.equal(short.reviewIds.length,3);assert.equal(short.goalMinutes,15);assert.match(short.objective,/antes de conferir/);
+ startFocus(s,short,at);assert.equal(s.activeFocus.objective,short.objective);
+ const restored=recoverFocus(validateBackup(JSON.parse(JSON.stringify(s))));assert.equal(restored.activeFocus.recovered,true);assert.equal(restored.activeFocus.objective,short.objective);
+ openSessionSummary(restored,at+15*60000);restored.activeFocus.summary.minutes=12;restored.activeFocus.summary.durationEdited=true;restored.activeFocus.summary.objectiveResult='partial';
+ saveSessionSummary(restored);assert.equal(restored.sessions[0].minutes,12);assert.equal(restored.sessions[0].objectiveResult,'partial');assert.equal(restored.sessions[0].objective,short.objective);assert.equal(restored.reviews.filter(r=>r.done).length,0);
 });
 test('summary pauses without granting progress; save records ongoing and completed microtopics once',()=>{
  const {s,micros}=setup();openSessionSummary(s,at+40*60000);assert.equal(s.activeFocus.startedAt,null);assert.equal(stats(s).minutes,0);

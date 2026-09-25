@@ -1,5 +1,5 @@
 'use client';
-import {themeRecommendations as recommendations,openSessionSummary} from '@/lib/system/theme-agent';
+import {themeRecommendations as recommendations,recommendationForTime,openSessionSummary} from '@/lib/system/theme-agent';
 import {useVisibleMotion} from './use-visible-motion';
 import {useEffect,useState,useRef} from 'react';
 import {Orbit,ArrowUpRight,Play,Pause,Timer,Brain,Check,LogOut,ShieldAlert,Radio,Radar,NotebookPen,Target,Trash2,ChevronDown,ScanLine} from 'lucide-react';
@@ -15,7 +15,8 @@ import {SessionSummary,RecallChecklist,type SessionReceipt} from './session-summ
 import {PageHeading,CardTitle,Bar,Picker,Blank} from './common';
 export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendation,mode?:'summary')=>void;navigate:(id:string)=>void;compact?:boolean}) {
  const {state}=useSystem();
- const next=recommendations(state)[0],active=state.activeFocus;
+ const [availableMinutes,setAvailableMinutes]=useState<15|25|50>(25);
+ const next=recommendationForTime(state,availableMinutes)??recommendations(state)[0],active=state.activeFocus;
  const {ref:motionRef,visible:motionVisible}=useVisibleMotion<HTMLDivElement>();
  const [entering,setEntering]=useState(false);
  const entryTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -28,11 +29,13 @@ export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendat
  };
  return <div ref={motionRef} data-motion-visible={motionVisible} className={compact?'command-embedded':'panel command-panel'}>
   <div className="command-label"><Radio size={15} aria-hidden="true"/><span className="eyebrow">COMANDO DO SISTEMA</span>{!compact&&<button className="text-link command-queue-link" onClick={()=>navigate('agent')}>Ver fila<ArrowUpRight size={15}/></button>}</div>
+  {!active&&<div className="time-choice" role="group" aria-label="Tempo disponível para estudar"><span>Tenho</span>{([15,25,50] as const).map(n=><button type="button" key={n} className={`time-choice-button ${availableMinutes===n?'is-selected':''}`} aria-pressed={availableMinutes===n} onClick={()=>setAvailableMinutes(n)}>{n} min</button>)}</div>}
   {next||active?<div className="command-target-row">
    <div className="command-target-copy">
     <h2>{active?.title??next.title}</h2>
     <div className="command-meta"><p className="command-subtitle">{active?.subtitle??next.subtitle}</p>{next&&!active&&<RankTag rank={next.rank}/>}</div>
-    {active?<p className="command-resume-note">Caçada em andamento</p>:<details className="command-details" key={next.id}><summary>Por que este tema?<ChevronDown size={14} aria-hidden="true"/></summary><p className="command-reason">{next.reason}</p><AgentAdjustments next={next} start={start}/></details>}
+    <p className="command-objective"><strong>Objetivo:</strong> {active?.objective??next?.objective}</p>
+    {active?<p className="command-resume-note">Caçada em andamento · {Math.floor(active.accumulatedMs/60000)} min contabilizados</p>:<details className="command-details" key={next.id}><summary>Por que este tema?<ChevronDown size={14} aria-hidden="true"/></summary><p className="command-reason">{next.reason}</p><AgentAdjustments next={next} start={start}/></details>}
    </div>
    <button type="button" className={`portal-entry ${entering?'is-entering':''}`} disabled={entering} aria-label={active?'Retomar caçada':`Entrar no portal: ${next.title}`} onClick={enter}>
     <span className="portal-entry-art" aria-hidden="true"><span className="portal-entry-ring ring-outer"/><span className="portal-entry-ring ring-inner"/><span className="portal-entry-core"><Play size={22}/></span></span>
@@ -62,7 +65,8 @@ export function PortalFocus({open,setOpen,onSaved}:{open:boolean;setOpen:(v:bool
  <div className="focus-viewport">{f.phase==='summary'?<SessionSummary onBack={()=>{update(s=>{s.activeFocus!.phase='focus';});focusFrame.current?.scrollTo({top:0});}} onDiscard={requestDiscard} onSaved={receipt=>{setOpen(false);onSaved(receipt);}}/>:<section className={`focus-stage ${f.kind==='recall'?'is-recall':''}`}>
  <DialogHeader className="immersive-heading"><div className="focus-kicker"><ScanLine size={17}/><span>{f.kind==='recall'?'RECALL EM FOCO':'PORTAL EM FOCO'}</span></div><DialogTitle className="focus-mantra">{f.kind==='recall'?<>lembre.<br/>desperte.</>:<>uma coisa.<br/>agora.</>}</DialogTitle><DialogDescription className="focus-context"><span>{f.subtitle}</span><strong>{f.title}</strong></DialogDescription></DialogHeader>
  {!state.sessions.some(x=>x.kind!=='daily'&&x.minutes>0)&&<details className="study-guidance"><summary>Como registrar minha primeira caçada?</summary><p>Estude com seu material enquanto o cronômetro conta. Use Pausar quando precisar; a meta não encerra a sessão automaticamente.</p><p>Ao terminar, toque em Finalizar sessão, confira o resumo e escolha Salvar caçada. Sair sem salvar descarta o tempo e não cria progresso.</p><p>Em Meta e notas, você pode ajustar a duração desejada. Esta orientação também está em Primeiros passos no menu Sistema.</p></details>}
- {f.recovered&&<p className="focus-recovery"><ShieldAlert size={16}/>Caçada recuperada. Retome quando estiver pronto.</p>}
+ {f.objective&&<p className="focus-objective"><strong>Objetivo desta sessão</strong><span>{f.objective}</span></p>}
+ {f.recovered&&<section className="focus-recovery" aria-label="Sessão recuperada"><ShieldAlert size={18}/><div><strong>Sessão interrompida: {f.title}</strong><p>{clock(seconds)} contabilizados · Última atividade: {f.objective??f.title}</p><p className="small muted">Último registro {new Date(f.lastSeenAt).toLocaleString('pt-BR')}. O tempo após esse registro não foi contado. Retomar volta a contar; encerrar leva ao resumo e só salva depois da sua confirmação. Você pode corrigir a duração nele.</p><div className="button-row"><button className="btn primary" onClick={()=>{update(s=>resumeFocus(s));setNow(Date.now());}}>Retomar sessão</button><button className="btn secondary" onClick={()=>save(false)}>Corrigir duração</button><button className="btn secondary" onClick={()=>save(false)}>Encerrar e revisar</button></div></div></section>}
  <div className={`immersive-clock ${paused?'is-paused':''}`}><div className="focus-time" role="timer" aria-label={`${Math.floor(seconds/60)} minutos estudados${paused?', pausado':''}`}>{extra>0?'+':''}{clock(extra>0?extra:goal-seconds)}</div><p>{paused?'PAUSADO':extra>0?'TEMPO EXTRA · A CAÇADA CONTINUA':'TEMPO RESTANTE'} <span>· META DE {f.goalMinutes} MIN</span></p><span className="focus-elapsed">{clock(seconds)} estudados</span></div>
  {f.kind==='recall'&&f.summary&&<div className="immersive-recall"><RecallChecklist/></div>}
  {f.kind==='recall'&&!f.summary&&<section className="recall-practice immersive-recall"><label className="field">Antes de consultar: o que você consegue lembrar?<textarea rows={3} value={f.attempt} onChange={e=>update(s=>{s.activeFocus!.attempt=e.target.value;})} placeholder="Escreva sua resposta de memória..."/></label>{!f.answerRevealed?<button className="btn secondary" disabled={!f.attempt.trim()} onClick={()=>update(s=>{s.activeFocus!.answerRevealed=true;})}><Brain size={16}/>Conferir resposta / material</button>:<><div className="recall-answer"><span className="eyebrow">CONFERÊNCIA</span><p className="preserve-lines">{review?.answer||'Nenhuma resposta cadastrada. Confira seu material antes de classificar.'}</p></div><Picker label="Como foi lembrar?" value={rating} onChange={v=>setRating(v as Rating)} options={[{value:'hard',label:'Difícil · voltar ou manter estágio'},{value:'good',label:'Bom · avançar um estágio'},{value:'easy',label:'Fácil · avançar dois estágios'}]}/></>}</section>}

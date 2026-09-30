@@ -10,7 +10,7 @@ export function createSnapshotCache(){
  return (state:State)=>{
   if(source!==state){
    if(source&&Object.keys(source).length===Object.keys(state).length&&
-      (Object.keys(state) as (keyof State)[]).every(key=>key==='activeFocus'||source![key]===state[key])){
+      (Object.keys(state) as (keyof State)[]).every(key=>key==='activeFocus'||key==='activeDungeon'||source![key]===state[key])){
     source=state;return cached;
    }
    const snapshot=cloudSnapshot(state);

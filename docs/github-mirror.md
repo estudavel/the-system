@@ -13,6 +13,10 @@ Enviar apenas código versionado, sem credenciais administrativas, arquivos de a
 
 ## Versão enviada
 
-Origem: Sites v20, commit `b14a04f9ba36382e3d297bfd1b831882c9e91f62`. Envio autorizado pelo proprietário em 2026-09-13. Inclui Minha conta, login transparente e animado, emblemas evolutivos e as dependências de acesso por convite publicadas anteriormente no Sites.
+Origem: Sites v88, commit `8ce55d9356ae3233360c4e1ab5fd6928bc64f3db`. Envio autorizado pelo proprietário em 2026-09-30. Inclui a Dungeon com preparação, cronômetro e resultado, análise do desempenho, chave arrastável com alternativa acessível, central de avisos e glass adaptativo transparente nos painéis, cabeçalho e menus.
+
+Os cenários fictícios, as rotas e os controles do laboratório permanecem somente no Sites. A prévia pública que já existia no produto é preservada, e novas contas continuam sem conteúdo acadêmico pré-carregado. O cronômetro da Dungeon é local ao dispositivo; resultados concluídos e estado de leitura dos avisos são sincronizados.
+
+Validação desta transferência: 167 testes, TypeScript e compilação Vinext aprovados. A compilação local do Next.js ficou limitada pelo erro de ambiente `uv_resident_set_memory`; a integração Vercel verifica a publicação. A conferência visual em celular e desktop ficou bloqueada pelo login do navegador de verificação.
 
 GitHub guarda código e histórico. Os estudos da versão com login são sincronizados pelo Supabase; os backups JSON continuam disponíveis em Minha conta. A integração não sincroniza alterações do GitHub de volta ao Sites automaticamente.

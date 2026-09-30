@@ -26,7 +26,7 @@ export function renameDiscipline(s:State,id:string,name:string){
  for(const block of [...s.cycleBlocks,...s.objectiveCycles.flatMap(x=>x.blocks)])if(!block.done&&block.disciplineId===id)block.subject=d.name;
 }
 export function switchObjective(s:State,id:string){
- if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de mudar o objetivo.');
+ if(s.activeFocus||s.activeDungeon)throw Error('Finalize ou descarte a sessão antes de mudar o objetivo.');
  const target=s.objectives.find(x=>x.id===id&&!x.archived);if(!target)throw Error('Objetivo indisponível.');
  const current=currentObjective(s);if(current===id)return;
  const snapshot=structuredClone(s.cycleBlocks),blockCount=s.cycleBlockCount??20;
@@ -40,7 +40,7 @@ export function switchObjective(s:State,id:string){
 export function createObjective(s:State,name:string){
  const clean=name.trim();if(!clean||clean.length>120)throw Error('Informe um nome de até 120 caracteres.');
  if(s.objectives.some(o=>disciplineName(o.name)===disciplineName(clean)))throw Error('Já existe um objetivo com este nome.');
- if(s.activeFocus)throw Error('Finalize a sessão antes de mudar de objetivo.');
+ if(s.activeFocus||s.activeDungeon)throw Error('Finalize a sessão antes de mudar de objetivo.');
  const id=uid();s.objectives.push({id,name:clean,archived:false});switchObjective(s,id);return id;
 }
 export function renameObjective(s:State,id:string,name:string){
@@ -59,7 +59,7 @@ export function objectiveImpact(s:State,id:string){
 }
 export function archiveObjective(s:State,id:string){
  const objective=s.objectives.find(x=>x.id===id);if(!objective)throw Error('Objetivo não encontrado.');
- if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de arquivar.');
+ if(s.activeFocus||s.activeDungeon)throw Error('Finalize ou descarte a sessão antes de arquivar.');
  if(!objective.archived&&id===currentObjective(s)){
   const alternative=s.objectives.find(x=>x.id!==id&&!x.archived);
   if(!alternative)throw Error('Crie outro objetivo antes de arquivar o objetivo em uso.');
@@ -132,7 +132,7 @@ export function parseBatchThemes(text:string){
  return parsed;
 }
 export function previewBatch(s:State,input:BatchInput){
- if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de editar conteúdos em lote.');
+ if(s.activeFocus||s.activeDungeon)throw Error('Finalize ou descarte a sessão antes de editar conteúdos em lote.');
  const discipline=s.disciplines.find(x=>x.id===input.disciplineId&&(x.objectiveId??s.contestProfile.id)===currentObjective(s)&&!x.archived);
  if(!discipline)throw Error('Selecione uma disciplina deste objetivo.');
  const parsed=parseBatchThemes(input.themes);
@@ -148,7 +148,7 @@ export function previewBatch(s:State,input:BatchInput){
  return {parsed,disciplineId:discipline.id,disciplineName:discipline.name,moveIds:[...moving],destinationId:input.destinationId,repairIds:[...new Set(input.repairIds)],repairSubjectIds:[...new Set(input.repairSubjectIds)],fingerprint:JSON.stringify({courses:s.contestSubjects,micros:s.microtopics,subjects:s.subjects,disciplines:s.disciplines,objective:currentObjective(s)})};
 }
 export function applyBatch(s:State,proposal:ReturnType<typeof previewBatch>){
- if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de editar conteúdos em lote.');
+ if(s.activeFocus||s.activeDungeon)throw Error('Finalize ou descarte a sessão antes de editar conteúdos em lote.');
  if(JSON.stringify({courses:s.contestSubjects,micros:s.microtopics,subjects:s.subjects,disciplines:s.disciplines,objective:currentObjective(s)})!==proposal.fingerprint)throw Error('Os conteúdos mudaram. Confira novamente a prévia.');
  for(const {title,topics} of proposal.parsed){const courseId=uid();s.contestSubjects.push({id:courseId,name:title,discipline:proposal.disciplineName,disciplineId:proposal.disciplineId,objectiveId:currentObjective(s),macrogroup:'',weight:null,macro:null,incidence:null,subjectId:null});for(const topic of topics)s.microtopics.push({id:uid(),courseId,title:topic,incidence:null,done:false,completedAt:null,notes:''});}
  for(const m of s.microtopics)if(proposal.moveIds.includes(m.id))m.courseId=proposal.destinationId!;

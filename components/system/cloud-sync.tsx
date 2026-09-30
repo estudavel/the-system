@@ -45,11 +45,11 @@ export function CloudSync({userId,email,admin,initial,children}:CloudAccountProp
      const {snapshot:latest,serialized:latestSerialized}=snapshotFor(live.current);
      if(latestSerialized!==baseline.current){pending.current={state:latest,revision:rev.current,id:crypto.randomUUID()};localStorage.setItem(pendingKey(userId),JSON.stringify(pending.current));report('Pendente');}
      else{localStorage.removeItem(pendingKey(userId));localStorage.removeItem(`the-system:recovery:${userId}`);setLastSaved(new Date().toLocaleString('pt-BR'));report('Salvo na conta');}
-    }else if(Date.now()-lastPoll.current>30000&&!live.current.activeFocus&&navigator.onLine&&document.visibilityState!=='hidden'){
+    }else if(Date.now()-lastPoll.current>30000&&!live.current.activeFocus&&!live.current.activeDungeon&&navigator.onLine&&document.visibilityState!=='hidden'){
      lastPoll.current=Date.now();
      const data=await readRemoteChange(cloudClient(),userId,rev.current);
      // Never replace an edit made while fetching the remote state.
-     if(data&&data.revision!==rev.current&&snapshotFor(live.current).serialized===baseline.current&&!live.current.activeFocus&&mounted){
+     if(data&&data.revision!==rev.current&&snapshotFor(live.current).serialized===baseline.current&&!live.current.activeFocus&&!live.current.activeDungeon&&mounted){
       const remote=validateBackup(data.payload);rev.current=data.revision;baseline.current=snapshotFor(remote).serialized;replace(remote);report('Atualizado da conta');
      }
     }

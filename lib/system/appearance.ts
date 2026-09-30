@@ -9,3 +9,10 @@ export const systemThemes:Record<string,{label:string;primary:string;secondary:s
  'lunar-veil':{label:'Véu Lunar',primary:'#d3d4f5',secondary:'#a9a0e4',background:'#11111c'},
  'rose-nebula':{label:'Nebulosa Rosa',primary:'#f5a4dc',secondary:'#aa9bf8',background:'#180d1c'},
 };
+
+/** Pick readable text for both built-in accents and custom six-digit colors. */
+export function accentForeground(hex:string):'#000000'|'#ffffff'{
+ const channels=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+ const luminance=channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+ return (luminance+.05)/.05>=1.05/(luminance+.05)?'#000000':'#ffffff';
+}

@@ -38,6 +38,7 @@ export function recommendations(s:State,date=today()):Recommendation[]{
 }
 export function elapsedMs(f:ActiveFocus,now=Date.now()){return Math.max(0,f.accumulatedMs+(f.startedAt===null?0:Math.max(0,now-f.startedAt)));}
 export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item?.goalMinutes??25){
+  if(s.activeDungeon)throw Error('Conclua ou abandone a Dungeon antes de iniciar um foco.');
   if(s.activeFocus)throw Error('Retome ou finalize a caçada em andamento antes de abrir outra.');
   if(item?.kind==='cycle'){const block=s.cycleBlocks.find(b=>b.id===item.blockId);if(!block||block.done||!cycleBinding(s,block).available)throw Error('Bloco indisponível. Confira seu ciclo.');if(item.courseId&&!cycleTopics(s,block.id).some(t=>t.courseId===item.courseId))throw Error('O tema não pertence mais a este bloco. Escolha novamente.');}
   const pending=s.microtopics.find(m=>m.courseId===item?.courseId&&!m.done);

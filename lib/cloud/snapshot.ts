@@ -3,6 +3,7 @@ export function cloudSnapshot(state:State){
  const copy=structuredClone(state);
  // A running clock belongs to its device. Completed sessions are synchronized.
  copy.activeFocus=null;
+ copy.activeDungeon=null;
  return copy;
 }
 export function readImport(text:string){

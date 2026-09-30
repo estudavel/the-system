@@ -37,9 +37,9 @@ export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendat
     <p className="command-objective"><strong>Objetivo:</strong> {active?.objective??next?.objective}</p>
     {active?<p className="command-resume-note">Caçada em andamento · {Math.floor(active.accumulatedMs/60000)} min contabilizados</p>:<details className="command-details" key={next.id}><summary>Por que este tema?<ChevronDown size={14} aria-hidden="true"/></summary><p className="command-reason">{next.reason}</p><AgentAdjustments next={next} start={start}/></details>}
    </div>
-   <button type="button" className={`portal-entry ${entering?'is-entering':''}`} disabled={entering} aria-label={active?'Retomar caçada':`Entrar no portal: ${next.title}`} onClick={enter}>
+   <button type="button" className={`portal-entry ${entering?'is-entering':''}`} disabled={entering} aria-label={active?'Retomar caçada':`Preparar portal: ${next.title}`} onClick={enter}>
     <span className="portal-entry-art" aria-hidden="true"><span className="portal-entry-ring ring-outer"/><span className="portal-entry-ring ring-inner"/><span className="portal-entry-core"><Play size={22}/></span></span>
-    <span className="portal-entry-label">{entering?'Abrindo…':active?'Retomar':'Entrar'}</span>
+    <span className="portal-entry-label">{entering?'Preparando…':active?'Retomar':'Preparar'}</span>
    </button>
   </div>:<><h2>{state.agentDeferrals.some(x=>x.until>today())?'Sugestões adiadas por hoje.':'Pronto para um novo alvo.'}</h2><p className="muted">{state.agentDeferrals.some(x=>x.until>today())?'Restaure uma sugestão abaixo ou abra seus temas para escolher o que estudar.':'Adicione um tema ao concurso ou programe seu próximo recall.'}</p><button className="btn primary" onClick={()=>navigate('contests')}>Definir próximo portal<ArrowUpRight size={16}/></button></>}
   <DeferredRecommendations/>{state.contestSubjects.length===0&&<button className="text-link command-hint" onClick={()=>navigate('contests')}>Cadastre seu edital para priorizar por incidência.</button>}

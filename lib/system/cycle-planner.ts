@@ -1,4 +1,4 @@
-import {type State,today,completedCycleDays} from './model.ts';
+import {type State,today,completedCycleDays,uid} from './model.ts';
 import {currentObjective} from './content-organization.ts';
 const disciplineKey=(name:string)=>name.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 type Block=State['cycleBlocks'][number];
@@ -32,13 +32,17 @@ export function scoreCycle(s:State,key:string,priority=1,date=today()){
  const score=priority*(candidate.weight===null?1:1+Math.log1p(candidate.weight))*(candidate.incidence===null?1:1+candidate.incidence/100)*(candidate.macro===null?1:1+candidate.macro/100)*(questions?1+.75*(1-hits/questions)*Math.min(1,questions/30):1)*(micros.length?1+.5*pending/micros.length:1)*(1+gap/100);
  return {...candidate,score,priority,questions,accuracy:questions?hits/questions*100:null,pending,total:micros.length,last};
 }
-export function cycleEditable(s:State){const completed=completedCycleDays(s);return s.cycleBlocks.filter(b=>!b.done&&!completed.has(b.id)).sort((a,b)=>a.number-b.number);}
-export type CycleProposal={fingerprint:string;minutes:number;rows:{blockId:string;key:string;priority:number}[]};
+export function cycleEditable(s:State){const completed=completedCycleDays(s),count=s.cycleBlockCount??20;return s.cycleBlocks.slice(0,count).filter(b=>!b.done&&!completed.has(b.id)).sort((a,b)=>a.number-b.number);}
+const cycleFingerprint=(s:State)=>JSON.stringify({blocks:s.cycleBlocks,count:s.cycleBlockCount??20});
+export type CycleProposal={fingerprint:string;minutes:number;totalMinutes:number;fixedMinutes:number;rows:{blockId:string;key:string;priority:number;minutes:number}[]};
 export function proposeCycle(s:State,choices:{key:string;priority:number}[],totalMinutes:number,minutes:number):CycleProposal{
  if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de reorganizar o ciclo.');
- if(!Number.isInteger(minutes)||minutes<5||minutes>180||!Number.isInteger(totalMinutes)||totalMinutes<minutes||totalMinutes>3600)throw Error('Confira o tempo total e a duração dos blocos.');
+ if(!Number.isInteger(minutes)||minutes<5||minutes>180||!Number.isInteger(totalMinutes)||totalMinutes<0||totalMinutes>3600)throw Error('Confira o tempo total e a duração dos blocos.');
  if(!choices.length||new Set(choices.map(c=>c.key)).size!==choices.length)throw Error('Escolha ao menos um conteúdo, sem repetições.');
- const slots=cycleEditable(s),count=Math.min(slots.length,Math.floor(totalMinutes/minutes));if(!count)throw Error('Não há blocos disponíveis. Inicie um novo ciclo após concluir o atual.');
+ const slots=cycleEditable(s).filter(b=>!b.fixed),fixedMinutes=s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(b=>b.fixed&&b.subject.trim()).reduce((n,b)=>n+(b.durationMinutes??60),0),availableMinutes=totalMinutes-fixedMinutes;
+ if(!slots.length)throw Error('Todos os blocos disponíveis estão fixados. Desfixe um bloco para distribuir o restante.');
+ if(availableMinutes<minutes)throw Error(`Os blocos fixados usam ${fixedMinutes} min. Aumente o tempo total para sobrar ao menos ${minutes} min.`);
+ const count=Math.min(slots.length,Math.floor(availableMinutes/minutes));
  const scores=choices.map(c=>scoreCycle(s,c.key,c.priority)).sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key));
  const allocated=new Map(scores.map(c=>[c.key,count>=scores.length?1:0]));
  let left=count-[...allocated.values()].reduce((n,x)=>n+x,0);
@@ -47,24 +51,45 @@ export function proposeCycle(s:State,choices:{key:string;priority:number}[],tota
  for(let i=0;i<count;i++){
   const pending=scores.filter(c=>allocated.get(c.key)!>0),alternatives=pending.filter(c=>c.key!==rows.at(-1)?.key);
   const chosen=(alternatives.length?alternatives:pending).sort((a,b)=>allocated.get(b.key)!-allocated.get(a.key)!||b.score-a.score||a.key.localeCompare(b.key))[0];
-  rows.push({blockId:slots[i].id,key:chosen.key,priority:chosen.priority});allocated.set(chosen.key,allocated.get(chosen.key)!-1);
+  rows.push({blockId:slots[i].id,key:chosen.key,priority:chosen.priority,minutes});allocated.set(chosen.key,allocated.get(chosen.key)!-1);
  }
- return {fingerprint:JSON.stringify(s.cycleBlocks),minutes,rows};
+ return {fingerprint:cycleFingerprint(s),minutes,totalMinutes,fixedMinutes,rows};
 }
 export function applyCycle(s:State,proposal:CycleProposal){
  if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de aplicar.');
- if(JSON.stringify(s.cycleBlocks)!==proposal.fingerprint)throw Error('O ciclo mudou. Gere uma nova prévia.');
+ if(cycleFingerprint(s)!==proposal.fingerprint)throw Error('O ciclo mudou. Gere uma nova prévia.');
  if(!Number.isInteger(proposal.minutes)||proposal.minutes<5||proposal.minutes>180)throw Error('Duração inválida.');
- const slots=cycleEditable(s),ids=new Set(slots.map(b=>b.id));
- if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)))throw Error('Blocos indisponíveis. Gere outra prévia.');
+ const slots=cycleEditable(s),editable=slots.filter(b=>!b.fixed),ids=new Set(editable.map(b=>b.id));
+ if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)||!Number.isInteger(r.minutes)||r.minutes<5||r.minutes>180))throw Error('Blocos indisponíveis. Gere outra prévia.');
+ const planMinutes=proposal.fixedMinutes+proposal.rows.reduce((n,r)=>n+r.minutes,0);if(planMinutes>proposal.totalMinutes)throw Error('As durações da prévia superam o tempo total do ciclo. Ajuste os blocos.');
  const rows=proposal.rows.map(r=>({...r,candidate:scoreCycle(s,r.key,r.priority)}));
  s.cycleCatalogFingerprint=cycleCatalogFingerprint(s);
- for(const block of slots){const row=rows.find(r=>r.blockId===block.id);Object.assign(block,{subject:row?.candidate.title??'',discipline:row?.candidate.discipline??null,disciplineId:row?.candidate.disciplineId??null,objectiveId:currentObjective(s),courseId:row?.candidate.courseId??null,subjectId:row?.candidate.subjectId??null,weight:row?.candidate.score??1,relevance:row?.candidate.incidence??0,durationMinutes:proposal.minutes,generated:!!row});}
+ for(const block of editable){const row=rows.find(r=>r.blockId===block.id);Object.assign(block,{subject:row?.candidate.title??'',discipline:row?.candidate.discipline??null,disciplineId:row?.candidate.disciplineId??null,objectiveId:currentObjective(s),courseId:row?.candidate.courseId??null,subjectId:row?.candidate.subjectId??null,weight:row?.candidate.score??1,relevance:row?.candidate.incidence??0,durationMinutes:row?.minutes??proposal.minutes,plannedDate:row?block.plannedDate??null:null,generated:!!row});}
+}
+
+export function addCycleBlock(s:State){
+ if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de expandir o ciclo.');
+ const count=s.cycleBlockCount??20;if(count>=20)throw Error('O ciclo já tem o limite de 20 blocos.');
+ s.cycleBlocks[count]={id:uid(),number:count+1,subject:'',weight:1,relevance:0,done:false,completedAt:null,objectiveId:currentObjective(s),durationMinutes:60,plannedDate:null,fixed:false};s.cycleBlockCount=count+1;
+}
+export function removeLastCycleBlock(s:State){
+ const count=s.cycleBlockCount??20;if(!count)throw Error('Não há blocos para remover.');
+ const block=s.cycleBlocks[count-1];if(block.done||block.subject.trim()||s.activeFocus?.blockId===block.id||s.sessions.some(row=>row.blockId===block.id))throw Error('Só é possível remover o último bloco vazio e sem histórico.');
+ s.cycleBlockCount=count-1;
+}
+export function closeCycle(s:State,closedAt=new Date().toISOString()){
+ if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de encerrar o ciclo.');
+ const count=s.cycleBlockCount??20,configured=s.cycleBlocks.slice(0,count).filter(b=>b.subject.trim());
+ if(!configured.length||configured.some(b=>!b.done))throw Error('Conclua os blocos definidos antes de encerrar o ciclo.');
+ const blocks=configured.map(b=>{const actualMinutes=s.sessions.filter(x=>x.kind==='cycle'&&x.blockId===b.id).reduce((n,x)=>n+(x.seconds??x.minutes*60)/60,0);const discipline=b.disciplineId?s.disciplines.find(d=>d.id===b.disciplineId)?.name??b.discipline??null:b.discipline??null;return {id:b.id,number:b.number,title:cycleBinding(s,b).title,discipline,plannedMinutes:b.durationMinutes??60,actualMinutes,completed:b.done};});
+ const plannedMinutes=blocks.reduce((n,b)=>n+b.plannedMinutes,0),actualMinutes=blocks.reduce((n,b)=>n+b.actualMinutes,0);
+ s.cycleHistory??=[];s.cycleHistory.unshift({id:uid(),objectiveId:currentObjective(s),closedAt,plannedMinutes,actualMinutes,blocks});
+ s.cycleBlocks=s.cycleBlocks.map(b=>({...b,id:uid(),done:false,completedAt:null,plannedDate:null}));
 }
 
 /** Catalog inputs only: studying does not repeatedly invalidate a plan. */
 export function cycleCatalogFingerprint(s:State){return JSON.stringify({objective:currentObjective(s),courses:s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)).map(c=>[c.id,c.name,c.disciplineId,c.weight,c.incidence,c.macro,c.subjectId]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),subjects:s.subjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)).map(c=>[c.id,c.name,c.disciplineId,c.archived]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))});}
-export function cycleNeedsReview(s:State){return !!s.cycleCatalogFingerprint&&s.cycleBlocks.some(b=>b.generated&&!b.done)&&s.cycleCatalogFingerprint!==cycleCatalogFingerprint(s);}
+export function cycleNeedsReview(s:State){return !!s.cycleCatalogFingerprint&&s.cycleBlocks.slice(0,s.cycleBlockCount??20).some(b=>b.generated&&!b.done)&&s.cycleCatalogFingerprint!==cycleCatalogFingerprint(s);}
 export function cycleTopics(s:State,blockId:string){
  const b=s.cycleBlocks.find(b=>b.id===blockId);if(!b||b.done||!cycleBinding(s,b).available)return [];
  const ids=b.disciplineId||b.discipline?cycleCandidates(s).find(c=>c.key===(b.disciplineId?`discipline:${b.disciplineId}`:b.discipline))?.courseIds??[]:b.courseId?[b.courseId]:[];

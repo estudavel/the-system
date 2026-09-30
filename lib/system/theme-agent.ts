@@ -1,6 +1,6 @@
 import {cycleBinding} from './cycle-planner.ts';
-import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed} from './model.ts';
-import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,recallIntervals,type Recommendation,type Rating} from './engine.ts';
+import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed,stats} from './model.ts';
+import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,nextRecallStage,recallIntervals,type Recommendation,type Rating} from './engine.ts';
 import {currentObjective,reviewAvailable} from './content-organization.ts';
 
 export function themeRecommendations(s:State,date=today(),includeDeferred=false):Recommendation[]{
@@ -72,7 +72,7 @@ export function openStudiedSummary(s:State,item:Recommendation,now=Date.now()) {
  s.activeFocus!.summary!.durationEdited=true;
 }
 export function nextRecallDate(stage:number,rating:Rating,date=today()){
- const next=rating==='hard'?Math.max(0,stage-1):stage+(rating==='easy'?2:1);
+ const next=nextRecallStage(stage,rating);
  return next>4?null:shiftDay(date,recallIntervals[next]);
 }
 export function openSessionSummary(s:State,now=Date.now()){
@@ -84,6 +84,7 @@ export function openSessionSummary(s:State,now=Date.now()){
 }
 /** Atomic even outside the React store: validate and apply to a draft, then commit once. */
 export function saveSessionSummary(s:State){
+ const before=stats(s);
  const firstStudy=!s.sessions.some(x=>x.kind!=='daily'&&x.minutes>0);
  const draft=structuredClone(s),f=draft.activeFocus;
  if(!f?.summary||f.phase!=='summary')throw Error('Abra o resumo antes de salvar.');
@@ -113,16 +114,17 @@ export function saveSessionSummary(s:State){
  }
  for(const entry of performed){
   const old=draft.reviews.find(r=>r.id===entry.reviewId)!,seriesId=old.seriesId??old.id;
-  const next=rateRecall(draft,old.id,entry.rating,entry.attempt,false);
-  if(next){const pending=draft.reviews.find(r=>r.seriesId===seriesId&&!r.done)!;pending.due=entry.nextDue??next;scheduled.push({title:old.title,due:pending.due});}
+  const next=rateRecall(draft,old.id,entry.rating,entry.attempt,false,entry.nextDue);
+  if(next){const pending=draft.reviews.find(r=>r.seriesId===seriesId&&!r.done)!;scheduled.push({title:old.title,due:pending.due});}
   else scheduled.push({title:old.title,due:null});
  }
  if(data.cycleComplete&&f.blockId){const b=draft.cycleBlocks.find(x=>x.id===f.blockId);if(!b)throw Error('Bloco removido.');b.done=true;b.completedAt=new Date().toISOString();}
- recordStudy(draft,f.title,f.kind==='free'?'free-focus':f.kind==='recall'?'recall':f.kind==='cycle'?'cycle':f.kind==='reinforcement'?'reinforcement':'portal',seconds/60,f.subjectId,{seconds,focusId:f.id,courseId:f.courseId??null,microtopicId:f.microtopicId??null,activity:data.activity,objective:f.objective,objectiveResult:data.objectiveResult,questions:data.questions,hits:data.hits,studied:studied.map(({microtopicId,title,status})=>({microtopicId,title,status})),note:data.note,origin:f.kind==='free'?'focus':'agent',completed:f.kind==='cycle'?data.cycleComplete:true,blockId:f.blockId??undefined});
+ recordStudy(draft,f.title,f.kind==='free'?'free-focus':f.kind==='recall'?'recall':f.kind==='cycle'?'cycle':f.kind==='reinforcement'?'reinforcement':'portal',seconds/60,f.subjectId,{seconds,focusId:f.id,courseId:f.courseId??null,microtopicId:f.microtopicId??null,reviewIds:performed.map(r=>r.reviewId),activity:data.activity,objective:f.objective,objectiveResult:data.objectiveResult,questions:data.questions,hits:data.hits,studied:studied.map(({microtopicId,title,status})=>({microtopicId,title,status})),note:data.note,origin:f.kind==='free'?'focus':'agent',completed:f.kind==='cycle'?data.cycleComplete:true,blockId:f.blockId??undefined});
  if(studied.some(x=>x.status==='done')&&data.activity==='theory'){
   let q=draft.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};draft.quests.push(q);}if(!q.claimed)q.steps[1]=true;
  }
  draft.activeFocus=null;draft.agentChoice=null;addFeed(draft,`Caçada salva: ${f.title}. ${(seconds/60).toFixed(1)} min · ${studied.length} microtemas abordados.`);
- const nextBlock=f.blockId?[...draft.cycleBlocks].sort((a,b)=>a.number-b.number).find(b=>!b.done&&b.subject.trim()&&cycleBinding(draft,b).available):undefined;
- Object.assign(s,draft);return {cycle:f.blockId?{completed:data.cycleComplete,next:nextBlock?{title:cycleBinding(draft,nextBlock).title,number:nextBlock.number,minutes:nextBlock.durationMinutes??60}:null}:null,firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
+ const nextBlock=f.blockId?draft.cycleBlocks.slice(0,draft.cycleBlockCount??20).sort((a,b)=>a.number-b.number).find(b=>!b.done&&b.subject.trim()&&cycleBinding(draft,b).available):undefined;
+ const after=stats(draft);
+ Object.assign(s,draft);return {activity:data.activity,questions:data.questions,hits:data.hits,recalls:performed.length,xpGained:Math.max(0,after.xp-before.xp),goldGained:Math.max(0,after.gold-before.gold),levelBefore:before.level,levelAfter:after.level,cycle:f.blockId?{completed:data.cycleComplete,next:nextBlock?{title:cycleBinding(draft,nextBlock).title,number:nextBlock.number,minutes:nextBlock.durationMinutes??60}:null}:null,firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
 }

@@ -1,0 +1,10 @@
+'use client';
+import {ArrowRight,Clock3,Orbit,Target} from 'lucide-react';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import type {Recommendation} from '@/lib/system/engine';
+
+export function PortalBrief({item,free,onClose,onEnter}:{item:Recommendation|null;free:boolean;onClose:()=>void;onEnter:()=>void}){
+ const goal=item?.goalMinutes??25;
+ const objective=item?.objective??(item?.kind==='recall'?'Tente lembrar o conteúdo antes de conferir o material.':item?.kind==='cycle'?'Avance no bloco '+item.title+'.':item?'Estude '+item.title+' e registre o que aprendeu.':'Escolha uma atividade concreta e registre o que fez.');
+ return <Dialog open={item!==null||free} onOpenChange={open=>{if(!open)onClose();}}><DialogContent className="system-modal system-window portal-brief"><DialogHeader><span className="system-window-label"><Orbit size={16} aria-hidden="true"/> THE SYSTEM <span>／ PORTAL DETECTADO</span></span><DialogTitle>Preparar caçada</DialogTitle><DialogDescription>Confira seu alvo antes de iniciar o cronômetro.</DialogDescription></DialogHeader><div className="portal-brief-target"><span className="eyebrow">ALVO SELECIONADO</span><h3>{item?.title??'Foco livre'}</h3><p>{item?.subtitle??'Caçada pessoal'}</p></div><div className="portal-brief-metrics"><span><Clock3 size={17} aria-hidden="true"/><strong>{goal} min</strong><small>meta, sem limite</small></span><span><Target size={17} aria-hidden="true"/><strong>{item?'Rank '+item.rank:'Livre'}</strong><small>{item?'prioridade do portal':'sem alvo definido'}</small></span></div><div className="portal-brief-objective"><span className="eyebrow">OBJETIVO DESTA SESSÃO</span><p>{objective}</p></div><p className="small muted">O progresso e as recompensas entram no histórico apenas quando você salva a caçada. O tempo além da meta também conta.</p><div className="button-row portal-brief-actions"><button type="button" className="btn secondary" onClick={onClose}>Voltar</button><button type="button" className="btn primary" onClick={onEnter}>Entrar no portal<ArrowRight size={16} aria-hidden="true"/></button></div></DialogContent></Dialog>;
+}

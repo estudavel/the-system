@@ -32,7 +32,7 @@ export function recommendations(s:State,date=today()):Recommendation[]{
       queue.push({id:`micro:${micro.id}`,kind:started?'reinforcement':'portal',title:micro.title,subtitle:course.name,score:base.score,priority:base.score*factor,rank:base.rank,reason:`${started?'Caçada anterior ainda incompleta. ':''}Score ${base.score.toFixed(2)} × incompletude ${factor.toFixed(2)}. ${remaining.length}/${all.length} microtemas pendentes. ${course.macro===null?'Defina a representatividade para refinar a prioridade.':''}`,subjectId:course.subjectId,microtopicId:micro.id,reviewId:null,blockId:null,group:started?7:rankGroup});
     }
   }
-  const blocks=[...s.cycleBlocks].filter(x=>!x.done&&x.subject.trim()&&cycleBinding(s,x).available).sort((a,b)=>a.number-b.number);
+  const blocks=[...s.cycleBlocks.slice(0,s.cycleBlockCount??20)].filter(x=>!x.done&&x.subject.trim()&&cycleBinding(s,x).available).sort((a,b)=>a.number-b.number);
   for(const b of blocks){const link=cycleBinding(s,b);queue.push({id:`cycle:${b.id}`,kind:'cycle',title:link.title,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:21-b.number,rank:'D',reason:`Siga a ordem planejada do ciclo. Meta: ${b.durationMinutes??60} minutos.`,subjectId:link.subjectId,courseId:link.courseId,goalMinutes:b.durationMinutes??60,microtopicId:null,reviewId:null,blockId:b.id,group:6});}
   return queue.sort((a,b)=>a.group-b.group||b.priority-a.priority);
 }
@@ -53,14 +53,20 @@ export function scheduleFirstReview(s:State,micro:Microtopic){
   const course=s.contestSubjects.find(c=>c.id===micro.courseId),id=uid(),due=shiftDay(today(),1);
   s.reviews.push({id,seriesId:id,title:micro.title,kind:'recall',subjectId:course?.subjectId??null,objectiveId:course?.objectiveId??currentObjective(s),microtopicId:micro.id,due,done:false,answer:micro.notes,completedAt:null,stage:0});return due;
 }
-export function rateRecall(s:State,reviewId:string,rating:Rating,attempt:string,record=true){
+export function nextRecallStage(stage:number,rating:Rating){return rating==='hard'?Math.max(0,stage-1):rating==='easy'?stage+2:stage+1;}
+export function rateRecall(s:State,reviewId:string,rating:Rating,attempt:string,record=true,dueOverride?:string|null){
   const r=s.reviews.find(x=>x.id===reviewId);if(!r||r.done)throw Error('Este recall já foi concluído ou removido.');
   if(!attempt.trim())throw Error('Registre sua tentativa de lembrar antes de classificar o recall.');
   const stage=r.stage??0,seriesId=r.seriesId??r.id;
-  const nextStage=rating==='hard'?Math.max(0,stage-1):rating==='easy'?stage+2:stage+1;
-  const nextDue=nextStage>4?null:shiftDay(today(),recallIntervals[nextStage]);
+  const nextStage=nextRecallStage(stage,rating);
+  const suggestedDue=nextStage>4?null:shiftDay(today(),recallIntervals[nextStage]);
+  if(suggestedDue&&dueOverride&&dueOverride<today())throw Error('A próxima revisão não pode ficar no passado.');
+  if(!suggestedDue&&dueOverride)throw Error('Esta série foi concluída e não precisa de outra data.');
+  const nextDue=suggestedDue?(dueOverride??suggestedDue):null;
+  const prior=[...s.recallHistory].reverse().find(h=>h.seriesId===seriesId&&h.nextDue===r.due&&h.followUpRating===undefined);
+  if(prior)prior.followUpRating=rating;
   r.done=true;r.completedAt=new Date().toISOString();
-  s.recallHistory.push({id:uid(),reviewId:r.id,seriesId,title:r.title,stage,rating,attempt:attempt.trim(),date:today(),nextDue});
+  s.recallHistory.push({id:uid(),reviewId:r.id,seriesId,title:r.title,stage,rating,attempt:attempt.trim(),date:today(),nextDue,suggestedDue});
   if(r.subjectId){const sub=s.subjects.find(x=>x.id===r.subjectId);if(sub){sub.revisions[stage]=true;sub.updatedAt=new Date().toISOString();}}
   if(nextDue)s.reviews.push({...r,id:uid(),seriesId,stage:nextStage,due:nextDue,done:false,completedAt:null});
   if(record)recordStudy(s,r.title,'recall',0,r.subjectId,{origin:'agent',microtopicId:r.microtopicId??null,note:attempt});
@@ -79,7 +85,7 @@ export function finishFocus(s:State,complete:boolean,now=Date.now(),rating:Ratin
   if(complete&&f.reviewId&&!s.reviews.some(x=>x.id===f.reviewId&&!x.done))throw Error('O recall já foi concluído ou removido.');
   if(complete&&f.blockId&&!s.cycleBlocks.some(x=>x.id===f.blockId))throw Error('O bloco não pertence mais ao ciclo atual. Salve o tempo sem concluir.');
   let nextDue:string|null=null;
-  if(seconds>0)recordStudy(s,f.title,f.kind==='free'?'free-focus':f.kind==='portal'?'portal':f.kind==='reinforcement'?'reinforcement':f.kind==='recall'?'recall':'cycle',seconds/60,f.subjectId,{seconds,courseId:f.courseId??null,note:f.notes,origin:f.kind==='free'?'focus':'agent',microtopicId:f.microtopicId,focusId:f.id,completed:complete,startedAt:f.createdAt,...(f.blockId?{blockId:f.blockId}:{})});
+  if(seconds>0)recordStudy(s,f.title,f.kind==='free'?'free-focus':f.kind==='portal'?'portal':f.kind==='reinforcement'?'reinforcement':f.kind==='recall'?'recall':'cycle',seconds/60,f.subjectId,{seconds,courseId:f.courseId??null,note:f.notes,origin:f.kind==='free'?'focus':'agent',microtopicId:f.microtopicId,focusId:f.id,reviewIds:f.reviewIds??(f.reviewId?[f.reviewId]:[]),completed:complete,startedAt:f.createdAt,...(f.blockId?{blockId:f.blockId}:{})});
   if(complete&&f.microtopicId&&f.kind!=='recall'){
     const micro=s.microtopics.find(x=>x.id===f.microtopicId);if(!micro)throw Error('O microtema foi removido. Salve a caçada sem concluir o portal.');
     micro.done=true;micro.completedAt=new Date(now).toISOString();nextDue=scheduleFirstReview(s,micro);markQuest(s,1);
@@ -103,7 +109,7 @@ export function attributes(s:State){const t=stats(s);return [
 ];}
 export const summons=[{level:1,name:'Sombra batedora',title:'O Desperto',color:'muted',icon:'scout'},{level:3,name:'Lobo de sombra',title:'Rastreador do conhecimento',color:'cyan',icon:'wolf'},{level:5,name:'Formiga de sombra',title:'Arquiteto da disciplina',color:'blue',icon:'ant'},{level:8,name:'Águia de sombra',title:'Olhar do caçador',color:'green',icon:'eagle'},{level:12,name:'Felino de sombra',title:'Predador de erros',color:'purple',icon:'cat'},{level:20,name:'Wyvern de sombra',title:'Monarca do estudo',color:'red',icon:'wyvern'}];
 export function progression(s:State){const t=stats(s),current=[...summons].reverse().find(x=>x.level<=t.level)!,next=summons.find(x=>x.level>t.level);return {...t,current,next};}
-export function achievements(s:State){const t=stats(s),completedCycle=s.cycleBlocks.filter(x=>x.done).length;const rows=[
+export function achievements(s:State){const t=stats(s),completedCycle=s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(x=>x.done).length;const rows=[
  ['despertar','Primeiro despertar','Registre uma caçada real.',s.sessions.filter(x=>x.kind!=='daily').length,1,'zap'],
  ['teoria','Absorvedor de mana','Conclua a teoria de três matérias.',t.theories,3,'book'],
  ['batalhas','Cem batalhas','Resolva cem questões.',t.questions,100,'swords'],

@@ -25,7 +25,10 @@ test('summary pauses without granting progress; save records ongoing and complet
  const {s,micros}=setup();openSessionSummary(s,at+40*60000);assert.equal(s.activeFocus.startedAt,null);assert.equal(stats(s).minutes,0);
  const d=s.activeFocus.summary;d.selections=[{microtopicId:micros[0].id,status:'done',due:shiftDay(today(),1)},{microtopicId:micros[1].id,status:'ongoing',due:shiftDay(today(),1)}];
  d.activity='questions';d.questions=10;d.hits=8;d.note='Caçada de teste';
- saveSessionSummary(s);assert.equal(stats(s).minutes,40);assert.equal(stats(s).gold,50);assert.equal(stats(s).questions,10);
+ const before=stats(s),receipt=saveSessionSummary(s),after=stats(s);
+ assert.equal(after.minutes,40);assert.equal(after.gold,50);assert.equal(after.questions,10);
+ assert.equal(receipt.seconds,2400);assert.equal(receipt.questions,10);assert.equal(receipt.hits,8);
+ assert.equal(receipt.goldGained,after.gold-before.gold);assert.equal(receipt.xpGained,after.xp-before.xp);
  assert.equal(s.sessions.length,1);assert.equal(s.sessions[0].studied.length,2);assert.equal(s.microtopics.find(x=>x.id===micros[0].id).done,true);assert.equal(s.microtopics.find(x=>x.id===micros[1].id).done,false);
  assert.equal(s.reviews.length,1);assert.equal(s.reviews[0].due,shiftDay(today(),1));assert.throws(()=>saveSessionSummary(s));validateBackup(s);
 });

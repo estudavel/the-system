@@ -29,11 +29,11 @@ export function switchObjective(s:State,id:string){
  if(s.activeFocus)throw Error('Finalize ou descarte a sessão antes de mudar o objetivo.');
  const target=s.objectives.find(x=>x.id===id&&!x.archived);if(!target)throw Error('Objetivo indisponível.');
  const current=currentObjective(s);if(current===id)return;
- const snapshot=structuredClone(s.cycleBlocks);
+ const snapshot=structuredClone(s.cycleBlocks),blockCount=s.cycleBlockCount??20;
  const existing=s.objectiveCycles.find(x=>x.objectiveId===current);
- if(existing)existing.blocks=snapshot;else s.objectiveCycles.push({objectiveId:current,blocks:snapshot});
+ if(existing){existing.blocks=snapshot;existing.blockCount=blockCount;}else s.objectiveCycles.push({objectiveId:current,blocks:snapshot,blockCount});
  const saved=s.objectiveCycles.find(x=>(x.objectiveId??s.contestProfile.id)===id);
- s.cycleBlocks=saved?structuredClone(saved.blocks):Array.from({length:20},(_,i)=>({id:uid(),number:i+1,subject:'',weight:1,relevance:0,done:false,completedAt:null,objectiveId:id}));
+ s.cycleBlocks=saved?structuredClone(saved.blocks):Array.from({length:20},(_,i)=>({id:uid(),number:i+1,subject:'',weight:1,relevance:0,done:false,completedAt:null,objectiveId:id}));s.cycleBlockCount=saved?.blockCount??0;
  s.activeObjectiveId=id;s.contestProfile={id,name:target.name};s.agentChoice=null;
  s.cycleCatalogFingerprint=undefined;
 }
@@ -54,7 +54,7 @@ export function objectiveImpact(s:State,id:string){
  const microIds=new Set(s.microtopics.filter(m=>courseIds.has(m.courseId)).map(m=>m.id));
  const subjectIds=new Set(s.subjects.filter(x=>(x.objectiveId??s.contestProfile.id)===id).map(x=>x.id));
  const reviews=s.reviews.filter(r=>!r.done&&((r.objectiveId??s.contestProfile.id)===id||r.microtopicId&&microIds.has(r.microtopicId)||r.subjectId&&subjectIds.has(r.subjectId))).length;
- const blocks=(id===currentObjective(s)?s.cycleBlocks:s.objectiveCycles.find(x=>(x.objectiveId??s.contestProfile.id)===id)?.blocks??[]).filter(b=>!b.done&&b.subject.trim()).length;
+ const blocks=(id===currentObjective(s)?s.cycleBlocks.slice(0,s.cycleBlockCount??20):(()=>{const c=s.objectiveCycles.find(x=>(x.objectiveId??s.contestProfile.id)===id);return c?.blocks.slice(0,c.blockCount??20)??[];})()).filter(b=>!b.done&&b.subject.trim()).length;
  return {courses:courseIds.size,microtopics:microIds.size,subjects:subjectIds.size,reviews,blocks};
 }
 export function archiveObjective(s:State,id:string){
@@ -73,12 +73,13 @@ export function disciplineImpact(s:State,id:string){
  const micros=new Set(s.microtopics.filter(m=>courses.has(m.courseId)).map(m=>m.id));
  const reviews=s.reviews.filter(r=>!r.done&&(r.subjectId&&subjects.has(r.subjectId)||r.microtopicId&&micros.has(r.microtopicId))).length;
  const d=s.disciplines.find(d=>d.id===id);
- const blocks=(d?.objectiveId===currentObjective(s)?s.cycleBlocks:s.objectiveCycles.find(x=>x.objectiveId===d?.objectiveId)?.blocks??[]).filter(b=>!b.done&&b.subject.trim()&&b.disciplineId===id).length;
+ const cycle=d?.objectiveId===currentObjective(s)?s.cycleBlocks.slice(0,s.cycleBlockCount??20):(()=>{const saved=s.objectiveCycles.find(x=>x.objectiveId===d?.objectiveId);return saved?.blocks.slice(0,saved.blockCount??20)??[];})();
+ const blocks=cycle.filter(b=>!b.done&&b.subject.trim()&&b.disciplineId===id).length;
  return {courses:courses.size,subjects:subjects.size,reviews,blocks};
 }
 export function courseImpact(s:State,id:string){
  const micros=new Set(s.microtopics.filter(m=>m.courseId===id).map(m=>m.id));
- return {microtopics:micros.size,reviews:s.reviews.filter(r=>!r.done&&!!r.microtopicId&&micros.has(r.microtopicId)).length,blocks:s.cycleBlocks.filter(b=>!b.done&&b.subject.trim()&&(b.courseId===id||!!b.disciplineId&&b.disciplineId===s.contestSubjects.find(c=>c.id===id)?.disciplineId)).length};
+ return {microtopics:micros.size,reviews:s.reviews.filter(r=>!r.done&&!!r.microtopicId&&micros.has(r.microtopicId)).length,blocks:s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(b=>!b.done&&b.subject.trim()&&(b.courseId===id||!!b.disciplineId&&b.disciplineId===s.contestSubjects.find(c=>c.id===id)?.disciplineId)).length};
 }
 export function archiveCourse(s:State,id:string){
  const course=s.contestSubjects.find(c=>c.id===id);if(!course)throw Error('Tema não encontrado.');

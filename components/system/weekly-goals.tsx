@@ -1,0 +1,45 @@
+'use client';
+import {useState,type FormEvent} from 'react';
+import {Target,Settings2,Check,CalendarDays} from 'lucide-react';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {useSystem} from '@/lib/system/store';
+import {today,shiftDay,formatDate,type WeeklyGoal} from '@/lib/system/model';
+import {currentObjective} from '@/lib/system/content-organization';
+import {formatStudyTime,goalDistribution,goalProgress,saveWeeklyGoal,weekStart,weeklyGoalFor} from '@/lib/system/weekly';
+import {Bar,CardTitle} from './common';
+
+const days=[{value:1,label:'Seg'},{value:2,label:'Ter'},{value:3,label:'Qua'},{value:4,label:'Qui'},{value:5,label:'Sex'},{value:6,label:'Sáb'},{value:0,label:'Dom'}];
+const labels={minutes:'Tempo de estudo',questions:'Questões resolvidas',reviews:'Revisões concluídas'};
+export function WeeklyGoals({week,compact=false,navigate}:{week:string;compact?:boolean;navigate?:(id:string)=>void}){
+ const {state,update,visitor,requestAccess}=useSystem(),[open,setOpen]=useState(false);
+ const goal=weeklyGoalFor(state,week),progress=goal?goalProgress(state,goal):[],distribution=goal?goalDistribution(state,goal):null;
+ const closed=shiftDay(weekStart(week),6)<today();
+ const edit=()=>visitor?requestAccess():setOpen(true);
+ return <section className={`panel weekly-goals ${compact?'weekly-goals-compact':''}`}>
+  <CardTitle icon={Target} title="Metas da semana" aside={compact?<button className="text-link" onClick={()=>navigate?.('weekly')}>Ver balanço</button>:!closed?<button className="btn secondary" onClick={edit}><Settings2 size={16}/>{goal?'Ajustar metas':'Definir metas'}</button>:<span className="tag">SEMANA ENCERRADA</span>}/>
+  <div className="weekly-section-body">
+   {!goal?<div className="weekly-empty"><p>{closed?'Não havia metas definidas para esta semana.': 'Escolha horas, questões ou revisões e os dias em que você pode estudar.'}</p>{!closed&&<button className="btn primary" onClick={edit}>Definir minhas metas</button>}</div>:<>
+    <div className="weekly-goal-grid">{progress.map(p=><article key={p.kind} className="weekly-goal"><div className="weekly-line"><strong>{labels[p.kind]}</strong>{p.remaining===0&&<Check size={17} aria-label="Meta atingida"/>}</div><p><b>{p.kind==='minutes'?formatStudyTime(p.value):p.value.toLocaleString('pt-BR')}</b><span className="muted"> / {p.kind==='minutes'?formatStudyTime(p.target):p.target.toLocaleString('pt-BR')}</span></p><Bar value={p.percent} label={`${labels[p.kind]}: ${Math.round(p.percent)}% da meta`}/><span className="small muted">{p.remaining===0?'Meta atingida':`Faltam ${p.kind==='minutes'?formatStudyTime(p.remaining):`${p.remaining} ${p.kind==='questions'?'questões':'revisões'}`}`}</span></article>)}</div>
+    {!compact&&distribution&&!closed&&<div className="weekly-distribution"><h3><CalendarDays size={18}/> Distribuição sugerida do que falta</h3><p className="small muted">De hoje em diante, nos dias que você escolheu. O tempo já registrado hoje é descontado do limite disponível. Limite informado: {formatStudyTime(goal.dailyMinutes)} por dia.</p>{distribution.finished?<p className="notice">Todas as metas foram atingidas. Você pode descansar ou continuar se quiser.</p>:distribution.rows.length===0?<p className="notice">Não restam dias disponíveis nesta semana. Ajuste os dias ou a meta para continuar.</p>:<><div className="weekly-days-grid">{distribution.rows.map(d=><article className="weekly-day" key={d.date}><strong>{new Date(d.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'})}</strong><span className="small muted">{formatDate(d.date)}</span>{d.minutes!==null&&<b>{formatStudyTime(d.minutes)}</b>}{d.questions!==null&&<span>{d.questions} questões</span>}{d.reviews!==null&&<span>{d.reviews} revisões</span>}</article>)}</div>{distribution.overCapacity&&<p className="notice" role="status">O tempo restante supera a capacidade dos dias disponíveis ({formatStudyTime(distribution.capacity)}). Reduza a meta, acrescente um dia ou ajuste seu tempo disponível.</p>}</>}<p className="small muted">Sugestão de distribuição, sem criar sessões. Questões e revisões podem ser feitas dentro do tempo de estudo; a duração dessas atividades varia.</p><div className="button-row"><a className="btn secondary" href="#agent">Escolher próximo estudo</a><a className="text-link" href="#plans">Consultar calendário</a></div></div>}
+   </>}
+  </div>
+  <Dialog open={open} onOpenChange={setOpen}><DialogContent className="system-modal"><DialogHeader><DialogTitle>Metas da semana</DialogTitle><DialogDescription>{formatDate(weekStart(week))} a {formatDate(shiftDay(weekStart(week),6))}. As metas pertencem ao objetivo atual e não alteram a missão diária.</DialogDescription></DialogHeader>{open&&<GoalEditor key={`${currentObjective(state)}:${week}`} goal={goal} previous={weeklyGoalFor(state,shiftDay(week,-7))} week={weekStart(week)} onSave={g=>{if(update(s=>saveWeeklyGoal(s,g),'Metas semanais salvas.'))setOpen(false);}} onCancel={()=>setOpen(false)} onRemove={goal?()=>{if(update(s=>{s.weeklyGoals=s.weeklyGoals.filter(g=>!(g.objectiveId===goal.objectiveId&&g.weekStart===goal.weekStart));},'Metas removidas. Seus estudos foram preservados.'))setOpen(false);}:undefined}/>}</DialogContent></Dialog>
+ </section>;
+}
+function GoalEditor({goal,previous,week,onSave,onCancel,onRemove}:{goal?:WeeklyGoal;previous?:WeeklyGoal;week:string;onSave:(goal:WeeklyGoal)=>void;onCancel:()=>void;onRemove?:()=>void}){
+ const {state}=useSystem();
+ const [minutes,setMinutes]=useState(goal?.minutes!==null&&goal?.minutes!==undefined?String(goal.minutes/60):''),[questions,setQuestions]=useState(String(goal?.questions??'')),[reviews,setReviews]=useState(String(goal?.reviews??'')),[selected,setSelected]=useState(goal?.availableDays??[1,2,3,4,5]),[capacity,setCapacity]=useState(String(goal?.dailyMinutes??60));
+ const [error,setError]=useState(''),[removing,setRemoving]=useState(false);
+ function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError('');if(!minutes&&!questions&&!reviews){setError('Defina pelo menos uma meta.');return;}if(!selected.length){setError('Selecione ao menos um dia disponível.');return;}onSave({objectiveId:currentObjective(state),weekStart:week,minutes:minutes?Math.round(Number(minutes)*60):null,questions:questions?Number(questions):null,reviews:reviews?Number(reviews):null,availableDays:selected,dailyMinutes:Number(capacity)});}
+ const copy=()=>{if(!previous)return;setMinutes(previous.minutes===null?'':String(previous.minutes/60));setQuestions(String(previous.questions??''));setReviews(String(previous.reviews??''));setSelected([...previous.availableDays]);setCapacity(String(previous.dailyMinutes));setError('');};
+ return <form className="form-stack weekly-goal-form" onSubmit={submit}>
+  {previous&&<button className="btn secondary" type="button" onClick={copy}>Copiar metas da semana anterior</button>}
+  <p className="small muted">Preencha as metas que deseja acompanhar. Deixe as demais em branco.</p>
+  <div className="form-grid"><label className="field">Horas de estudo<input type="number" value={minutes} onChange={e=>setMinutes(e.target.value)} min="0.1" max="168" step="any" inputMode="decimal" placeholder="Ex.: 5"/></label><label className="field">Questões na semana<input type="number" value={questions} onChange={e=>setQuestions(e.target.value)} min="1" max="100000" step="1" inputMode="numeric" placeholder="Ex.: 100"/></label><label className="field">Revisões na semana<input type="number" value={reviews} onChange={e=>setReviews(e.target.value)} min="1" max="10000" step="1" inputMode="numeric" placeholder="Ex.: 10"/></label><label className="field">Minutos disponíveis por dia<input required type="number" value={capacity} onChange={e=>setCapacity(e.target.value)} min="5" max="1440" step="1" inputMode="numeric"/></label></div>
+  <fieldset className="weekly-availability"><legend>Dias disponíveis</legend><div>{days.map(d=><label key={d.value}><input type="checkbox" checked={selected.includes(d.value)} onChange={e=>setSelected(e.target.checked?[...selected,d.value]:selected.filter(v=>v!==d.value))}/><span>{d.label}</span></label>)}</div></fieldset>
+  <p className="small muted">As revisões contam itens concluídos na fila, incluindo recalls. Um estudo manual marcado como Revisão contribui para o tempo, sem presumir quantos itens você revisou.</p>
+  {error&&<p role="alert" className="notice">{error}</p>}
+  <div className="button-row"><button className="btn primary" type="submit">Salvar metas</button><button className="btn secondary" type="button" onClick={onCancel}>Cancelar</button></div>
+  {onRemove&&(removing?<div className="notice"><p>Remover apenas as metas desta semana? Os estudos salvos serão preservados.</p><div className="button-row"><button type="button" className="btn secondary" onClick={onRemove}>Remover metas</button><button type="button" className="text-link" onClick={()=>setRemoving(false)}>Manter metas</button></div></div>:<button type="button" className="text-link" onClick={()=>setRemoving(true)}>Remover metas desta semana</button>)}
+ </form>;
+}

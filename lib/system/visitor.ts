@@ -12,6 +12,7 @@ export function visitorState(date=today()):State{
  s.reviews=[{id:'demo-review',title:'Revisar recuperação ativa',kind:'flashcard',subjectId:'demo-subject',due:shiftDay(date,1),done:false,answer:'Tentar recordar antes de consultar o material.',completedAt:null}];
  s.quests=[{date,steps:[true,true,false,false,false,false],claimed:false}];
  s.cycleBlocks[0].subject='Métodos de estudo';
+ s.cycleBlockCount=1;
  s.entries=[{id:'demo-task',kind:'task',title:'Estudar por 25 minutos',body:'Exemplo de uma pequena meta diária.',date,done:false,createdAt:stamp}];
  return syncDerived(s);
 }

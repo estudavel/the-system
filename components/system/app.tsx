@@ -35,6 +35,7 @@ const Training=dynamic(()=>import('./training').then(m=>m.Training),{loading:Sec
 const SubjectForm=dynamic(()=>import('./training').then(m=>m.SubjectForm),{loading:SectionLoading});
 const StudyForm=dynamic(()=>import('./training').then(m=>m.StudyForm),{loading:SectionLoading});
 const Cycle=dynamic(()=>import('./training').then(m=>m.Cycle),{loading:SectionLoading});
+const WeeklyReport=dynamic(()=>import('./weekly-report').then(m=>m.WeeklyReport),{loading:SectionLoading});
 const CalendarPage=dynamic(()=>import('./calendar-page').then(m=>m.CalendarPage),{loading:SectionLoading});
 const Entries=dynamic(()=>import('./records').then(m=>m.Entries),{loading:SectionLoading});
 const EntryForm=dynamic(()=>import('./records').then(m=>m.EntryForm),{loading:SectionLoading});
@@ -98,6 +99,7 @@ useEffect(()=>{if(ready)document.getElementById('main-content')?.focus({preventS
 const q=daily(state);let content:ReactNode;const kindMap:Record<string,Entry['kind']>={today:'task',routines:'routine',knowledge:'knowledge',philosophy:'philosophy',plans:'plan',weekly:'weekly',rank:'checklist'};
 if(view==='hub')content=<Dashboard navigate={navigate} newSubject={()=>editSubject()} study={()=>visitor?requestAccess():setModal({type:'study'})} shop={()=>setShop(true)} start={begin}/>;
 else if(view==='plans')content=<CalendarPage edit={editEntry} remove={removeEntry} start={begin}/>;
+else if(view==='weekly')content=<WeeklyReport><Entries kind="weekly" edit={editEntry} remove={removeEntry} embedded/></WeeklyReport>;
 else if(kindMap[view])content=<>{view==='today'&&<DailyMission/>}<Entries key={kindMap[view]} kind={kindMap[view]} edit={editEntry} remove={removeEntry}/>{view==='knowledge'&&<section className="panel knowledge-runes"><CardTitleLocal/><p className="muted">Transforme um conceito em pergunta e pratique a recuperação ativa.</p><button className="btn secondary" onClick={()=>editReview('flashcard')}><Plus size={16}/>Criar flashcard</button></section>}</>;
 else if(view==='agent')content=<AgentQueue start={begin} navigate={navigate}/>;
 else if(view==='contests')content=<Contests start={begin} confirm={confirm}/>;

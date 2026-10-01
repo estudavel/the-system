@@ -1389,3 +1389,21 @@ html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .to
     backdrop-filter: blur(12px);
   }
 }
+
+/* Weekly goals and evidence use the shared transparent, adaptive glass. */
+.weekly-period,.weekly-section-body{padding:clamp(16px,3vw,24px)}
+.weekly-period{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.weekly-goals,.weekly-time,.weekly-comparison{margin-bottom:24px;min-width:0}
+.weekly-goals .card-heading,.weekly-time .card-heading{flex-wrap:wrap;gap:12px}
+.weekly-goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px}
+.weekly-goal{display:grid;gap:10px;min-width:0}.weekly-goal p{font-size:1.05rem}.weekly-goal b{color:var(--primary)}
+.weekly-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.weekly-line>*{min-width:0;overflow-wrap:anywhere}
+.weekly-empty{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}.weekly-empty p{color:var(--muted-foreground);max-width:60ch}
+.weekly-distribution{display:grid;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}.weekly-distribution h3{display:flex;gap:9px;align-items:center}
+.weekly-days-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:10px}.weekly-day{display:grid;gap:6px;padding:14px;border:1px solid var(--glass-border);border-radius:10px;background:transparent}.weekly-day b{color:var(--primary)}
+.weekly-section-heading{margin-bottom:16px;display:grid;gap:8px}.weekly-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}.weekly-metric{padding:20px;display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}.weekly-metric>svg{color:var(--primary)}.weekly-metric>strong{font-size:clamp(1.1rem,2.2vw,1.65rem);line-height:1.25}.weekly-comparison>.notice{margin-top:12px}
+.weekly-discipline-list{display:grid;gap:24px;margin-top:20px}.weekly-discipline{display:grid;gap:10px;min-width:0}.weekly-discipline h3{font-weight:600}.weekly-discipline .weekly-line strong{color:var(--primary);font-size:.9rem}.weekly-time .notice{margin-top:22px}.weekly-time ul{list-style:disc;padding-left:20px;margin:10px 0;display:grid;gap:8px}.weekly-method{margin-top:24px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted-foreground);font-size:.85rem;line-height:1.7}.weekly-method summary{cursor:pointer;min-height:44px;display:list-item}.weekly-method p{margin-top:12px}
+.weekly-availability{border:0;display:grid;gap:12px}.weekly-availability>div{display:flex;flex-wrap:wrap;gap:8px}.weekly-availability label{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--glass-border);border-radius:8px;cursor:pointer}.weekly-availability label:has(input:checked){border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,transparent)}.weekly-availability input{accent-color:var(--primary);width:18px;height:18px}.weekly-goal-form .button-row{flex-wrap:wrap}
+@media(max-width:1000px){.weekly-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.weekly-goal-grid{grid-template-columns:1fr;gap:20px}.weekly-metrics{gap:10px}.weekly-metric{padding:16px}.weekly-period .button-row{width:100%;justify-content:space-between}.weekly-goals .btn,.weekly-period .btn,.weekly-goal-form .btn,.weekly-distribution .btn{min-height:44px}.weekly-goal-form .form-grid{grid-template-columns:1fr}.weekly-goals .card-heading .title-with-icon{min-width:0}.weekly-goals .card-heading .btn{width:100%}.weekly-goals-compact .card-heading .text-link{min-height:44px}.weekly-section-body .weekly-line{align-items:flex-start}.weekly-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-time .weekly-line strong{width:100%}.weekly-method{font-size:.8rem}}
+@media(max-width:350px){.weekly-metrics{grid-template-columns:1fr}}

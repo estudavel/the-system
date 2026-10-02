@@ -1407,3 +1407,18 @@ html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .to
 @media(max-width:1000px){.weekly-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.weekly-goal-grid{grid-template-columns:1fr;gap:20px}.weekly-metrics{gap:10px}.weekly-metric{padding:16px}.weekly-period .button-row{width:100%;justify-content:space-between}.weekly-goals .btn,.weekly-period .btn,.weekly-goal-form .btn,.weekly-distribution .btn{min-height:44px}.weekly-goal-form .form-grid{grid-template-columns:1fr}.weekly-goals .card-heading .title-with-icon{min-width:0}.weekly-goals .card-heading .btn{width:100%}.weekly-goals-compact .card-heading .text-link{min-height:44px}.weekly-section-body .weekly-line{align-items:flex-start}.weekly-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-time .weekly-line strong{width:100%}.weekly-method{font-size:.8rem}}
 @media(max-width:350px){.weekly-metrics{grid-template-columns:1fr}}
+
+/* Match the monarch to the command column; only its achievement list scrolls. */
+.hub-grid{align-items:start}
+.hub-grid .monarch{align-self:start;min-height:0}
+.hub-command-column>.weekly-goals{margin-bottom:0}
+.monarch:not(.full) .achievement-list,[data-density="compact"] .monarch:not(.full) .achievement-list{flex:0 1 auto;min-height:0;max-height:360px}
+.monarch .achievement>div:nth-child(2){overflow-wrap:anywhere}
+.monarch .achievement-progress{min-width:0}
+.monarch .achievement-progress .meter{min-width:0}
+@media(min-width:1051px){
+ .hub-grid>.monarch{align-self:stretch;contain:size}
+ .hub-grid>.monarch>:not(.achievement-list){flex-shrink:0}
+ .hub-grid>.monarch:not(.full) .achievement-list,[data-density="compact"] .hub-grid>.monarch:not(.full) .achievement-list{flex:1 1 0;max-height:none}
+}
+@media(max-width:767px){.monarch:not(.full) .achievement-list,[data-density="compact"] .monarch:not(.full) .achievement-list{max-height:320px}}

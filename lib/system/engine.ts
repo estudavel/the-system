@@ -110,16 +110,5 @@ export function attributes(s:State){const t=stats(s);return [
 ];}
 export const summons=[{level:1,name:'Sombra batedora',title:'O Desperto',color:'muted',icon:'scout'},{level:3,name:'Lobo de sombra',title:'Rastreador do conhecimento',color:'cyan',icon:'wolf'},{level:5,name:'Formiga de sombra',title:'Arquiteto da disciplina',color:'blue',icon:'ant'},{level:8,name:'Águia de sombra',title:'Olhar do caçador',color:'green',icon:'eagle'},{level:12,name:'Felino de sombra',title:'Predador de erros',color:'purple',icon:'cat'},{level:20,name:'Wyvern de sombra',title:'Monarca do estudo',color:'red',icon:'wyvern'}];
 export function progression(s:State){const t=stats(s),current=[...summons].reverse().find(x=>x.level<=t.level)!,next=summons.find(x=>x.level>t.level);return {...t,current,next};}
-export function achievements(s:State){const t=stats(s),completedCycle=s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(x=>x.done).length;const rows=[
- ['despertar','Primeiro despertar','Registre uma caçada real.',s.sessions.filter(x=>x.kind!=='daily').length,1,'zap'],
- ['teoria','Absorvedor de mana','Conclua a teoria de três matérias.',t.theories,3,'book'],
- ['batalhas','Cem batalhas','Resolva cem questões.',t.questions,100,'swords'],
- ['precisao','Olhar infalível','Acerte noventa questões.',t.hits,90,'target'],
- ['recalls','Guardião da memória','Conclua dez recalls.',t.recalls,10,'brain'],
- ['microtemas','Conquistador de portais','Conclua cinco microtemas.',t.conquered,5,'portal'],
- ['corrente','Disciplina de aço','Estude por sete dias seguidos.',longestStreak(s),7,'shield'],
- ['quests','Sete juramentos','Resgate sete quests diárias.',t.claimed,7,'check'],
- ['maestria','Ergam-se!','Domine uma matéria: 90% e quatro revisões.',s.subjects.filter(x=>subjectStats(s,x).mastered).length,1,'crown'],
- ['ciclo','Caminhante dos vinte','Conclua vinte blocos do ciclo.',Math.max(completedCycle,new Set(s.sessions.filter(x=>x.kind==='cycle'&&x.completed!==false).map(x=>x.blockId??x.id)).size),20,'cycle']
- ] as const;return rows.map(([id,name,description,current,goal,icon])=>({id,name,description,current,goal,icon,unlocked:current>=goal,progress:Math.min(100,current/goal*100)}));}
+export {achievements} from './achievements.ts';
 export function longestStreak(s:State){const dates=[...new Set(s.sessions.map(x=>x.date))].sort();let count=0,best=0,prev='';for(const d of dates){count=prev&&shiftDay(prev,1)===d?count+1:1;best=Math.max(best,count);prev=d;}return best;}

@@ -1,4 +1,5 @@
 import {cycleBinding,cycleTopics} from './cycle-planner.ts';
+import {minimumStudyMinutes,studyGoalMinutes} from './study-time.ts';
 import {currentObjective,reviewAvailable} from './content-organization.ts';
 import {type State,type ContestSubject,type Microtopic,type ActiveFocus,type Review,uid,today,shiftDay,recordStudy,addFeed,stats,subjectStats,streak} from './model.ts';
 
@@ -33,11 +34,12 @@ export function recommendations(s:State,date=today()):Recommendation[]{
     }
   }
   const blocks=[...s.cycleBlocks.slice(0,s.cycleBlockCount??20)].filter(x=>!x.done&&x.subject.trim()&&cycleBinding(s,x).available).sort((a,b)=>a.number-b.number);
-  for(const b of blocks){const link=cycleBinding(s,b);queue.push({id:`cycle:${b.id}`,kind:'cycle',title:link.title,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:21-b.number,rank:'D',reason:`Siga a ordem planejada do ciclo. Meta: ${b.durationMinutes??60} minutos.`,subjectId:link.subjectId,courseId:link.courseId,goalMinutes:b.durationMinutes??60,microtopicId:null,reviewId:null,blockId:b.id,group:6});}
+  for(const b of blocks){const link=cycleBinding(s,b);queue.push({id:`cycle:${b.id}`,kind:'cycle',title:link.title,subtitle:`Bloco ${b.number} · ciclo de estudos`,score:0,priority:21-b.number,rank:'D',reason:`Siga a ordem planejada do ciclo. Meta: ${studyGoalMinutes(b.durationMinutes,60)} minutos.`,subjectId:link.subjectId,courseId:link.courseId,goalMinutes:studyGoalMinutes(b.durationMinutes,60),microtopicId:null,reviewId:null,blockId:b.id,group:6});}
   return queue.sort((a,b)=>a.group-b.group||b.priority-a.priority);
 }
 export function elapsedMs(f:ActiveFocus,now=Date.now()){return Math.max(0,f.accumulatedMs+(f.startedAt===null?0:Math.max(0,now-f.startedAt)));}
-export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item?.goalMinutes??25){
+export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item?.goalMinutes??minimumStudyMinutes){
+  goal=studyGoalMinutes(goal);
   if(s.activeDungeon)throw Error('Conclua ou abandone a Dungeon antes de iniciar um foco.');
   if(s.activeFocus)throw Error('Retome ou finalize a caçada em andamento antes de abrir outra.');
   if(item?.kind==='cycle'){const block=s.cycleBlocks.find(b=>b.id===item.blockId);if(!block||block.done||!cycleBinding(s,block).available)throw Error('Bloco indisponível. Confira seu ciclo.');if(item.courseId&&!cycleTopics(s,block.id).some(t=>t.courseId===item.courseId))throw Error('O tema não pertence mais a este bloco. Escolha novamente.');}

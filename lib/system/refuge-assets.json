@@ -1,0 +1,200 @@
+{
+  "lumos-rig": {
+    "src": "/companion/lumos-rig.479805820b.webp",
+    "fallback": "/companion/lumos-rig.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2297124,
+    "bytes": 1449380,
+    "lossless": true
+  },
+  "lumos-head": {
+    "src": "/companion/lumos-head.adf25fcfdf.webp",
+    "fallback": "/companion/lumos-head.png",
+    "width": 1254,
+    "height": 1254,
+    "originalBytes": 1300268,
+    "bytes": 778034,
+    "lossless": true
+  },
+  "lumos-eyes-closed": {
+    "src": "/companion/lumos-eyes-closed.422ef157e2.webp",
+    "fallback": "/companion/lumos-eyes-closed.png",
+    "width": 1254,
+    "height": 1254,
+    "originalBytes": 1260300,
+    "bytes": 763110,
+    "lossless": true
+  },
+  "lumos-sit-atlas": {
+    "src": "/companion/lumos-sit-atlas.8ca424c445.webp",
+    "fallback": "/companion/lumos-sit-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2652985,
+    "bytes": 1818794,
+    "lossless": true
+  },
+  "lumos-sniff-atlas": {
+    "src": "/companion/lumos-sniff-atlas.e673e682f2.webp",
+    "fallback": "/companion/lumos-sniff-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2403543,
+    "bytes": 1648530,
+    "lossless": true
+  },
+  "lumos-drink-atlas": {
+    "src": "/companion/lumos-drink-atlas.3c5d8d1834.webp",
+    "fallback": "/companion/lumos-drink-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2361764,
+    "bytes": 1611798,
+    "lossless": true
+  },
+  "lumos-nap-atlas": {
+    "src": "/companion/lumos-nap-atlas.63c37b661d.webp",
+    "fallback": "/companion/lumos-nap-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2373271,
+    "bytes": 1628242,
+    "lossless": true
+  },
+  "refuge-growth-atlas": {
+    "src": "/companion/refuge-growth-atlas.0c518a1aa8.webp",
+    "fallback": "/companion/refuge-growth-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1844683,
+    "bytes": 1246500,
+    "lossless": true
+  },
+  "refuge-bloom-atlas": {
+    "src": "/companion/refuge-bloom-atlas.8a4079cb86.webp",
+    "fallback": "/companion/refuge-bloom-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2837248,
+    "bytes": 2087924,
+    "lossless": true
+  },
+  "refuge-discoveries-atlas": {
+    "src": "/companion/refuge-discoveries-atlas.13d86bb5e3.webp",
+    "fallback": "/companion/refuge-discoveries-atlas.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2362309,
+    "bytes": 1646802,
+    "lossless": true
+  },
+  "refuge-cave-soil": {
+    "src": "/companion/refuge-cave-soil.4c9a33a1ff.webp",
+    "fallback": "/companion/refuge-cave-soil.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 3627901,
+    "bytes": 515668,
+    "lossless": false
+  },
+  "lumos-unified-rig": {
+    "src": "/companion/lumos-unified-rig.de0cd4325e.webp",
+    "fallback": "/companion/lumos-unified-rig.png",
+    "width": 1254,
+    "height": 1254,
+    "originalBytes": 1655852,
+    "bytes": 1008784,
+    "lossless": true
+  },
+  "lumos-v2-idle": {
+    "src": "/companion/lumos-v2-idle.a77a03e52a.webp",
+    "fallback": "/companion/lumos-v2-idle.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 2019769,
+    "bytes": 550760,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-walk": {
+    "src": "/companion/lumos-v2-walk.25e07b02e2.webp",
+    "fallback": "/companion/lumos-v2-walk.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 2070108,
+    "bytes": 566860,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-sit": {
+    "src": "/companion/lumos-v2-sit.4a98c679a0.webp",
+    "fallback": "/companion/lumos-v2-sit.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 1968948,
+    "bytes": 556838,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-sniff": {
+    "src": "/companion/lumos-v2-sniff.15daab6cb6.webp",
+    "fallback": "/companion/lumos-v2-sniff.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 1895786,
+    "bytes": 516750,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-drink": {
+    "src": "/companion/lumos-v2-drink.4866622263.webp",
+    "fallback": "/companion/lumos-v2-drink.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 1852076,
+    "bytes": 500102,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-nap": {
+    "src": "/companion/lumos-v2-nap.b2474759e5.webp",
+    "fallback": "/companion/lumos-v2-nap.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 1717010,
+    "bytes": 486834,
+    "lossless": false,
+    "quality": 94
+  },
+  "lumos-v2-stretch": {
+    "src": "/companion/lumos-v2-stretch.4be2c29b60.webp",
+    "fallback": "/companion/lumos-v2-stretch.png",
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 1941511,
+    "bytes": 545288,
+    "lossless": false,
+    "quality": 94
+  },
+  "refuge-illustrated-wide": {
+    "src": "/companion/refuge-illustrated-wide.30cf838b09.webp",
+    "fallback": "/companion/refuge-illustrated-wide.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2790965,
+    "bytes": 357966,
+    "lossless": false,
+    "quality": 90
+  },
+  "refuge-illustrated-tall": {
+    "src": "/companion/refuge-illustrated-tall.0941c629da.webp",
+    "fallback": "/companion/refuge-illustrated-tall.png",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2755775,
+    "bytes": 351162,
+    "lossless": false,
+    "quality": 90
+  }
+}

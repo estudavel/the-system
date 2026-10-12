@@ -1,6 +1,6 @@
 # The System
 
-Sistema de estudos inspirado em Solo Leveling, com vidro holográfico, agente de prioridades, concursos, microtemas, foco e recalls. React, TypeScript, Tailwind CSS e lucide-react. A análise funcional e o roteiro de validação estão em [docs/analysis-v3.md](docs/analysis-v3.md).
+Sistema de estudos inspirado em Solo Leveling, com glass transparente adaptativo, agente de prioridades, objetivos, microtemas, foco, recalls e a companheira Lumos em seu refúgio. React, TypeScript, Tailwind CSS e lucide-react. A entrega atual é **2026.10.12**, baseada no laboratório Sites v134: escopo e pendências em [docs/product-version.md](docs/product-version.md), origem e validação em [docs/github-mirror.md](docs/github-mirror.md). A análise histórica está em [docs/analysis-v3.md](docs/analysis-v3.md).
 
 ## Executar
 
@@ -12,7 +12,7 @@ Sistema de estudos inspirado em Solo Leveling, com vidro holográfico, agente de
 - Tipos: `npx tsc --noEmit`.
 - Desenvolvimento Next.js: `npx next dev`.
 
-`vercel.json` configura Next.js para publicação futura na Vercel. O build Next.js não pôde ser concluído neste ambiente porque o runtime não expõe `uv_resident_set_memory`. O build Sites e sua resposta HTTP foram validados; nenhuma conta Vercel está conectada.
+`vercel.json` mantém a compilação Next.js para Vercel. Nesta transferência, o build Next/Turbopack encontrou a limitação `uv_resident_set_memory` do ambiente gerenciado. Build Vinext, resposta HTTP, TypeScript e 310 testes do produto foram aprovados. Um envio ao GitHub não certifica a implantação Vercel nem os serviços vivos do Supabase.
 
 ## Organização
 
@@ -22,7 +22,7 @@ Sistema de estudos inspirado em Solo Leveling, com vidro holográfico, agente de
 - `components/system/app.tsx`: navegação, HUD, sidebar e diálogos.
 - `components/system/command.tsx`: comando, fila, Radar e foco.
 - `components/system/contests.tsx`: perfil de concurso, matérias e microtemas.
-- `components/system/progression.tsx`: evolução, atributos e dez conquistas.
+- `components/system/progression.tsx`: evolução, atributos e 30 conquistas.
 - `components/system/guild.tsx`: métricas e correção de caçadas.
 - `components/system/training.tsx`: treinamento, baterias e ciclo.
 - `components/system/records.tsx`: planejamento, recalls, simulados e erros.

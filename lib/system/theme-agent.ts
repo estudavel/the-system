@@ -1,4 +1,5 @@
 import {cycleBinding} from './cycle-planner.ts';
+import {minimumStudyMinutes,studyGoalMinutes,type StudyTimeChoice} from './study-time.ts';
 import {type State,type SessionSummary,sessionSummarySchema,recordStudy,daily,isMaintenanceDay,today,shiftDay,uid,addFeed,stats} from './model.ts';
 import {recommendations,coursePriority,portalRank,startFocus,pauseFocus,elapsedMs,scheduleFirstReview,rateRecall,nextRecallStage,recallIntervals,type Recommendation,type Rating} from './engine.ts';
 import {currentObjective,reviewAvailable} from './content-organization.ts';
@@ -17,7 +18,7 @@ export function themeRecommendations(s:State,date=today(),includeDeferred=false)
  queue.push(...groups.values());
  if(maintenance&&remaining>0&&mission?.items?.[0]?.unit==='min'){
   const prior=s.sessions.filter(x=>(x.objectiveId??s.contestProfile.id)===currentObjective(s)&&x.kind!=='daily'&&x.minutes>0&&x.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
-  queue.push({id:'maintenance:fallback',goalMinutes:5,kind:'reinforcement',title:prior?.title??'Primeiro passo de hoje',subtitle:'Manutenção · 5 minutos',score:1,priority:1000,rank:'D',reason:prior?'Retome este conteúdo e salve cinco minutos como Revisão.':'Comece com cinco minutos de Teoria ou Revisão e salve sua caçada.',subjectId:prior?.subjectId??null,courseId:prior?.courseId&&s.contestSubjects.some(c=>c.id===prior.courseId)?prior.courseId:null,microtopicId:null,reviewId:null,blockId:null,group:-1});
+  queue.push({id:'maintenance:fallback',goalMinutes:minimumStudyMinutes,kind:'reinforcement',title:prior?.title??'Primeiro passo de hoje',subtitle:`Manutenção · ${minimumStudyMinutes} minutos`,score:1,priority:1000,rank:'D',reason:prior?`Retome este conteúdo e salve ${minimumStudyMinutes} minutos como Revisão.`:`Comece com ${minimumStudyMinutes} minutos de Teoria ou Revisão e salve sua caçada.`,subjectId:prior?.subjectId??null,courseId:prior?.courseId&&s.contestSubjects.some(c=>c.id===prior.courseId)?prior.courseId:null,microtopicId:null,reviewId:null,blockId:null,group:-1});
  }
 
  for(const c of s.contestSubjects.filter(c=>(c.objectiveId??s.contestProfile.id)===currentObjective(s)&&!c.archived&&!s.subjects.find(x=>x.id===c.subjectId)?.archived&&!s.disciplines.find(d=>d.id===c.disciplineId)?.archived)){
@@ -35,23 +36,24 @@ export function themeRecommendations(s:State,date=today(),includeDeferred=false)
  return choice?[{...choice,reason:`Escolhido por você para hoje. ${choice.reason}`},...ordered.filter(x=>x.id!==choice.id)]:ordered;
 }
 /** A short, actionable session from the existing queue; no progress is granted until saved. */
-export function recommendationForTime(s:State,minutes:15|25|50,date=today()):Recommendation|null {
+export function recommendationForTime(s:State,available:StudyTimeChoice,date=today()):Recommendation|null {
+ const minutes=studyGoalMinutes(available);
  const queue=themeRecommendations(s,date);
  const urgent=queue.find(x=>x.kind==='recall');
  if(urgent){
   const ids=(urgent.reviewIds??(urgent.reviewId?[urgent.reviewId]:[])).slice(0,Math.max(1,Math.floor(minutes/5)));
   const titles=ids.map(id=>s.reviews.find(r=>r.id===id)?.title).filter(Boolean);
-  return {...urgent,reviewIds:ids,reviewId:ids[0]??null,goalMinutes:Math.min(minutes,Math.max(5,ids.length*5)),activity:'review',objective:`Tente lembrar ${titles.slice(0,2).join(' e ')}${titles.length>2?` e mais ${titles.length-2} revisão(ões)`:''} antes de conferir.`};
+  return {...urgent,reviewIds:ids,reviewId:ids[0]??null,goalMinutes:Math.min(minutes,Math.max(minimumStudyMinutes,ids.length*5)),activity:'review',objective:`Tente lembrar ${titles.slice(0,2).join(' e ')}${titles.length>2?` e mais ${titles.length-2} revisão(ões)`:''} antes de conferir. Use o tempo restante para reforçar o conteúdo.`};
  }
  const mission=daily(s,date);
  const questionsDue=!mission.claimed&&mission.items?.some(x=>x.kind==='questions'&&x.progress<x.target);
- const item=queue.find(x=>x.kind!=='cycle'||(!questionsDue&&(s.cycleBlocks.find(b=>b.id===x.blockId)?.durationMinutes??60)<=minutes))??queue.find(x=>x.kind==='cycle');
+ const item=queue.find(x=>x.kind!=='cycle'||(!questionsDue&&studyGoalMinutes(s.cycleBlocks.find(b=>b.id===x.blockId)?.durationMinutes,60)<=minutes))??queue.find(x=>x.kind==='cycle');
  if(!item)return null;
  const courseId=item.courseId??s.microtopics.find(m=>m.id===item.microtopicId)?.courseId;
  const micro=s.microtopics.find(m=>m.id===item.microtopicId)??s.microtopics.find(m=>m.courseId===courseId&&!m.done);
- const count=minutes===15?5:minutes===25?10:20;
+ const count=minutes===25?10:20;
  const activity=questionsDue&&!isMaintenanceDay(s,date)?'questions' as const:'theory' as const;
- const goalMinutes=item.id==='maintenance:fallback'?5:item.kind==='cycle'?Math.min(minutes,s.cycleBlocks.find(b=>b.id===item.blockId)?.durationMinutes??minutes):minutes;
+ const goalMinutes=item.id==='maintenance:fallback'?minimumStudyMinutes:item.kind==='cycle'?Math.min(minutes,studyGoalMinutes(s.cycleBlocks.find(b=>b.id===item.blockId)?.durationMinutes,minutes)):minutes;
  const target=micro?.title??item.title;
  return {...item,goalMinutes,activity,objective:activity==='questions'?`Resolva ${count} questões de ${target} e registre os acertos.`:item.kind==='cycle'?`Avance no bloco ${item.title} por ${goalMinutes} minutos.`:`Estude ${target} por ${goalMinutes} minutos e anote o que conseguiu explicar.`};
 }
@@ -126,5 +128,5 @@ export function saveSessionSummary(s:State){
  draft.activeFocus=null;draft.agentChoice=null;addFeed(draft,`Caçada salva: ${f.title}. ${(seconds/60).toFixed(1)} min · ${studied.length} microtemas abordados.`);
  const nextBlock=f.blockId?draft.cycleBlocks.slice(0,draft.cycleBlockCount??20).sort((a,b)=>a.number-b.number).find(b=>!b.done&&b.subject.trim()&&cycleBinding(draft,b).available):undefined;
  const after=stats(draft);
- Object.assign(s,draft);return {activity:data.activity,questions:data.questions,hits:data.hits,recalls:performed.length,xpGained:Math.max(0,after.xp-before.xp),goldGained:Math.max(0,after.gold-before.gold),levelBefore:before.level,levelAfter:after.level,cycle:f.blockId?{completed:data.cycleComplete,next:nextBlock?{title:cycleBinding(draft,nextBlock).title,number:nextBlock.number,minutes:nextBlock.durationMinutes??60}:null}:null,firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
+ Object.assign(s,draft);return {activity:data.activity,questions:data.questions,hits:data.hits,recalls:performed.length,xpGained:Math.max(0,after.xp-before.xp),goldGained:Math.max(0,after.gold-before.gold),levelBefore:before.level,levelAfter:after.level,cycle:f.blockId?{completed:data.cycleComplete,next:nextBlock?{title:cycleBinding(draft,nextBlock).title,number:nextBlock.number,minutes:studyGoalMinutes(nextBlock.durationMinutes,60)}:null}:null,firstStudy,title:f.title,seconds,scheduled,studied:studied.length,pendingRecalls:draft.reviews.filter(r=>allowed.includes(r.id)&&!r.done).length,nextTitle:themeRecommendations(draft)[0]?.title??null};
 }

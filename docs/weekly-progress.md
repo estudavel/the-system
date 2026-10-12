@@ -4,9 +4,9 @@ O Balanço semanal fica em Status do caçador → Balanço semanal. O painel ini
 
 ## Metas
 
-Cada objetivo pode ter uma configuração por semana, de segunda a domingo. São opcionais metas de minutos (informados como horas), questões e revisões, com ao menos uma preenchida. O usuário escolhe dias disponíveis e minutos por dia. Pode copiar a semana anterior, editar a semana atual ou uma futura e remover apenas sua configuração, preservando estudos. Semanas encerradas mostram suas metas sem edição. Metas não alteram missão, HP, gold ou XP.
+Cada objetivo pode ter uma configuração por semana, de segunda a domingo. São opcionais metas de minutos (informados diretamente em minutos, com mínimo de 25), questões e revisões, com ao menos uma preenchida. O usuário escolhe dias disponíveis e minutos por dia (mínimo de 25 para novos planejamentos). Metas menores de semanas encerradas são preservadas; na semana atual ou futura, a leitura aplica o mínimo sem reescrever o backup anterior. Pode copiar a semana anterior, editar a semana atual ou uma futura e remover apenas sua configuração, preservando estudos. Semanas encerradas mostram suas metas sem edição. Metas não alteram missão, HP, gold ou XP.
 
-A sugestão distribui o restante entre os dias disponíveis ainda não encerrados, proporcionalmente à capacidade diária. Desconta de hoje o tempo já registrado, conserva quantidades inteiras de questões/revisões e alerta sobre tempo superior à capacidade ou ausência de dias. Questões e revisões podem fazer parte do tempo total; sua duração não é presumida nem garantida. Nenhuma sessão ou conclusão é criada pela sugestão.
+A sugestão distribui o restante entre os dias disponíveis ainda não encerrados, proporcionalmente à capacidade diária. Desconta de hoje o tempo já registrado, conserva quantidades inteiras de questões/revisões e alerta sobre tempo superior à capacidade ou ausência de dias. Questões e revisões podem fazer parte do tempo total; sua duração não é presumida nem garantida. Nenhuma sessão ou conclusão é criada pela sugestão. A distribuição mostra o saldo para fechar a meta; esse saldo pode ser menor que 25 e não é uma nova meta de sessão. Cada novo foco começa com uma meta de pelo menos 25 minutos.
 
 ## Evidências e comparação
 

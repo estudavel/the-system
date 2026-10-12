@@ -10,6 +10,7 @@ import SystemApp from './app';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {visitorState,visitorIntent,type VisitorIntent} from '@/lib/system/visitor';
 import {PrivacyLink} from './privacy';
+import {SammyAccessContact} from './access-contact';
 import {LoginBackdrop} from './login-backdrop';
 const AccessRequestForm=dynamic(()=>import('./access-request').then(m=>m.AccessRequestForm));
 const PasswordSetup=dynamic(()=>import('./account-access').then(m=>m.PasswordSetup));
@@ -23,7 +24,7 @@ export default function CloudApp(){
  const resumed=useCallback(()=>{setIntent(null);try{sessionStorage.removeItem('the-system:visitor-intent');}catch{}},[]);
  useEffect(()=>{try{const raw=sessionStorage.getItem('the-system:visitor-intent');if(raw){const next=JSON.parse(raw);if(typeof next.view==='string')setIntent(visitorIntent(next.view,next.action==='focus'||next.action==='agent'?next.action:undefined));}}catch{}},[]);
  const recoveryMode=useRef(false);
- const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState('');
+ const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState(''),[registrationDone,setRegistrationDone]=useState(false);
  useEffect(()=>{
   if(!cloudConfigured){setChecking(false);return;}
   const client=cloudClient();
@@ -31,14 +32,16 @@ export default function CloudApp(){
   const {data:{subscription}}=client.auth.onAuthStateChange((event,session)=>{
    const version=++authVersion;
    setUser(session?.user??null);
-   if(event==='SIGNED_OUT'){recoveryMode.current=false;setSetup(false);setLoginOpen(false);resumed();}
+   if(event==='SIGNED_OUT'){recoveryMode.current=false;setSetup(false);setRegistrationDone(false);setLoginOpen(false);resumed();}
    if(event==='PASSWORD_RECOVERY'){recoveryMode.current=true;setSetup(true);}
    else if(session?.user.app_metadata?.needs_password===true&&!recoveryMode.current){
     // Cached SIGNED_IN events can fire when a tab regains focus. Verify the
     // server flag outside the auth callback before replacing the study screen.
     setTimeout(()=>{if(!active||version!==authVersion)return;void client.auth.getUser().then(({data,error})=>{
-     if(active&&version===authVersion&&!error&&data.user?.id===session.user.id&&!recoveryMode.current)
-      setSetup(data.user.app_metadata?.needs_password===true);
+     if(active&&version===authVersion&&!error&&data.user?.id===session.user.id&&!recoveryMode.current){
+      const needsPassword=data.user.app_metadata?.needs_password===true;
+      setSetup(needsPassword);
+     }
     }).catch(()=>{});},0);
    }
    setChecking(false);
@@ -50,7 +53,8 @@ export default function CloudApp(){
  },[]);
  if(!cloudConfigured)return <Frame title="Portal em preparação"><p>A conexão da sua conta está sendo configurada. Seus registros continuam disponíveis no endereço anterior.</p></Frame>;
  if(checking)return <Frame title="Abrindo o portal…"/>;
- if(user&&setup)return <PasswordSetup onDone={()=>{recoveryMode.current=false;setSetup(false);}}/>;
+ if(user&&registrationDone)return <Frame title="Cadastro concluído"><p>Seu cadastro foi finalizado. Você já pode continuar para o Sistema.</p><SammyAccessContact registered/><button type="button" className="btn primary" onClick={()=>setRegistrationDone(false)}>Entrar no Sistema</button></Frame>;
+ if(user&&setup)return <PasswordSetup onDone={()=>{const registered=!recoveryMode.current;recoveryMode.current=false;setSetup(false);if(registered)setRegistrationDone(true);}}/>;
  if(authError&&!user)return <Frame title="Não foi possível abrir o link"><p>{authError}</p><p className="small muted">Se você já definiu uma senha, entre normalmente. Se ainda está criando sua conta, peça ao administrador a renovação do convite. Um link antigo não precisa ser enviado novamente.</p><div className="button-row"><button className="btn secondary" onClick={()=>setAuthError('')}>Entrar com minha senha</button><a className="btn secondary" href="mailto:suporte@estudavel.app?subject=Renova%C3%A7%C3%A3o%20de%20convite%20The%20System">Pedir novo link ao suporte</a></div></Frame>;
  return user?<Account key={user.id} user={user} intent={intent} onResumed={resumed}/>:<><SystemApp key="visitor" seed={demo} storageKey="the-system:visitor" onAccess={requestAccess}/><Dialog open={loginOpen} onOpenChange={open=>{setLoginOpen(open);if(!open)resumed();}}><DialogContent className="system-modal visitor-login-modal"><DialogHeader><DialogTitle>Sua jornada começa aqui</DialogTitle><DialogDescription>Entre para registrar seus estudos e acompanhar sua evolução.</DialogDescription></DialogHeader><Login embedded/><LoginBackdrop/></DialogContent></Dialog></>;
 }

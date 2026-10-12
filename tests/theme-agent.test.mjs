@@ -15,7 +15,7 @@ test('agent has one academic entry per theme and grouped recalls keep individual
 test('available time selects a bounded action and its objective survives recovery and saving',()=>{
  const {s,micros}=setup();discardFocus(s);
  for(let i=0;i<4;i++)s.reviews.push({id:`time-r${i}`,title:micros[i].title,kind:'recall',subjectId:null,microtopicId:micros[i].id,stage:0,due:today(),done:false,completedAt:null,answer:'Referência'});
- const short=recommendationForTime(s,15);assert.equal(short.kind,'recall');assert.equal(short.reviewIds.length,3);assert.equal(short.goalMinutes,15);assert.match(short.objective,/antes de conferir/);
+ const short=recommendationForTime(s,25);assert.equal(short.kind,'recall');assert.equal(short.reviewIds.length,4);assert.equal(short.goalMinutes,25);assert.match(short.objective,/antes de conferir/);
  startFocus(s,short,at);assert.equal(s.activeFocus.objective,short.objective);
  const restored=recoverFocus(validateBackup(JSON.parse(JSON.stringify(s))));assert.equal(restored.activeFocus.recovered,true);assert.equal(restored.activeFocus.objective,short.objective);
  openSessionSummary(restored,at+15*60000);restored.activeFocus.summary.minutes=12;restored.activeFocus.summary.durationEdited=true;restored.activeFocus.summary.objectiveResult='partial';

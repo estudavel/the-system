@@ -1,4 +1,5 @@
 import {type State,today,completedCycleDays,uid} from './model.ts';
+import {minimumStudyMinutes,studyGoalMinutes} from './study-time.ts';
 import {currentObjective} from './content-organization.ts';
 const disciplineKey=(name:string)=>name.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 type Block=State['cycleBlocks'][number];
@@ -37,9 +38,9 @@ const cycleFingerprint=(s:State)=>JSON.stringify({blocks:s.cycleBlocks,count:s.c
 export type CycleProposal={fingerprint:string;minutes:number;totalMinutes:number;fixedMinutes:number;rows:{blockId:string;key:string;priority:number;minutes:number}[]};
 export function proposeCycle(s:State,choices:{key:string;priority:number}[],totalMinutes:number,minutes:number):CycleProposal{
  if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de reorganizar o ciclo.');
- if(!Number.isInteger(minutes)||minutes<5||minutes>180||!Number.isInteger(totalMinutes)||totalMinutes<0||totalMinutes>3600)throw Error('Confira o tempo total e a duração dos blocos.');
+ if(!Number.isInteger(minutes)||minutes<minimumStudyMinutes||minutes>180||!Number.isInteger(totalMinutes)||totalMinutes<0||totalMinutes>3600)throw Error(`Confira o tempo total. Novos blocos precisam de pelo menos ${minimumStudyMinutes} minutos.`);
  if(!choices.length||new Set(choices.map(c=>c.key)).size!==choices.length)throw Error('Escolha ao menos um conteúdo, sem repetições.');
- const slots=cycleEditable(s).filter(b=>!b.fixed),fixedMinutes=s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(b=>b.fixed&&b.subject.trim()).reduce((n,b)=>n+(b.durationMinutes??60),0),availableMinutes=totalMinutes-fixedMinutes;
+ const slots=cycleEditable(s).filter(b=>!b.fixed),fixedMinutes=s.cycleBlocks.slice(0,s.cycleBlockCount??20).filter(b=>b.fixed&&b.subject.trim()).reduce((n,b)=>n+(b.done?b.durationMinutes??60:studyGoalMinutes(b.durationMinutes,60)),0),availableMinutes=totalMinutes-fixedMinutes;
  if(!slots.length)throw Error('Todos os blocos disponíveis estão fixados. Desfixe um bloco para distribuir o restante.');
  if(availableMinutes<minutes)throw Error(`Os blocos fixados usam ${fixedMinutes} min. Aumente o tempo total para sobrar ao menos ${minutes} min.`);
  const count=Math.min(slots.length,Math.floor(availableMinutes/minutes));
@@ -58,9 +59,9 @@ export function proposeCycle(s:State,choices:{key:string;priority:number}[],tota
 export function applyCycle(s:State,proposal:CycleProposal){
  if(s.activeFocus?.blockId)throw Error('Finalize o bloco em andamento antes de aplicar.');
  if(cycleFingerprint(s)!==proposal.fingerprint)throw Error('O ciclo mudou. Gere uma nova prévia.');
- if(!Number.isInteger(proposal.minutes)||proposal.minutes<5||proposal.minutes>180)throw Error('Duração inválida.');
+ if(!Number.isInteger(proposal.minutes)||proposal.minutes<minimumStudyMinutes||proposal.minutes>180)throw Error(`A duração mínima de novos blocos é ${minimumStudyMinutes} minutos.`);
  const slots=cycleEditable(s),editable=slots.filter(b=>!b.fixed),ids=new Set(editable.map(b=>b.id));
- if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)||!Number.isInteger(r.minutes)||r.minutes<5||r.minutes>180))throw Error('Blocos indisponíveis. Gere outra prévia.');
+ if(!proposal.rows.length||new Set(proposal.rows.map(r=>r.blockId)).size!==proposal.rows.length||proposal.rows.some(r=>!ids.has(r.blockId)||!Number.isInteger(r.minutes)||r.minutes<minimumStudyMinutes||r.minutes>180))throw Error(`Confira os blocos e a duração mínima de ${minimumStudyMinutes} minutos. Gere outra prévia.`);
  const planMinutes=proposal.fixedMinutes+proposal.rows.reduce((n,r)=>n+r.minutes,0);if(planMinutes>proposal.totalMinutes)throw Error('As durações da prévia superam o tempo total do ciclo. Ajuste os blocos.');
  const rows=proposal.rows.map(r=>({...r,candidate:scoreCycle(s,r.key,r.priority)}));
  s.cycleCatalogFingerprint=cycleCatalogFingerprint(s);

@@ -1,14 +1,14 @@
 # Conquistas e evolução — 2026.10.02
 
-O produto tem 30 conquistas: os dez IDs e critérios anteriores foram preservados e vinte marcos foram adicionados. O cartão do Hub e a página completa de evolução usam o mesmo catálogo. As áreas são jornada, questões, memória, conteúdo, constância e Dungeons.
+O laboratório tem 30 conquistas: os dez IDs e critérios anteriores foram preservados e vinte marcos foram adicionados. O cartão do Hub e a página completa de evolução usam o mesmo catálogo. As áreas são jornada, questões, memória, conteúdo, constância e Dungeons.
 
 ## Interface
 
-- A disposição do Hub mantém comando, jornada e metas na coluna principal, monarca ao lado, missão diária e atributos nas posições anteriores.
+- A disposição original do Hub foi restaurada: comando, jornada e metas na coluna principal, monarca ao lado, missão diária e atributos nas posições anteriores.
 - As 30 conquistas aparecem na lista do próprio cartão do monarca, usando a apresentação anterior. A página completa de evolução mostra a mesma lista, sem limitar sua altura.
 - No desktop com duas colunas, o cartão do monarca acompanha a altura da coluna de comando e termina alinhado à borda inferior das metas. A lista de conquistas ocupa o espaço restante e tem rolagem; seu conteúdo não aumenta a altura da grade. Em layouts de uma coluna, o cartão usa altura natural e a lista tem limite de 360 px, ou 320 px em telas estreitas.
 - A margem inferior adicional de 24 px das metas foi removida apenas dentro do Hub, mantendo um único espaçamento antes da missão diária.
-- A escolha de emblemas continua no fluxo de identidade já existente.
+- Faixas adicionais, filtros, acompanhamento, janela de coleção e avisos especiais de conquista foram retirados. A escolha de emblemas continua no fluxo de identidade que já existia.
 
 ## Regras
 
@@ -26,7 +26,7 @@ O produto tem 30 conquistas: os dez IDs e critérios anteriores foram preservado
 
 O esquema continua `version: 2`. Os campos opcionais `profile.trackedAchievement` e `achievementHistory`, introduzidos nas versões intermediárias, continuam aceitos e preservados nos backups e snapshots para não descartar dados existentes. Seus controles e o registro automático de novas datas foram retirados desta interface. As conquistas são calculadas pelos estudos salvos; metadados cosméticos não substituem evidências nem concedem recompensas extras.
 
-Clientes anteriores continuam lendo os estudos do esquema 2, mas podem descartar os campos cosméticos que ainda não conhecem. A entrega autorizada ao GitHub inclui somente o código do produto. Cenários e controles exclusivos do laboratório permanecem no Sites; estudos da conta continuam separados do repositório.
+Clientes anteriores continuam lendo os estudos do esquema 2, mas podem descartar os campos cosméticos que ainda não conhecem. A atualização do GitHub ainda depende de autorização específica; o laboratório não transfere cenários nem estudos pessoais para o repositório externo.
 
 ## Validação
 

@@ -1,11 +1,19 @@
 import {localDay,shiftDay,today,weeklyGoalSchema,type State,type WeeklyGoal} from './model.ts';
 import {currentObjective,disciplineName} from './content-organization.ts';
 import {cycleCandidates} from './cycle-planner.ts';
+import {minimumStudyMinutes} from './study-time.ts';
 
 export function weekStart(date:string){return shiftDay(date,-((new Date(date+'T12:00:00').getDay()+6)%7));}
-export const weeklyGoalFor=(s:State,date:string)=>(s.weeklyGoals??[]).find(g=>g.objectiveId===currentObjective(s)&&g.weekStart===weekStart(date));
+function effectiveWeeklyGoal(goal:WeeklyGoal,asOf=today()):WeeklyGoal{
+ return asOf>=today()&&shiftDay(goal.weekStart,6)>=asOf?{...goal,minutes:goal.minutes===null?null:Math.max(minimumStudyMinutes,goal.minutes),dailyMinutes:Math.max(minimumStudyMinutes,goal.dailyMinutes)}:goal;
+}
+export const weeklyGoalFor=(s:State,date:string)=>{
+ const goal=(s.weeklyGoals??[]).find(g=>g.objectiveId===currentObjective(s)&&g.weekStart===weekStart(date));
+ return goal?effectiveWeeklyGoal(goal):undefined;
+};
 export function saveWeeklyGoal(s:State,input:WeeklyGoal){
  const goal=weeklyGoalSchema.parse(input);
+ if((goal.minutes!==null&&goal.minutes<minimumStudyMinutes)||goal.dailyMinutes<minimumStudyMinutes)throw Error(`As metas de tempo e a disponibilidade diária devem ter pelo menos ${minimumStudyMinutes} minutos.`);
  if(!s.objectives.some(o=>o.id===goal.objectiveId&&!o.archived))throw Error('Objetivo indisponível.');
  s.weeklyGoals??=[];
  const i=s.weeklyGoals.findIndex(g=>g.objectiveId===goal.objectiveId&&g.weekStart===goal.weekStart);
@@ -60,10 +68,12 @@ export function weekComparison(s:State,anchor:string,asOf=today()){
  return {start,end,through,previousStart,previousThrough,current,previous,partial,future,accuracyDelta:current.accuracy!==null&&previous.accuracy!==null?current.accuracy-previous.accuracy:null};
 }
 export function goalProgress(s:State,goal:WeeklyGoal,asOf=today()){
+ goal=effectiveWeeklyGoal(goal,asOf);
  const done=periodStats(s,goal.weekStart,asOf<shiftDay(goal.weekStart,6)?asOf:shiftDay(goal.weekStart,6));
  return (['minutes','questions','reviews'] as const).flatMap(kind=>goal[kind]===null?[]:[{kind,target:goal[kind]!,value:done[kind],remaining:Math.max(0,goal[kind]!-done[kind]),percent:Math.min(100,done[kind]/goal[kind]!*100)}]);
 }
 export function goalDistribution(s:State,goal:WeeklyGoal,asOf=today()){
+ goal=effectiveWeeklyGoal(goal,asOf);
  const progress=goalProgress(s,goal,asOf),todayMinutes=periodStats(s,asOf,asOf).minutes;
  const dates=Array.from({length:7},(_,i)=>shiftDay(goal.weekStart,i)).filter(date=>date>=asOf&&goal.availableDays.includes(new Date(date+'T12:00:00').getDay())).map(date=>({date,capacity:date===asOf?Math.floor(Math.max(0,goal.dailyMinutes-todayMinutes)):goal.dailyMinutes})).filter(d=>d.capacity>0);
  const remaining=Object.fromEntries(progress.map(p=>[p.kind,p.remaining])) as Partial<Record<'minutes'|'questions'|'reviews',number>>;

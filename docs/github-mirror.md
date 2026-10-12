@@ -13,12 +13,16 @@ Enviar apenas código versionado, sem credenciais administrativas, arquivos de a
 
 ## Versão enviada
 
-Versão funcional do produto: **2026.10.02**, registrada em `docs/product-version.md`. Origem revisada: Sites v95, commit `2bd43d2a36e7fbdbf8fe2808fc03647fc360b16a`. Base do GitHub: `main` em `0fc341a4946c0f1a7ab8c7b56ed038d865459e7f`. O proprietário autorizou esta atualização em 2026-10-02 ao aprovar a interface e pedir o envio ao GitHub.
+Produto **2026.10.12**, origem laboratório Sites **v134**, commit `7892e658442fe5fbd28d1ca3d22a30a51e952701`. Base preservada: GitHub `main` em `bf366490ef7b4cd621fed9e144e2795a5a54bca0`. O proprietário pediu esta atualização explicitamente em 12/10/2026. O envio usa a árvore atual como base e atualização normal de branch, sem sobrescrever o histórico.
 
-Inclui as 30 conquistas na lista existente, seus critérios e os ajustes de altura e espaçamento do Hub. Preserva os dez IDs anteriores, estudos, vínculos e emblemas. O cartão do monarca acompanha a coluna principal no desktop e a lista ocupa a altura disponível. Em telas estreitas, o cartão volta à altura natural. O esquema permanece `version: 2`, com leitura compatível dos metadados cosméticos opcionais.
+Inclui Lumos/refúgio, arte e registros de poses, jardim/descobertas, autonomia, áudio, foco na cena, leitores compatíveis, metas mínimas de 25 minutos e orientação de suporte. A companheira é habilitada nas contas desta versão do produto; o roteamento autenticado do laboratório permanece como publicado na v134. Não há envio de estado de navegador, estudos de usuário ou sessões de demonstração. O arquivo exclusivo `components/system/mission-guidance.tsx` foi mantido sem alterações.
 
-Os cenários fictícios, as rotas e os controles do laboratório permanecem somente no Sites. A prévia pública que já existia no produto é preservada, e novas contas continuam sem conteúdo acadêmico pré-carregado. As diferenças existentes nos arquivos exclusivos do GitHub são mantidas; o CSS recebe somente o trecho aprovado do produto.
+Detalhes e pendências herdadas estão em `docs/product-version.md`. Documentos de arte e planejamento representam a evolução do laboratório e não comprovam implementação de propostas.
 
-Validação desta transferência: 192 testes do produto aprovados, incluindo testes HTTP sobre o build novo, TypeScript e build Vinext aprovados. A revisão visual em celular e desktop não pôde ser executada porque o controle de navegador exigido pelo ambiente Sites não estava disponível. Implantação Vercel e configuração viva do Supabase não foram certificadas nesta entrega.
+## Validação desta transferência
+
+TypeScript (`tsc --noEmit`) aprovado. `npm test` gerou um build Vinext novo e executou **310 testes: todos aprovados, zero falhas e zero ignorados**, incluindo testes HTTP, persistência/RLS local com PGlite, preservação de companheira/growth, áudio simulado e poses/geometria. `git diff --check` aprovado; hashes de todos os arquivos da base conferem com a árvore original da main.
+
+`npm run build:vercel` e `npm run build:vercel -- --webpack` foram executados e bloqueados por `ENOENT: uv_resident_set_memory` antes de compilar a aplicação; esse caminho não está certificado localmente. Não se alteraram dependências ou configuração de produto para contornar o runtime. A infraestrutura de controle de navegador exigida pelo ambiente Sites não está disponível; desktop/celular, áudio percebido e login real permanecem sem certificação nesta sessão.
 
 GitHub guarda código e histórico. Os estudos da versão com login são sincronizados pelo Supabase; os backups JSON continuam disponíveis em Minha conta. A integração não sincroniza alterações do GitHub de volta ao Sites automaticamente.

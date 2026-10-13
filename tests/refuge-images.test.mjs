@@ -8,11 +8,17 @@ import {refugeAssets} from '../lib/system/refuge-assets.ts';
 
 function loader(){
  const images=[],exports={},ts=createRequire(import.meta.url)('typescript');
- class Image{set src(value){this.url=value;images.push(this);}decode(){return Promise.resolve();}}
+ class Image{set src(value){this.url=value;this.priorityAtStart=this.fetchPriority;this.decodingAtStart=this.decoding;images.push(this);}decode(){return Promise.resolve();}}
  vm.runInNewContext(ts.transpileModule(readFileSync('components/system/use-refuge-images.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,Image,require:id=>id==='react'?{}:{refugeAssets}});
  return {images,load:exports.loadRefugeImage};
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('the cave background has priority over secondary atlases before requests start, including fallback requests',async()=>{
+ const h=loader(),cave=h.load('refuge-illustrated-tall');assert.equal(h.images[0].priorityAtStart,'high');assert.equal(h.images[0].decodingAtStart,'async');h.images[0].onload();await cave;
+ const garden=h.load('refuge-growth-atlas');assert.equal(h.images[1].priorityAtStart,'low');h.images[1].onerror();await flush();assert.equal(h.images[2].priorityAtStart,'low');assert.equal(h.images[2].url,refugeAssets['refuge-growth-atlas'].fallback);h.images[2].onload();await garden;
+ const lumos=h.load('lumos-v2-idle');assert.equal(h.images[3].priorityAtStart,'auto');h.images[3].onload();await lumos;
+});
 
 test('concurrent consumers share a single decode and recover from missing optimized images',async()=>{
  const h=loader(),one=h.load('lumos-v2-idle'),two=h.load('lumos-v2-idle');assert.equal(one,two);assert.equal(h.images.length,1);

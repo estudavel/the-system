@@ -1,4 +1,4 @@
-> Documento histórico do desenvolvimento no laboratório. Para a ativação, escopo e pendências da entrega atual, consulte `docs/product-version.md`. As descrições de etapas anteriores não substituem o renderer publicado na origem v134.
+> Documento histórico do desenvolvimento no laboratório. Para a ativação, escopo e pendências da entrega atual, consulte `docs/product-version.md`. As descrições de etapas anteriores não substituem o renderer publicado na origem v145.
 
 # Lumos: caminhada, silêncio e curiosidade
 
@@ -16,7 +16,7 @@ O percurso mantém velocidade constante no miolo, com aceleração e desacelera�
 
 ## Presença e falas
 
-As ações espontâneas começam depois de 35–65 segundos de tranquilidade. As escolhas são ponderadas por curiosidade, iluminação selecionada e histórico temporário, com intervalos distintos para beber, cheirar, sentar, cochilar e levar lembranças existentes. Cochilos são mais prováveis à noite, sem uma ordem obrigatória. Foco, painel aberto, interação direta, invisibilidade e movimento reduzido suspendem as escolhas.
+As ações espontâneas começam após 8–12 segundos de tranquilidade na entrada e esperam 14–26 segundos depois de um hábito completo. A primeira escolha e a escolha após sentar/cochilar favorecem destinos disponíveis; os intervalos de repetição de cada ação continuam preservados. As escolhas são ponderadas por curiosidade, iluminação selecionada e histórico temporário, com intervalos distintos para beber, cheirar, sentar, cochilar e levar lembranças existentes. Cochilos são mais prováveis à noite, sem uma ordem obrigatória. Foco, painel aberto, interação direta, invisibilidade e movimento reduzido suspendem as escolhas.
 
 O histórico existe apenas durante a visita. Escolher um hábito não modifica estudos, vínculo, crescimento, moedas ou inventário. Plantas e presentes só entram no repertório quando já existem no estado da conta/laboratório.
 
@@ -67,3 +67,8 @@ Posicionamento, duração dos pensamentos e movimento não foram alterados. Seis
 Base v133, fonte `957064ea93237fdf47e88e413c43cb36c2243152`. No refúgio, o balão usa a largura intrínseca do texto, com preenchimento confortável, mínimo de 48px para os pontinhos e máximo de 260px ou a largura da tela menos 32px. Frases maiores quebram em linhas sem diminuir a fonte. O ResizeObserver mede largura e altura reais; essas medidas orientam a posição e os pontinhos, sem impor uma largura fixa ao conteúdo. Cor, transparência, desfoque e alto contraste permanecem iguais à v133.
 
 Sete testes específicos passaram, cobrindo pensamentos curtos e longos, margens em 320px, 390px e desktop, troca de frase com o ator caminhando, remoção do observador, duração das falas e entrada no estudo. TypeScript sem erros. As entradas de dimensões foram controladas nos testes; não houve verificação da renderização em navegador ou aparelho por falta de infraestrutura disponível. A publicação executa a build do mesmo estado de fonte.
+
+
+## Presença mais ativa — 2026.10.13
+
+A cadência anterior aguardava 35–65 segundos entre ações e dava peso alto para sentar e cochilar. As pausas foram encurtadas e os pesos favorecem beber, visitar a planta e caminhar até a pedra. Os trajetos e a velocidade da caminhada permanecem os existentes; cada gesto físico só termina quando o ator conclui o percurso. Foco, interação direta, painel aberto, cena oculta e movimento reduzido continuam suspendendo hábitos. A chance de falas espontâneas permanece em 25%, com intervalo mínimo de dois minutos. Não há criação de estudos, alterações em vínculo/memórias nem preferência de movimento forçada.

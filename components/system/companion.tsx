@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState,useCallback,type FormEvent,type CSSProperties,type ReactNode} from 'react';
-import {Heart,Eye,Volume2,Play,Sparkles,Check,Gem,Sprout,Lamp,LockKeyhole,BookOpen,Leaf,Gift,Compass,ArrowLeft,ArrowRight,X} from 'lucide-react';
+import {Heart,Eye,Volume2,Play,Sparkles,Check,Gem,Sprout,Lamp,LockKeyhole,BookOpen,Leaf,Gift,Compass,ArrowLeft,ArrowRight,PawPrint,X} from 'lucide-react';
 import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetClose} from '@/components/ui/sheet';
 import {Switch} from '@/components/ui/switch';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
@@ -9,7 +9,7 @@ import {formatDate,today} from '@/lib/system/model';
 import {companionView,companionMemories,companionStudy,nameCompanion,companionDailyMinutes,companionKeepsakes,companionDiscoveriesView,type CompanionPose,type CompanionMemoryId} from '@/lib/system/companion';
 import {companionHabits,companionRefugeHabits,companionPet,companionMemoryThoughts,companionRitualThought,companionFocusThought,companionGreeting,type CompanionMotion,type CompanionHabit} from '@/lib/system/companion-personality';
 import type {Recommendation} from '@/lib/system/engine';
-import {Bar} from './common';
+import {Bar,CardTitle} from './common';
 import {useVisibleMotion} from './use-visible-motion';
 import {useCompanionPresence} from './use-companion-presence';
 import {useCompanionThought} from './use-companion-thought';
@@ -29,8 +29,10 @@ import {RefugeGardenPanel,RefugePlantSpot} from './refuge-garden';
 import {RefugeCaveLife,RefugeCavePanel,RefugeDiscoverySpot} from './refuge-cave';
 import {RefugeSound} from './refuge-sound';
 import {CompanionBetaBadge} from './companion-beta';
-import {refugeGrowthView,refugeRestingSpots,setRefugeRestingSpot,type RefugeCaveElement,type RefugeRestingSpot} from '@/lib/system/refuge';
+import {refugeGrowthView,refugeRestingSpots,setRefugeRestingSpot,type RefugeCaveElement,type RefugeRestingSpot,type RefugeTimeOfDay} from '@/lib/system/refuge';
 
+// Environmental light is independent from the optional decorative glow.
+const lumosAmbientLight={day:[1,1,1],dawn:[.9,.88,.86],dusk:[.78,.7,.68],night:[.36,.42,.54]} satisfies Record<RefugeTimeOfDay,number[]>;
 const keepsakeIcons={sprout:Sprout,gem:Gem,lamp:Lamp,sparkles:Sparkles,leaf:Leaf,rune:Compass};
 type RefugeReaction={motion:CompanionMotion;text:string;object?:CompanionMemoryId|null;scene?:CompanionHabit['scene'];durationMs?:number};
 function KeepsakeIcon({icon,size=23}:{icon:keyof typeof keepsakeIcons;size?:number}){const Icon=keepsakeIcons[icon];return <Icon size={size} aria-hidden="true"/>;}
@@ -38,11 +40,12 @@ function CompanionThought({text,announce=false}:{text:string;announce?:boolean})
  return <p className="companion-thought" role="status" aria-live={announce?'polite':'off'} aria-atomic="true"><span>{text}</span><span className="companion-thought-trail" aria-hidden="true"><i/><i/></span></p>;
 }
 
-export function CompanionSprite({pose='idle',quiet=false,className='',label='Lumos, criatura de luz',motion='rest',motionId=0,giftIcon='gem',themeKey='',activity,activityFrame=0,facing='left',activityPhase='enjoy',activityAmount,activitySeconds=0,walking=false,walkingAmount=1,gait=0,stretchAmount,grounded=false}:{pose?:CompanionPose;quiet?:boolean;className?:string;label?:string;motion?:CompanionMotion;motionId?:number|string;giftIcon?:keyof typeof keepsakeIcons;themeKey?:string;activity?:LumosActivity;activityFrame?:number;facing?:LumosFacing;activityPhase?:string;activityAmount?:number;activitySeconds?:number;walking?:boolean;walkingAmount?:number;gait?:number;stretchAmount?:number;grounded?:boolean}){
+export function CompanionSprite({pose='idle',quiet=false,className='',label='Lumos, criatura de luz',motion='rest',motionId=0,giftIcon='gem',themeKey='',activity,activityFrame=0,facing='left',activityPhase='enjoy',activityAmount,activitySeconds=0,walking=false,walkingAmount=1,gait=0,stretchAmount,grounded=false,lighting='day'}:{pose?:CompanionPose;quiet?:boolean;className?:string;label?:string;motion?:CompanionMotion;motionId?:number|string;giftIcon?:keyof typeof keepsakeIcons;themeKey?:string;activity?:LumosActivity;activityFrame?:number;facing?:LumosFacing;activityPhase?:string;activityAmount?:number;activitySeconds?:number;walking?:boolean;walkingAmount?:number;gait?:number;stretchAmount?:number;grounded?:boolean;lighting?:RefugeTimeOfDay}){
  const {ref,visible}=useVisibleMotion<HTMLSpanElement>();
  const art=useRefugeImages([lumosAsset('idle')]);
  const theme=useLumosTheme(themeKey,quiet||pose==='sleeping',visible);
  const tint=`lumos-tint-${useId()}`;
+ const ambient=`lumos-ambient-${tint}`,[red,green,blue]=lumosAmbientLight[lighting];
  const moment=theme.quiet?'rest':theme.active&&motion==='rest'?'sprout':motion;
  const motionKey=theme.active&&motion==='rest'?`theme-${theme.pulse}`:motionId;
  const physicalActivity=activity??(pose==='sleeping'?'nap':undefined);
@@ -52,7 +55,7 @@ export function CompanionSprite({pose='idle',quiet=false,className='',label='Lum
  const drawing=actionArt.ready?selected:lumosFrame({quiet:true});
  const src=actionArt.ready?actionArt.srcs[selected.asset]:art.srcs[lumosAsset('idle')];
  const loading=(!art.ready&&!art.failed)||(!actionArt.ready&&!actionArt.failed);
- return <span ref={ref} role="img" aria-label={label} aria-busy={loading} data-art-state={art.ready?'ready':art.failed?'unavailable':'loading'} data-action-ready={actionArt.ready} className={`companion-sprite ${theme.quiet?'is-quiet':''} ${className}`} data-pose={pose} data-moment={moment} data-theme-pulse={theme.active} data-motion-visible={visible} data-activity={activity} data-activity-phase={activityPhase} data-activity-frame={activity?activityFrame:undefined} data-facing={facing} data-walking={walking&&!theme.quiet} data-model="whole">
+ return <span ref={ref} role="img" aria-label={label} aria-busy={loading} data-art-state={art.ready?'ready':art.failed?'unavailable':'loading'} data-action-ready={actionArt.ready} className={`companion-sprite ${theme.quiet?'is-quiet':''} ${className}`} data-pose={pose} data-moment={moment} data-theme-pulse={theme.active} data-motion-visible={visible} data-activity={activity} data-activity-phase={activityPhase} data-activity-frame={activity?activityFrame:undefined} data-facing={facing} data-walking={walking&&!theme.quiet} data-model="whole" data-lighting={lighting}>
   {art.ready?<svg aria-hidden="true" focusable="false" className="companion-puppet" viewBox="0 0 256 256">
    <defs>
     <filter id={tint} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
@@ -64,10 +67,15 @@ export function CompanionSprite({pose='idle',quiet=false,className='',label='Lum
      <feComposite in="tintedShading" in2="detailMask" operator="in" result="themedDetails"/>
      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="themedDetails"/></feMerge>
     </filter>
+    <filter id={ambient} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+     <feComponentTransfer><feFuncR type="linear" slope={red}/><feFuncG type="linear" slope={green}/><feFuncB type="linear" slope={blue}/><feFuncA type="identity"/></feComponentTransfer>
+    </filter>
    </defs>
    {grounded&&<LumosGroundShadow sequence={drawing.sequence} index={drawing.index} facing={facing}/>}
+   <g className="lumos-ambient" filter={lighting==='day'?undefined:`url(#${ambient})`} style={{'--lumos-ambient':lighting==='day'?'none':`url(#${ambient})`} as CSSProperties}>
    <g className="lumos-colorized" filter={`url(#${tint})`} style={{'--lumos-tint':`url(#${tint})`} as CSSProperties}>
    <LumosDrawing src={src!} {...drawing} facing={facing} motionKey={motionKey}/>
+   </g>
    </g>
   </svg>:<span className="lumos-art-placeholder" aria-hidden="true"><Sparkles size={24}/></span>}
   {art.ready&&pose!=='sleeping'&&!activity&&<span key={motionKey} className="lumos-crystal-light" aria-hidden="true"/>}
@@ -81,7 +89,7 @@ export function CompanionRefugeCard({navigate}:{navigate:(id:string)=>void}){
  if(!ready||!companionEnabled)return null;
  const v=companionView(state);
  return <aside className="panel refuge-card" aria-labelledby={heading}>
-  <div className="refuge-card-heading"><h2 id={heading}>Seu refúgio</h2><CompanionBetaBadge/></div>
+  <CardTitle icon={PawPrint} title="Seu refúgio" titleId={heading} aside={<CompanionBetaBadge/>}/>
   <div className="refuge-card-summary">
    <div className="refuge-card-portrait" aria-hidden="true"><CompanionSprite quiet pose={v.focused?'sleeping':'idle'} label={v.name} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`}/></div>
    <div className="refuge-card-copy"><p className="refuge-card-name">{v.name}</p><span className="refuge-card-bond"><Heart size={13} aria-hidden="true"/>{v.bond}</span></div>
@@ -99,9 +107,9 @@ export function CompanionThemePreview(){
   <strong>{v.name}</strong>
  </aside>;
 }
-export function CompanionFocus({refuge=false}:{refuge?:boolean}){
+export function CompanionFocus({refuge=false,lighting='day'}:{refuge?:boolean;lighting?:RefugeTimeOfDay}){
  const {state,companionEnabled}=useSystem();if(!companionEnabled||state.companion?.visibleInFocus===false)return null;
- return <div className={`companion-focus ${refuge?'refuge-focus-companion':''}`} style={refuge?{'--primary':state.preferences.primary} as CSSProperties:undefined}>{refuge?<span className="sr-only">{companionFocusThought}</span>:<CompanionThought text={companionFocusThought}/>}<CompanionSprite themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose="sleeping" activity={refuge?'nap':undefined} activityAmount={1} quiet label="Sua companheira está dormindo"/></div>;
+ return <div className={`companion-focus ${refuge?'refuge-focus-companion':''}`} style={refuge?{'--primary':state.preferences.primary} as CSSProperties:undefined}>{refuge?<span className="sr-only">{companionFocusThought}</span>:<CompanionThought text={companionFocusThought}/>}<CompanionSprite lighting={lighting} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose="sleeping" activity={refuge?'nap':undefined} activityAmount={1} quiet label="Sua companheira está dormindo"/></div>;
 }
 export function CompanionSessionReaction({seconds=0}:{seconds?:number}){
  const {state,companionEnabled,companionMoment}=useSystem();const v=companionView(state),c=state.companion;
@@ -144,9 +152,9 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const lightingMode=state.preferences.refugeLighting??'auto',lighting=useRefugeLighting(lightingMode);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),turn=useRef(0),petTurn=useRef(0),observations=useRef(0);
  const refugeHabits=companionRefugeHabits(state);
- const presence=useCompanionPresence({identity:`${storageKey}:${c?.metOn}:${today()}`,surface:'refuge',enabled:ready,focused:v.focused,reducedMotion:state.preferences.reducedMotion,habits:refugeHabits,phase:lighting,replySerial:observation?.serial??interaction?.serial,interacting:!!interaction||!!companionMoment||detailsOpen||place!=='home'});
+ const presence=useCompanionPresence({identity:`${storageKey}:${c?.metOn}:${today()}`,surface:'refuge',enabled:ready,focused:v.focused,reducedMotion:state.preferences.reducedMotion,habits:refugeHabits,phase:lighting,replySerial:observation?.serial??interaction?.serial,interacting:!!interaction||!!companionMoment||place!=='home',paused:detailsOpen});
  const ritual=useRefugeStudyRitual({identity:`${storageKey}:${c?.metOn}`,focusId:state.activeFocus?.id??null,studying,momentId:companionMoment?.id??null,visible:presence.visible,reducedMotion:state.preferences.reducedMotion,interrupted:detailsOpen||!!state.activeDungeon});
- useEffect(()=>{if(detailsOpen||place!=='home'||!presence.visible){setInteraction(null);if(timer.current)clearTimeout(timer.current);}},[detailsOpen,place,presence.visible]);
+ useEffect(()=>{if(place!=='home'||!presence.visible){setInteraction(null);if(timer.current)clearTimeout(timer.current);}},[place,presence.visible]);
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
  useEffect(()=>{if(!observation)return;const finish=setTimeout(()=>setObservation(null),5500);return()=>clearTimeout(finish);},[observation?.serial]);
  useEffect(()=>{if(detailsOpen||v.focused||!presence.visible)setObservation(null);},[detailsOpen,v.focused,presence.visible]);
@@ -162,7 +170,21 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
   if(v.focused)return;
   if(kind==='pet')respond(companionPet(petTurn.current++,side));
   else if(kind==='call')respond({motion:'greeting',text:'Estou aqui!'});
-  else {const text=interaction?.text??presence.habit?.text??['Gosto desse silêncio.','Vou ficar por aqui.','Estou ouvindo a água.'][observations.current++%3];setObservation({serial:++turn.current,text});}
+  else {
+   // Watching must not restart an existing physical gesture or its walking path.
+   if(!interaction?.scene&&!presence.habit?.scene&&!companionMoment&&!ritual.kind&&!presence.greeting){
+    const visits=refugeHabits.filter(h=>h.scene==='water'||h.scene==='plant'||h.scene==='stone');
+    const visit=visits[observations.current++%visits.length];
+    if(visit){setPlace('home');respond(visit);return;}
+   }
+   const text=interaction?.text??presence.habit?.text??['Gosto desse silêncio.','Vou ficar por aqui.','Estou ouvindo a água.'][observations.current++%3];setObservation({serial:++turn.current,text});
+  }
+ }
+ function observeWithLumos(scene:CompanionHabit['scene'],text:string){
+  if(v.focused)return;
+  const habit=refugeHabits.find(h=>h.scene===scene)??refugeHabits.find(h=>h.scene==='water');
+  if(!habit)return;
+  setDetailsOpen(false);setPlace('home');respond({...habit,text});
  }
  function submitName(event:FormEvent<HTMLFormElement>){event.preventDefault();setError('');const name=String(new FormData(event.currentTarget).get('name')??'');if(update(s=>nameCompanion(s,name),'Nome da companheira salvo.'))setNaming(false);else setError('Escolha um nome com até 32 caracteres.');}
  const memories=c?.memories??[],has=(id:string)=>memories.some(x=>x.id===id);
@@ -171,7 +193,7 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const motion=v.focused?'rest':interaction?.motion??(companionMoment?(momentGift?'gift':'ritual'):presence.greeting?'greeting':presence.habit?.motion??'rest');
  const activeObject=interaction?.object??companionMoment?.memoryId??presence.habit?.object;
  const activeKeepsake=artifacts.find(a=>a.id===activeObject);
- const physicalScene=v.focused||companionMoment||ritual.kind||presence.greeting||detailsOpen||place!=='home'?null:interaction?.scene??presence.habit?.scene??null;
+ const physicalScene=v.focused||companionMoment||ritual.kind||presence.greeting||place!=='home'?null:interaction?.scene??presence.habit?.scene??null;
  const activity:LumosActivity|null=physicalScene==='plant'?'sniff':physicalScene==='water'?'drink':physicalScene==='sleep'?'nap':physicalScene==='sit'||physicalScene==='stone'?'sit':null;
  const activityDuration=interaction?.durationMs??presence.habit?.durationMs??14000;
  useEffect(()=>{if(!interaction?.scene||!presence.quiet)return;const finish=setTimeout(()=>setInteraction(null),interaction.durationMs??14000);return()=>clearTimeout(finish);},[interaction?.serial,presence.quiet]);
@@ -191,7 +213,7 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const thoughtText=useCompanionThought(thoughtEvent?.id??null,thoughtEvent?.text??null,presence.visible);
  const thought=thoughtText?<CompanionThought announce={!!interaction||!!observation||!!companionMoment} text={thoughtText}/>:null;
  const creature=<div ref={actor} className="refuge-actor-origin" data-study-ritual={ritual.kind??undefined} data-ritual-phase={ritual.phase}>
-  <LumosRefugeActor Sprite={CompanionSprite} thought={thought} root={presence.ref} origin={actor} stage={garden.stage} location={garden.location?.id} spot={restingSpot} place={place} activity={activity} scene={physicalScene} serial={interaction?.serial??`auto-${presence.habitSerial??0}`} duration={activityDuration} visible={presence.visible} quiet={presence.reduced??state.preferences.reducedMotion} focused={v.focused} ritual={ritual} onPet={side=>react('pet',side)} onComplete={()=>{if(interaction?.scene)setInteraction(null);else presence.finishHabit?.(presence.habitSerial);}} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose={travelPose} motion={motion} motionId={interaction?.serial??companionMoment?.id} giftIcon={activeKeepsake?.icon} label={v.name}/>
+  <LumosRefugeActor Sprite={CompanionSprite} lighting={lighting} thought={thought} root={presence.ref} origin={actor} stage={garden.stage} location={garden.location?.id} spot={restingSpot} place={place} activity={activity} scene={physicalScene} serial={interaction?.serial??`auto-${presence.habitSerial??0}`} duration={activityDuration} visible={presence.visible&&!detailsOpen} quiet={presence.reduced??state.preferences.reducedMotion} focused={v.focused} ritual={ritual} onPet={side=>react('pet',side)} onComplete={()=>{if(interaction?.scene)setInteraction(null);else presence.finishHabit?.(presence.habitSerial);}} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose={travelPose} motion={motion} motionId={interaction?.serial??companionMoment?.id} giftIcon={activeKeepsake?.icon} label={v.name}/>
   {(physicalScene==='present'?activeKeepsake:landedKeepsake)&&<span className="refuge-placed-keepsake" data-delivering={physicalScene==='present'} aria-hidden="true"><KeepsakeIcon icon={(physicalScene==='present'?activeKeepsake:landedKeepsake)!.icon} size={24}/></span>}
   <span className="refuge-wandering-spark" aria-hidden="true"><Sparkles size={17}/></span>
  </div>;
@@ -226,8 +248,8 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
    <SheetHeader><SheetTitle>História de {v.name}</SheetTitle><SheetDescription>Vínculo, caminhos, presentes e memórias do refúgio.</SheetDescription></SheetHeader>
    <SheetClose asChild><button type="button" className="refuge-glass-button refuge-details-close"><X size={18} aria-hidden="true"/>Fechar painel</button></SheetClose>
    <div className="refuge-details-body">
-    <div ref={gardenHeading} tabIndex={-1} className="refuge-garden-focus"><RefugeGardenPanel onExamine={()=>showCave('stone')} onPlanted={()=>{setDetailsOpen(false);respond({motion:'sprout',text:'Prontinho! Nossa sementinha já tem um lugar. Vou cuidar desse cantinho com você.'});}} onObserve={text=>{setDetailsOpen(false);respond({motion:'listen',text});}}/></div>
-    <div ref={caveHeading} tabIndex={-1} className="refuge-garden-focus"><RefugeCavePanel element={caveElement} onSelect={setCaveElement} onObserve={text=>{setDetailsOpen(false);respond({motion:'listen',text});}}/></div>
+    <div ref={gardenHeading} tabIndex={-1} className="refuge-garden-focus"><RefugeGardenPanel onExamine={()=>showCave('stone')} onPlanted={()=>{setDetailsOpen(false);respond({motion:'sprout',text:'Prontinho! Nossa sementinha já tem um lugar. Vou cuidar desse cantinho com você.'});}} onObserve={text=>observeWithLumos('plant',text)}/></div>
+    <div ref={caveHeading} tabIndex={-1} className="refuge-garden-focus"><RefugeCavePanel element={caveElement} onSelect={setCaveElement} onObserve={(text,element)=>observeWithLumos(element==='lake'||element==='waterfall'?'water':'stone',text)}/></div>
     <section className="panel refuge-habits-panel"><h2>Pequenos hábitos</h2><div className="button-row">{refugeHabits.filter(h=>h.scene).map(habit=><button key={habit.scene} type="button" className="btn secondary" disabled={v.focused} onClick={()=>{setDetailsOpen(false);respond(habit);}}>{sceneLabels[habit.scene!]}</button>)}</div>{c?.refuge&&<><h3>Um cantinho para se acomodar</h3><RadioGroup value={restingSpot} aria-label="Cantinho de descanso de Lumos" disabled={v.focused} className="refuge-resting-choices" onValueChange={value=>{if(visitor){requestAccess();return;}if(update(s=>setRefugeRestingSpot(s,value as RefugeRestingSpot),'Cantinho de Lumos salvo.')){setDetailsOpen(false);respond({motion:'nuzzle',text:'Gostei desse cantinho. Vou me acomodar aqui perto de você.'});}}}>{refugeRestingSpots.map(spot=><label key={spot.id} className="refuge-cave-choice" htmlFor={`${restingChoiceId}-${spot.id}`}><RadioGroupItem id={`${restingChoiceId}-${spot.id}`} value={spot.id} disabled={spot.id==='plant'&&!garden.plantedOn}/><span>{spot.label}</span></label>)}</RadioGroup></>}</section>
     <section className="panel companion-refuge-main" aria-label="Seu vínculo com a companheira">
      <div className="companion-refuge-heading"><div><span className="eyebrow">CRIATURA DE LUZ</span><h2>{v.name}</h2></div><span className="tag">{v.bond}</span></div>

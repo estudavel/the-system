@@ -1,6 +1,6 @@
 # The System
 
-Sistema de estudos inspirado em Solo Leveling, com glass transparente adaptativo, agente de prioridades, objetivos, microtemas, foco, recalls e a companheira Lumos em seu refúgio. React, TypeScript, Tailwind CSS e lucide-react. A entrega atual é **2026.10.12**, baseada no laboratório Sites v134: escopo e pendências em [docs/product-version.md](docs/product-version.md), origem e validação em [docs/github-mirror.md](docs/github-mirror.md). A análise histórica está em [docs/analysis-v3.md](docs/analysis-v3.md).
+Sistema de estudos inspirado em Solo Leveling, com glass transparente adaptativo, agente de prioridades, objetivos, microtemas, foco, recalls e a companheira Lumos em seu refúgio. React, TypeScript, Tailwind CSS e lucide-react. A entrega atual é **2026.10.13**, baseada no laboratório Sites v145: escopo e pendências em [docs/product-version.md](docs/product-version.md), origem e validação em [docs/github-mirror.md](docs/github-mirror.md). A análise histórica está em [docs/analysis-v3.md](docs/analysis-v3.md).
 
 ## Executar
 

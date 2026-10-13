@@ -7,14 +7,14 @@ export const refugeLightingOptions=[
  {value:'auto',label:'Acompanhar meu horário'},
  {value:'dawn',label:'Amanhecer'},
  {value:'day',label:'Dia'},
- {value:'dusk',label:'Crepúsculo'},
+ {value:'dusk',label:'Pôr do sol'},
  {value:'night',label:'Noite'},
 ] as const;
 
 export const refugeAtmospheres:Record<RefugeTimeOfDay,{label:string;description:string}>={
- dawn:{label:'Amanhecer',description:'A primeira luz entra pela abertura e encontra o lago.'},
+ dawn:{label:'Amanhecer',description:'O sol nasce atrás das montanhas, e a primeira luz encontra o lago.'},
  day:{label:'Dia',description:'A luz do dia revela as pedras, o musgo e a água tranquila.'},
- dusk:{label:'Crepúsculo',description:'A luz fica mais quente, e as inscrições começam a se destacar.'},
+ dusk:{label:'Pôr do sol',description:'O sol se põe atrás das montanhas, e a luz aquece a caverna.'},
  night:{label:'Noite',description:'A caverna descansa sob o brilho suave da água e das inscrições.'},
 };
 

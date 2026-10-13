@@ -1,4 +1,4 @@
-> Documento histórico do desenvolvimento no laboratório. Para a ativação, escopo e pendências da entrega atual, consulte `docs/product-version.md`. As descrições de etapas anteriores não substituem o renderer publicado na origem v134.
+> Documento histórico do desenvolvimento no laboratório. Para a ativação, escopo e pendências da entrega atual, consulte `docs/product-version.md`. As descrições de etapas anteriores não substituem o renderer publicado na origem v145.
 
 # Lumos — criatura de luz
 
@@ -94,7 +94,7 @@ A área principal agora contém uma caverna ilustrada, lago, musgo e pedras com 
 
 Arte: `public/companion/refuge-cave.png`, RGB opaco 1536 × 1024, uma geração nativa `image_gen`, copiada sem edição do bitmap. Prompt exato: `docs/refuge-cave-prompt.txt`. Iluminação usa filtros e camadas de cor em CSS, sem substituir ou deformar a arte. A opção de brilho neon conserva esses filtros estruturais. O balão mantém o glass adaptativo com uma camada adicional de contraste sobre a imagem; alto contraste usa o fundo sólido da preferência.
 
-O seletor de iluminação reutiliza Radix Select. `preferences.refugeLighting` é opcional e aceita `auto`, `dawn`, `day`, `dusk`, `night`; ausente significa automático. Os intervalos locais são 05–08 amanhecer, 08–17 dia, 17–19 crepúsculo e 19–05 noite. São faixas de ambientação, sem cálculo astronômico ou localização. O hook inicia em dia no SSR e atualiza após a montagem no cliente; acompanha a hora a cada minuto, para em abas ocultas e atualiza ao retornar. A escolha manual encerra o temporizador. Horário e iluminação nunca criam estudo, memória ou crescimento.
+O seletor de iluminação reutiliza Radix Select. `preferences.refugeLighting` é opcional e aceita `auto`, `dawn`, `day`, `dusk`, `night`; ausente significa automático. Os intervalos locais são 05–08 amanhecer, 08–17 dia, 17–19 pôr do sol e 19–05 noite. São faixas de ambientação, sem cálculo astronômico ou localização. O hook inicia em dia no SSR e atualiza após a montagem no cliente; acompanha a hora a cada minuto, para em abas ocultas e atualiza ao retornar. A escolha manual encerra o temporizador. Horário e iluminação nunca criam estudo, memória ou crescimento.
 
 Verificado nesta entrega: 223 testes, TypeScript, SSR do componente real em nove fases com nome longo e foco, e nos cinco modos de iluminação com o Select real. Inspecionadas composições estáticas com a arte e o SVG real do Lumos em quatro iluminações, versões horizontais e recortes centrais verticais. Essas composições usam matrizes equivalentes aos valores dos filtros CSS; não incluem a reprodução de CSS no navegador, o balão, os controles ou as camadas de gradiente. A infraestrutura exigida de navegador (`control-browser`) continua indisponível. Não foram realizados testes de layout em 320–390 px/desktop, texto a 200%, menus ou interação no navegador. Build e pacote de publicação são verificados antes de publicar.
 
@@ -117,3 +117,16 @@ A infraestrutura exigida de navegador continua indisponível. Não foram realiza
 ## Primeiros estágios da flor — 2026.10.08
 
 A continuação após os cinco encontros acrescenta outra semente, escolha entre três lugares, plantio, broto após dois novos dias de estudo e folhas após quatro. A planta é um raster original em quatro estágios, inserido na mesma linha do piso que Lumos. O nome, a primeira história, o vínculo, as memórias e os estudos existentes permanecem. As lembranças do jardim têm datas próprias; uma correção com data passada não altera a data de um estágio já conquistado. O campo opcional companion.refuge acompanha version: 2, sem nova tabela ou operação remota. Cenários fictícios e verificações estão em docs/refuge-growth.md. Floração, inscrição, hábitos físicos e os demais trechos do plano ainda estão pendentes.
+
+## Amanhecer e pôr do sol — 2026.10.13
+
+O amanhecer mostra o sol subindo suavemente atrás das montanhas; “Pôr do sol” mostra o disco descendo e ficando parcialmente oculto pela linha da paisagem. São animações de ambientação de 32 segundos, executadas uma vez ao entrar na fase, com posição final estável e sem movimento quando a preferência de movimento reduzido está ativa. As duas composições usam o mesmo recorte de céu para preservar a caverna, as árvores e as montanhas. O identificador persistido `dusk` foi mantido para preservar backups e escolhas anteriores. O céu preto estrelado e a iluminação da Lumos à noite continuam na fase `night`.
+
+Verificação desta entrega: TypeScript, build Vinext e 331 testes passaram. Inspecionadas renderizações dos SVGs reais com a paisagem, nos pontos inicial e final dos dois percursos, em composições de celular e desktop; os testes verificam os recortes de 320–390 px e a oclusão pela paisagem. A animação CSS e os controles não foram exercitados em navegador ou em um celular real nesta sessão.
+
+
+## Lua e pôr do sol baixo — 2026.10.13
+
+A noite recebe uma lua com relevo discreto e halo suave, dentro do recorte do céu de cada composição. O halo acompanha a opção de brilho; a lua, as estrelas e a iluminação escura da Lumos continuam visíveis. O sol do pôr do sol começa mais baixo e termina quase oculto pela paisagem, preservando um arco luminoso. Amanhecer, horários locais, nomes persistidos e dados da conta permanecem os mesmos.
+
+Verificação desta entrega: TypeScript, build Vinext e 335 testes passaram. A cadência foi exercitada no hook real com tempo, visibilidade e preferências controlados; lua e pôr do sol foram inspecionados em renderizações dos SVGs reais com a paisagem, em celular e desktop. Os recortes de 320–390 px, a oclusão pela paisagem e a iluminação noturna da Lumos passaram nos testes. Não houve teste de animações, controles ou layout em navegador/celular real nesta sessão.

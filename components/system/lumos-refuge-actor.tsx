@@ -7,7 +7,7 @@ import {useLumosJourney} from './use-lumos-journey';
 import {useLumosRitualPose} from './use-lumos-ritual-pose';
 import {useRefugeImages} from './use-refuge-images';
 import {lumosAsset,lumosFrame} from '@/lib/system/lumos-sequences';
-import {refugeWorldLayout} from '@/lib/system/refuge-scene';
+import {refugeWorldLayout,refugeControlInsets} from '@/lib/system/refuge-scene';
 import {lumosThoughtPosition,type LumosThoughtView} from '@/lib/system/lumos-thought';
 
 type SpriteProps=ComponentProps<typeof CompanionSprite>;
@@ -27,7 +27,7 @@ export function LumosRefugeActor({Sprite,root,origin,stage,location,spot,place,a
   const landscape=root.current?.querySelector<HTMLElement>('.refuge-landscape'),anchor=origin.current;if(!landscape||!anchor)return;
   const plant=landscape.querySelector<HTMLElement>('.refuge-plant-spot');
   const refresh=()=>{
-   const bounds=landscape.getBoundingClientRect(),world=refugeWorldLayout(bounds.width,bounds.height),s={left:0,top:0,width:world.width,height:world.height,portrait:world.portrait,clip:world.clip},o={left:world.home.x-world.actorSize/2,top:world.home.y-world.actorSize*.875,width:world.actorSize,height:world.actorSize};
+   const bounds=landscape.getBoundingClientRect();if(!bounds.width||!bounds.height)return;const world=refugeWorldLayout(bounds.width,bounds.height,refugeControlInsets(landscape)),s={left:0,top:0,width:world.width,height:world.height,portrait:world.portrait,clip:world.clip},o={left:world.home.x-world.actorSize/2,top:world.home.y-world.actorSize*.875,width:world.actorSize,height:world.actorSize};
    const rect=plant?.getBoundingClientRect(),p=rect?{left:(rect.left-bounds.left-world.left)/world.scale,top:(rect.top-bounds.top-world.top)/world.scale,width:rect.width/world.scale,height:rect.height/world.scale}:null;
    const targets=refugeActivityDestinations(s,o,p,stage);
    const home=lumosRestDestination(s,o,spot,place,targets);

@@ -12,6 +12,8 @@ export function loadRefugeImage(key:RefugeAsset):Promise<string>{
  const load=(src:string)=>new Promise<string>((resolve,reject)=>{
   if(typeof Image==='undefined'){reject(new Error('Image unavailable'));return;}
   const image=new Image();
+  image.decoding='async';
+  image.fetchPriority=key.startsWith('refuge-illustrated-')?'high':key.endsWith('-atlas')?'low':'auto';
   image.onload=()=>{
    const finish=()=>{image.onload=null;image.onerror=null;resolve(src);};
    if(typeof image.decode==='function')image.decode().then(finish,()=>{image.onload=null;image.onerror=null;reject(new Error('Image decode failed'));});

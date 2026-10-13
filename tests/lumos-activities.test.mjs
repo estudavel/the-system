@@ -91,21 +91,39 @@ test('destination math uses the illustrated bank, faces either flower and keeps 
 });
 
 test('real refuge buttons select unified actions and journeys without changing studies, plant or bond',()=>{
- const state=model.initialState();growTestGarden(state,'bloom');const before=structuredClone(state),slots=[];let cursor=0;
- const hooks={useState(value){const i=cursor++;if(!(i in slots))slots[i]=typeof value==='function'?value():value;return [slots[i],v=>slots[i]=typeof v==='function'?v(slots[i]):v];},useRef(value){const i=cursor++;return slots[i]??={current:value};},useEffect(){},useCallback:fn=>fn,useId:()=>String(cursor++)};
+ const state=model.initialState();growTestGarden(state,'bloom');const before=structuredClone(state),slots=[],effects=[];let cursor=0,dirty=false;
+ const hooks={useState(value){const i=cursor++;if(!(i in slots))slots[i]=typeof value==='function'?value():value;return [slots[i],v=>{const next=typeof v==='function'?v(slots[i]):v;if(!Object.is(slots[i],next)){slots[i]=next;dirty=true;}}];},useRef(value){const i=cursor++;return slots[i]??={current:value};},useEffect(fn,deps){const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>!Object.is(v,old.deps[j]))){slots[i]={deps};effects.push(()=>{old?.cleanup?.();slots[i].cleanup=fn();});}},useCallback:fn=>fn,useId:()=>String(cursor++)};
  const destinations=actions.refugeActivityDestinations({left:0,top:0,width:1000,height:800},{left:370,top:500,width:260,height:260},{left:750,top:520,width:120,height:120},'bloom');
- const environment=Object.assign(()=>null,{displayName:'RefugeEnvironment'}),actor=Object.assign(()=>null,{displayName:'LumosRefugeActor'});
+ const environment=Object.assign(()=>null,{displayName:'RefugeEnvironment'}),actor=Object.assign(()=>null,{displayName:'LumosRefugeActor'}),cavePanel=()=>null,gardenPanel=()=>null;
+ let presence={ref:{current:null},visible:true,quiet:false,greeting:false,habit:null,habitSerial:0},presenceProps;
+ const sheet=()=>null;
  const modules={'@/lib/system/store':{useSystem:()=>({state,ready:true,storageKey:'test',visitor:false,companionEnabled:true,update(){throw Error('Free gestures must never write account records');}})},'@/lib/system/model':model,'@/lib/system/companion':companion,'@/lib/system/companion-personality':personality,'@/lib/system/refuge':refuge,'@/lib/system/lumos-activities':actions,
   './refuge-environment':{RefugeEnvironment:environment},'./lumos-refuge-actor':{LumosRefugeActor:actor},
+  './refuge-cave':{RefugeCavePanel:cavePanel},'./refuge-garden':{RefugeGardenPanel:gardenPanel},'@/components/ui/sheet':{Sheet:sheet},
   './use-refuge-study-ritual':{useRefugeStudyRitual:()=>({kind:null,quiet:false})},
   './use-companion-thought':{useCompanionThought:()=>null},
   // The scene is visible even if the old home marker is outside the viewport.
-  './use-visible-motion':{useVisibleMotion:()=>({ref:{current:null},visible:false})},'./use-companion-presence':{useCompanionPresence:()=>({ref:{current:null},visible:true,quiet:false,greeting:false,habit:null})},'./use-refuge-lighting':{useRefugeLighting:()=> 'night'}};
+  './use-visible-motion':{useVisibleMotion:()=>({ref:{current:null},visible:false})},'./use-companion-presence':{useCompanionPresence:props=>{presenceProps=props;return presence;}},'./use-refuge-lighting':{useRefugeLighting:()=> 'night'}};
  const ts=createRequire(import.meta.url)('typescript'),exports={},source=ts.transpileModule(readFileSync(new URL('../components/system/companion.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const jsx=(type,props,key)=>({type,props,key});
  vm.runInNewContext(source,{exports,require:id=>id==='react'?hooks:id==='react/jsx-runtime'?{jsx,jsxs:jsx}:modules[id]??{},setTimeout:()=>1,clearTimeout(){}});
  const text=n=>Array.isArray(n)?n.map(text).join(''):typeof n==='string'?n:n&&typeof n==='object'?text(n.props?.children):'';
- const render=focusContent=>{cursor=0;return exports.CompanionRefuge({start(){},navigate(){},focusContent});};
+ const render=focusContent=>{for(let n=0;n<20;n++){cursor=0;dirty=false;const tree=exports.CompanionRefuge({start(){},navigate(){},focusContent});while(effects.length)effects.shift()();if(!dirty)return tree;}throw Error('Refuge did not settle');};
+ const actorIn=tree=>nodes(tree).find(n=>n.type===actor),buttonIn=(tree,label)=>nodes(tree).find(n=>n.type==='button'&&text(n)===label);
+ // The idle observation must start a physical visit, not only a thought bubble.
+ buttonIn(render(),'Observar').props.onClick();let observed=actorIn(render());assert.equal(observed.props.activity,'drink');assert.equal(observed.props.scene,'water');observed.props.onComplete();assert.equal(actorIn(render()).props.activity,null);
+ // A drawer pauses a walk with its identity intact; closing can resume that walk.
+ presence={...presence,habit:personality.companionRefugeHabits(state).find(h=>h.scene==='water'),habitSerial:12};
+ const walking=actorIn(render());buttonIn(render(),'Observar').props.onClick();observed=actorIn(render());assert.equal(observed.props.serial,walking.props.serial);assert.equal(observed.props.activity,'drink');
+ buttonIn(render(),'Examinar caverna').props.onClick({currentTarget:{isConnected:false}});let opened=render(),paused=actorIn(opened);assert.equal(paused.props.visible,false);assert.equal(paused.props.activity,'drink');assert.equal(paused.props.serial,walking.props.serial);assert.equal(presenceProps.interacting,false);assert.equal(presenceProps.paused,true);
+ nodes(opened).find(n=>n.type===sheet).props.onOpenChange(false);assert.equal(actorIn(render()).props.visible,true);assert.equal(actorIn(render()).props.serial,walking.props.serial);
+ presence={...presence,habit:null};
+ // Explicit panel observations select a real gesture and close the drawer.
+ for(const [element,activity]of [['lake','drink'],['waterfall','drink'],['stone','sit'],['moss','sit'],['crystal','sit']]){
+  buttonIn(render(),'Examinar caverna').props.onClick({currentTarget:{isConnected:false}});opened=render();const prior=actorIn(opened).props.serial;
+  nodes(opened).find(n=>n.type===cavePanel).props.onObserve('Vamos observar esse lugar.',element);observed=actorIn(render());assert.equal(observed.props.activity,activity);assert.equal(observed.props.visible,true);assert.notEqual(observed.props.serial,prior);observed.props.onComplete();
+ }
+ buttonIn(render(),'Examinar caverna').props.onClick({currentTarget:{isConnected:false}});nodes(render()).find(n=>n.type===gardenPanel).props.onObserve('Nossa flor.');observed=actorIn(render());assert.equal(observed.props.activity,'sniff');observed.props.onComplete();assert.deepEqual(state,before);
  for(const [label,activity]of [['Sentar um pouquinho','sit'],['Cheirar a flor','sniff'],['Beber no lago','drink'],['Deitar e cochilar','nap']]){
   const tree=render(),button=nodes(tree).find(n=>n.type==='button'&&text(n)===label);assert.ok(button,label);button.props.onClick();
   const next=render(),art=nodes(next).find(n=>n.type===actor);assert.equal(art.props.activity,activity);assert.equal(art.props.visible,true);assert.equal(art.props.quiet,false);

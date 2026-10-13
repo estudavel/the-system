@@ -51,3 +51,14 @@ test('study from rest waits for decoding, visibly settles, and pauses only when 
 test('reduced motion still displays a fully lying companion during study without an animation loop',()=>{
  const h=actorClock();h.render({focused:true,pose:'sleeping',activity:null,scene:null,quiet:true});assert.equal(h.pending,0);assert.equal(h.spriteProps.activityAmount,1);assert.equal(h.drawing()['data-sequence'],'nap');assert.equal(h.drawing()['data-frame'],11);h.cleanup();
 });
+
+
+test('a details panel suspends actual paw motion and resumes the same journey without freezing later visits',()=>{
+ for(const [width,height]of [[320,736],[390,844],[1440,900]]){
+  let completed=0;const h=actorClock(width,height);h.render({onComplete:()=>completed++});h.advance(3000);assert.equal(h.spriteProps.walking,true);const paused=h.button.props.style.transform;
+  h.render({visible:false});assert.equal(h.pending,0);h.advance(20000);assert.equal(h.button.props.style.transform,paused);assert.equal(completed,0);
+  h.render({visible:true});h.advance(900);assert.equal(h.spriteProps.walking,true);assert.notEqual(h.button.props.style.transform,paused);assert.equal(h.drawing()['data-sequence'],'walk');
+  h.advance(65000);assert.equal(completed,1);assert.equal(h.pending,0);h.render({activity:null,scene:null,serial:'auto-1'});h.advance(32);
+  h.render({activity:'drink',scene:'water',serial:2});h.advance(3000);assert.equal(h.spriteProps.walking,true);assert.equal(h.drawing()['data-sequence'],'walk');h.advance(65000);assert.equal(completed,2);assert.equal(h.pending,0);h.cleanup();
+ }
+});

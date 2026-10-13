@@ -701,11 +701,11 @@ body:has(.focus-discard-confirm) [data-slot="alert-dialog-overlay"] { z-index: 8
 .command-details[open] summary svg { transform: rotate(180deg); }
 .command-details .command-reason { font-size: .8125rem; padding: 8px 12px; margin-top: 5px; border-left: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); background: color-mix(in srgb, var(--surface-glint) 1.96%, transparent); border-radius: 0 6px 6px 0; }
 .command-resume-note { color: var(--primary); font-size: .75rem; margin-top: 12px; }
-.time-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted-foreground);font-size:.875rem}.time-choice-button{border:1px solid var(--glass-border);background:var(--glass-surface);color:var(--foreground);border-radius:9px;padding:7px 11px;min-height:40px;font-size:.875rem}.time-choice-button.is-selected{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}.time-choice-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.command-objective{font-size:.875rem;line-height:1.55;color:var(--foreground);margin-top:12px;overflow-wrap:anywhere}.command-objective strong{color:var(--primary)}
+.command-objective{font-size:.875rem;line-height:1.55;color:var(--foreground);margin-top:12px;overflow-wrap:anywhere}.command-objective strong{color:var(--primary)}
 .focus-objective{width:min(100%,580px);display:grid;gap:6px;margin-top:20px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--primary) 7%,transparent);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}.focus-objective strong{color:var(--primary)}
 .focus-recovery{width:min(100%,620px);align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:12px;background:color-mix(in srgb, var(--surface-base) 85.49%, transparent);line-height:1.55;overflow-wrap:anywhere}.focus-recovery>div{min-width:0}.focus-recovery p{margin:7px 0}.focus-recovery .button-row{display:flex;flex-wrap:wrap;margin-top:12px;gap:8px}.focus-recovery .btn{min-height:44px;white-space:normal}
 .summary-objective{padding:16px;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,transparent);overflow-wrap:anywhere}.summary-objective>p{margin:8px 0 12px;line-height:1.55}.summary-objective .picker{max-width:390px}
-@media(max-width:390px){.time-choice-button{flex:1 1 70px}.focus-recovery{flex-direction:column}.focus-recovery .button-row{display:grid;width:100%}.focus-recovery .btn{width:100%}}
+@media(max-width:390px){.focus-recovery{flex-direction:column}.focus-recovery .button-row{display:grid;width:100%}.focus-recovery .btn{width:100%}}
 .portal-entry { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 108px; padding: 6px; border-radius: 18px; color: var(--primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .portal-entry-art { position: relative; display: grid; place-items: center; width: 92px; height: 92px; isolation: isolate; }
 .portal-entry-art::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 8%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--primary) 13%, transparent); animation: portal-breathe 4s ease-in-out infinite; }
@@ -1428,7 +1428,8 @@ html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .to
 .companion-puppet{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lumos-theme-color{transition:flood-color .75s ease-in-out}
 /* Theme tint is structural color, independent of decorative neon filters. */
-[data-glow="false"] .companion-puppet>.lumos-colorized{filter:var(--lumos-tint)!important}
+[data-glow="false"] .companion-puppet .lumos-colorized{filter:var(--lumos-tint)!important}
+[data-glow="false"] .companion-puppet .lumos-ambient{filter:var(--lumos-ambient)!important}
 [data-glow="false"] .companion-puppet mask rect{filter:var(--lumos-lid-edge)!important}
 .lumos-crystal-light{position:absolute;inset:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 37% 60%,color-mix(in srgb,var(--primary) 75%,transparent),color-mix(in srgb,var(--primary) 18%,transparent) 7%,transparent 15%);opacity:.1}
 .lumos-gift-light{position:absolute;left:37%;top:60%;width:4%;height:4%;border-radius:50%;background:var(--primary);box-shadow:0 0 .6rem color-mix(in srgb,var(--primary) 40%,transparent);pointer-events:none;opacity:0;animation:lumos-gift-light 1.6s ease-in-out 1 both}
@@ -2047,7 +2048,7 @@ body:has(.refuge-focus) [data-slot="alert-dialog-overlay"]{background:#101418b3;
 [data-contrast="true"] body:has(.refuge-focus,.refuge-immersive) [data-slot="select-content"],[data-contrast="true"] .refuge-focus-discard[data-slot="alert-dialog-content"]{background:#101418;border-color:#fff;backdrop-filter:none}
 
 /* Illustrated bank: the floor owns object placement, independently of UI height. */
-.refuge-illustrated.refuge-landscape-immersive{min-height:max(100dvh,46rem)}
+.refuge-illustrated.refuge-landscape-immersive{height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr) auto}
 .refuge-illustrated .refuge-immersive-presence{display:block;padding:0;position:static}
 .refuge-illustrated .refuge-living-ground{position:absolute;inset:0;display:block;width:100%;max-width:none;pointer-events:none}
 .refuge-illustrated .refuge-living-ground>.refuge-actor-origin{position:absolute;left:48%;top:70%;width:clamp(12rem,20vw,17rem);aspect-ratio:1;transform:translate(-50%,-100%);pointer-events:auto}
@@ -2199,8 +2200,6 @@ body:has(.refuge-focus) [data-slot="alert-dialog-overlay"]{background:#101418b3;
 .hub-monarch-column{display:flex;flex-direction:column;gap:20px;min-width:0}
 .hub-monarch-column>.evolution{flex:1;min-width:0;align-self:stretch}
 .refuge-card{display:flex;flex-direction:column;flex-shrink:0;gap:.6rem;min-width:0;padding:1rem;background:var(--glass-surface);border-color:var(--glass-border);backdrop-filter:blur(var(--glass-blur,12px));-webkit-backdrop-filter:blur(var(--glass-blur,12px))}
-.refuge-card-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .5rem;min-width:0}
-.refuge-card-heading h2{min-width:0;font-size:.875rem;line-height:1.4;overflow-wrap:anywhere}
 .refuge-card-summary{display:flex;align-items:center;gap:.75rem;min-width:0}
 .refuge-card-portrait{width:3.25rem;flex:0 0 3.25rem;pointer-events:none}
 .refuge-card-portrait>.companion-sprite{display:block;width:100%}
@@ -2211,3 +2210,48 @@ body:has(.refuge-focus) [data-slot="alert-dialog-overlay"]{background:#101418b3;
 .refuge-card .refuge-card-enter{width:100%;min-height:44px;max-width:100%;justify-content:center;white-space:normal;text-align:center;font-size:.75rem}
 .refuge-card-enter:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 [data-contrast="true"] .refuge-card{background:var(--background);color:var(--foreground);border-color:var(--foreground);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* One heading rhythm for the dashboard cards, including the refuge entry. */
+.hub-grid,.lower-grid,.daily-card,.activity-card{--card-title-inset:1.25rem;--card-title-top:1rem;--card-title-row:max(44px,2.75rem);--card-title-gap:.5rem}
+.daily-card{--card-title-end:calc(var(--card-title-inset) + var(--card-title-row) + .25rem)}
+.main-content :is(.hub-grid,.lower-grid) .panel>.card-heading,.main-content :is(.daily-card,.activity-card)>.card-heading{padding:var(--card-title-top) var(--card-title-end,var(--card-title-inset)) 0 var(--card-title-inset);min-height:calc(var(--card-title-top) + var(--card-title-row));align-items:center;gap:.5rem .75rem}
+.main-content :is(.hub-grid,.lower-grid) .card-heading>.title-with-icon,.main-content :is(.daily-card,.activity-card)>.card-heading>.title-with-icon{min-height:var(--card-title-row);align-items:center;flex-wrap:nowrap;gap:var(--card-title-gap)}
+.main-content :is(.hub-grid,.lower-grid,.daily-card,.activity-card) .card-heading h2{min-width:0;flex:1;font-size:.875rem;line-height:1.5;font-weight:600;letter-spacing:-.015em;overflow-wrap:anywhere}
+.main-content :is(.hub-grid,.lower-grid,.daily-card,.activity-card) .title-with-icon>svg{width:18px;height:18px;margin-top:0}
+.main-content :is(.hub-grid,.lower-grid,.daily-card,.activity-card) .card-heading .help{width:26px;height:26px;margin:0;align-self:center}
+.main-content .refuge-card{padding:0 0 var(--card-title-inset)}
+.refuge-card-summary{margin:0 var(--card-title-inset)}
+.refuge-card .refuge-card-enter{width:calc(100% - var(--card-title-inset) * 2);margin:0 var(--card-title-inset)}
+.hub-grid .today-journey{padding:var(--card-title-top) var(--card-title-inset) 23px}
+.hub-grid .journey-heading{min-height:var(--card-title-row);font-size:.875rem;line-height:1.5;font-weight:600;letter-spacing:-.015em}
+.hub-grid .journey-heading>span{gap:var(--card-title-gap);min-width:0;overflow-wrap:anywhere}
+.hub-grid .journey-heading>span>svg{width:18px;height:18px}
+.hub-grid .journey-path{left:var(--card-title-inset);right:var(--card-title-inset)}
+.main-content .daily-card>.mission-settings{top:var(--card-title-top);right:var(--card-title-inset);width:var(--card-title-row);height:var(--card-title-row)}
+[data-density="compact"] :is(.hub-grid,.lower-grid,.daily-card,.activity-card){--card-title-top:.875rem}
+@media(max-width:767px){.hub-grid,.lower-grid,.daily-card,.activity-card{--card-title-inset:1rem}}
+
+/* Fit the refuge to the available viewport and leave room for its controls. */
+.refuge-illustrated .refuge-immersive-presence>.companion-stage-keepsakes{top:var(--keepsakes-top,77%)}
+@media(max-width:600px){
+ .refuge-illustrated .refuge-immersive-dock:not([data-saved-result="true"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .refuge-illustrated .refuge-immersive-dock>:is(.companion-interactions,.refuge-lighting-control){grid-column:1/-1}
+ .refuge-illustrated .refuge-immersive-dock>.refuge-glass-button{width:100%;padding-inline:.5rem;font-size:.75rem}
+ .refuge-illustrated .refuge-immersive-dock>.companion-interactions .refuge-glass-button{max-width:none}
+}
+
+/* The night sky follows the painted opening in the same world as the art. */
+:is(.refuge-night-sky,.refuge-solar-sky){position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.refuge-night-sky{opacity:0;transition:opacity .8s ease-in-out}
+:is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="wide"]{display:block}
+@media(max-aspect-ratio:6/5){:is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="wide"]{display:none}:is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="portrait"]{display:block}}
+.refuge-illustrated[data-scene-shape="wide"] :is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="wide"],.refuge-illustrated[data-scene-shape="portrait"] :is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="portrait"]{display:block}
+.refuge-illustrated[data-scene-shape="wide"] :is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="portrait"],.refuge-illustrated[data-scene-shape="portrait"] :is(.refuge-night-sky,.refuge-solar-sky)[data-sky-shape="wide"]{display:none}
+:is(.refuge-landscape,.refuge-focus)[data-lighting="night"] .refuge-night-sky{opacity:1}
+
+/* A single slow rise or descent settles at the painted mountain skyline. */
+.refuge-solar-sky{animation:refuge-solar-arrival .8s ease-in-out both}
+.refuge-solar-orbit{animation:refuge-solar-travel 32s cubic-bezier(.2,.65,.35,1) both}
+@keyframes refuge-solar-travel{from{transform:translateY(var(--refuge-sun-from))}to{transform:translateY(0)}}
+@keyframes refuge-solar-arrival{from{opacity:0}to{opacity:1}}
+[data-glow="false"] :is(.refuge-sun-halo,.refuge-moon-halo){display:none}

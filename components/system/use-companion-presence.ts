@@ -4,12 +4,12 @@ import {claimCompanionGreeting,type CompanionHabit} from '@/lib/system/companion
 import {chooseCompanionHabit,companionHabitKey,companionIdleDelay,type CompanionChoice} from '@/lib/system/companion-autonomy';
 import {useVisibleMotion} from './use-visible-motion';
 
-export function useCompanionPresence({identity,surface,enabled,focused,reducedMotion,habits,interacting=false,phase='day',replySerial}:{identity:string;surface:'hub'|'refuge';enabled:boolean;focused:boolean;reducedMotion:boolean;habits:CompanionHabit[];interacting?:boolean;phase?:string;replySerial?:number}){
+export function useCompanionPresence({identity,surface,enabled,focused,reducedMotion,habits,interacting=false,paused=false,phase='day',replySerial}:{identity:string;surface:'hub'|'refuge';enabled:boolean;focused:boolean;reducedMotion:boolean;habits:CompanionHabit[];interacting?:boolean;paused?:boolean;phase?:string;replySerial?:number}){
  const {ref,visible}=useVisibleMotion<HTMLDivElement>(false);
  const [greeting,setGreeting]=useState(false),[habit,setHabit]=useState<CompanionHabit|null>(null),[osReduced,setOsReduced]=useState(false);
  const [habitSerial,setHabitSerial]=useState(0),[habitSpeaks,setHabitSpeaks]=useState(false),serial=useRef(0),endHabit=useRef<(()=>void)|null>(null);
- const history=useRef<CompanionChoice[]>([]),lastSpeech=useRef(-Infinity),lighting=useRef(phase),greetingTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- lighting.current=phase;
+ const history=useRef<CompanionChoice[]>([]),lastSpeech=useRef(-Infinity),lighting=useRef(phase),suspended=useRef(paused),greetingTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ lighting.current=phase;suspended.current=paused;
  useEffect(()=>{history.current=[];lastSpeech.current=-Infinity;},[identity]);
  useEffect(()=>{if(greeting||interacting)lastSpeech.current=Date.now();},[greeting,interacting]);
  useEffect(()=>{if(replySerial!==undefined)lastSpeech.current=Date.now();},[replySerial]);
@@ -29,6 +29,9 @@ export function useCompanionPresence({identity,surface,enabled,focused,reducedMo
   let wait:ReturnType<typeof setTimeout>,finish:ReturnType<typeof setTimeout>;
   const complete=()=>{clearTimeout(finish);endHabit.current=null;setHabit(null);setHabitSpeaks(false);wait=setTimeout(begin,companionIdleDelay(Math.random));};
   const begin=()=>{
+   // An open details panel holds the current gesture and prevents new ones.
+   // Its clock resumes in the actor without discarding the chosen habit.
+   if(suspended.current){wait=setTimeout(begin,companionIdleDelay(Math.random));return;}
    const now=Date.now(),next=chooseCompanionHabit(habits,history.current,now,lighting.current,Math.random);
    if(!next){wait=setTimeout(begin,companionIdleDelay(Math.random));return;}
    history.current=[...history.current,{key:companionHabitKey(next),at:now}].slice(-20);

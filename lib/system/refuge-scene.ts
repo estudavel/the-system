@@ -1,4 +1,4 @@
-/** Measured landmarks in the two illustrated compositions. No cover crop. */
+/** Measured landmarks in the two illustrated compositions. Source coordinates. */
 export function refugeSceneLayout(width:number,height:number,portrait=width<=600){
  const point=(x:number,y:number)=>({x:width*x,y:height*y});
  return {
@@ -28,12 +28,23 @@ export function refugeProjection(width:number,height:number){
  const scale=Math.max(width/worldWidth,height/worldHeight),left=(width-worldWidth*scale)*(portrait?.8:.5),top=(height-worldHeight*scale)*.5;
  return {portrait,width:worldWidth,height:worldHeight,scale,left,top,clip:{left:-left/scale,top:-top/scale,right:(width-left)/scale,bottom:(height-top)/scale}};
 }
-export function refugeWorldLayout(width:number,height:number){
+/** Control bounds are viewport pixels; physics and painting use the same result. */
+export function refugeControlInsets(element:Pick<HTMLElement,'getBoundingClientRect'|'querySelector'>){
+ const bounds=element.getBoundingClientRect(),top=bounds.top??0;
+ const box=(selector:string)=>{const child=element.querySelector(selector);return child&&typeof child.getBoundingClientRect==='function'?child.getBoundingClientRect():null;};
+ const toolbar=box('.refuge-immersive-toolbar'),dock=box('.refuge-immersive-dock'),keepsakes=box('.companion-stage-keepsakes');
+ return {top:toolbar&&toolbar.height>0?Math.max(0,toolbar.bottom-top)+8:0,
+  bottom:dock&&dock.height>0?Math.max(0,top+bounds.height-dock.top)+(keepsakes?.height??0)+20:0};
+}
+export function refugeWorldLayout(width:number,height:number,insets:{top:number;bottom:number}={top:0,bottom:0}){
  const frame=refugeProjection(width,height),layout=refugeSceneLayout(frame.width,frame.height,frame.portrait);
- const actorSize=Math.min(frame.portrait?280:288,(frame.clip.right-frame.clip.left)*.44,(frame.clip.bottom-frame.clip.top)*.46);
+ const usableTop=Math.min(frame.clip.bottom-48,frame.clip.top+Math.max(0,insets.top)/frame.scale);
+ const usableBottom=Math.max(usableTop+48,frame.clip.bottom-Math.max(0,insets.bottom)/frame.scale);
+ const actorSize=Math.min(frame.portrait?280:288,(frame.clip.right-frame.clip.left)*.44,(frame.clip.bottom-frame.clip.top)*.46,(usableBottom-usableTop-24)*.85);
  const clampX=(x:number,half:number)=>Math.max(frame.clip.left+half,Math.min(frame.clip.right-half,x));
- const homeY=Math.max(frame.clip.top+actorSize*.875+12,Math.min(frame.clip.bottom-actorSize*.125-12,layout.home.y));
- return {...frame,...layout,actorSize,home:{x:clampX(layout.home.x,actorSize/2+12),y:homeY},
+ const homeY=Math.max(usableTop+actorSize*.875+12,Math.min(usableBottom-actorSize*.125-12,layout.home.y));
+ return {...frame,...layout,actorSize,home:{x:clampX(frame.portrait?(frame.clip.left+frame.clip.right)/2:layout.home.x,actorSize/2+12),y:homeY},
+  keepsakesTop:frame.top+(homeY+actorSize*.125)*frame.scale+10,
   plantEntrance:clampX(frame.width*(frame.portrait?.16:.2),80),plantNook:clampX(frame.width*(frame.portrait?.8:.74),80),plantLake:clampX(frame.width*(frame.portrait?.8:.73),80),
   discoveryLeft:clampX(frame.width*(frame.portrait?.16:.2),80),discoveryRight:clampX(frame.width*.8,80),
   discoveryStoneY:Math.max(frame.clip.top+110,Math.min(frame.clip.bottom-60,frame.height*(frame.portrait?.78:.84))),

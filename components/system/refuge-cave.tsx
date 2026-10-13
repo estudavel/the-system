@@ -53,7 +53,7 @@ function RefugeLandscapeDetail({element}:{element:keyof typeof landscapeDetails}
  const art=useRefugeImages(['refuge-illustrated-wide']);
  return <svg className="refuge-landscape-detail" viewBox={landscapeDetails[element]} aria-hidden="true" focusable="false">{art.ready&&<image href={art.srcs['refuge-illustrated-wide']} width={1536} height={1024}/>}</svg>;
 }
-export function RefugeCavePanel({element:selectedElement,onSelect,onObserve}:{element:RefugeCaveElement;onSelect:(element:RefugeCaveElement)=>void;onObserve:(text:string)=>void}){
+export function RefugeCavePanel({element:selectedElement,onSelect,onObserve}:{element:RefugeCaveElement;onSelect:(element:RefugeCaveElement)=>void;onObserve:(text:string,element:RefugeCaveElement)=>void}){
  const {state,update,visitor,requestAccess}=useSystem(),ids=useId(),cave=refugeCaveView(state);
  const element=selectedElement==='crystal'&&!cave.crystalAvailable?'lake':selectedElement,view=refugeElementView(state,element),focused=!!state.activeFocus||!!state.activeDungeon;
  function discover(){
@@ -72,7 +72,7 @@ export function RefugeCavePanel({element:selectedElement,onSelect,onObserve}:{el
   {view.canDiscover&&<button className="btn primary" type="button" disabled={focused} onClick={discover}><Compass size={17} aria-hidden="true"/>{element==='stone'?'Decifrar com Lumos':'Encontrar cristal'}</button>}
   {element==='stone'&&cave.readOn&&<div className="refuge-next-discovery"><p><Check size={16} aria-hidden="true"/>Inscrição examinada em {formatDate(cave.readOn)}.</p><p>Um brilho na margem, perto da água da nascente, aponta para a próxima descoberta.</p><button className="btn secondary" type="button" onClick={()=>onSelect('crystal')}><Gem size={17} aria-hidden="true"/>Procurar na margem</button></div>}
   {element==='crystal'&&cave.crystalOn&&<p className="refuge-discovery-memory"><Check size={16} aria-hidden="true"/>Descoberto em <time dateTime={cave.crystalOn}>{formatDate(cave.crystalOn)}</time>. O cristal permanece no refúgio.</p>}
-  <button className="btn secondary" type="button" disabled={focused||!view.available} onClick={()=>onObserve(view.thought)}><Eye size={17} aria-hidden="true"/>Observar com Lumos</button>
+  <button className="btn secondary" type="button" disabled={focused||!view.available} onClick={()=>onObserve(view.thought,element)}><Eye size={17} aria-hidden="true"/>Observar com Lumos</button>
   {element==='moss'&&cave.weeklyOn&&<p className="refuge-discovery-memory">Uma semana construída · <time dateTime={cave.weeklyOn}>{formatDate(cave.weeklyOn)}</time></p>}
   <p className="muted">Examinar e fazer companhia é gratuito. Pausas preservam a flor, a vegetação e as descobertas.</p>
  </section>;

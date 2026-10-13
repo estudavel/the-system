@@ -4,7 +4,7 @@ import {RefugeBackdrop,FocusPresentationControl} from './refuge-environment';
 import {RefugeCaveLife} from './refuge-cave';
 import {useRefugeLighting} from './use-refuge-lighting';
 import {setFocusPresentation} from '@/lib/system/refuge';
-import {themeRecommendations as recommendations,recommendationForTime,openSessionSummary} from '@/lib/system/theme-agent';
+import {themeRecommendations as recommendations,openSessionSummary} from '@/lib/system/theme-agent';
 import {useVisibleMotion} from './use-visible-motion';
 import {useEffect,useState,useRef,useId} from 'react';
 import {Orbit,ArrowLeft,ArrowUpRight,Play,Pause,Timer,Brain,Check,LogOut,ShieldAlert,Radio,Radar,NotebookPen,Target,Trash2,ChevronDown,ScanLine} from 'lucide-react';
@@ -13,7 +13,7 @@ import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertD
 import {toast} from 'sonner';
 import {useSystem} from '@/lib/system/store';
 import {today,formatDate,subjectStats} from '@/lib/system/model';
-import {minimumStudyMinutes,studyTimeChoices,studyGoalMinutes,type StudyTimeChoice} from '@/lib/system/study-time';
+import {minimumStudyMinutes,studyTimeChoices,studyGoalMinutes} from '@/lib/system/study-time';
 import {elapsedMs,pauseFocus,resumeFocus,finishFocus,discardFocus,type Recommendation,type Rating} from '@/lib/system/engine';
 import {RankTag} from './rank-tag';
 import {AgentAdjustments,DeferredRecommendations} from './agent-adjustments';
@@ -21,8 +21,7 @@ import {SessionSummary,RecallChecklist,type SessionReceipt} from './session-summ
 import {PageHeading,CardTitle,Bar,Picker,Blank} from './common';
 export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendation,mode?:'summary')=>void;navigate:(id:string)=>void;compact?:boolean}) {
  const {state}=useSystem();
- const [availableMinutes,setAvailableMinutes]=useState<StudyTimeChoice>(minimumStudyMinutes);
- const next=recommendationForTime(state,availableMinutes)??recommendations(state)[0],active=state.activeFocus;
+ const next=recommendations(state)[0],active=state.activeFocus;
  const {ref:motionRef,visible:motionVisible}=useVisibleMotion<HTMLDivElement>();
  const [entering,setEntering]=useState(false);
  const entryTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -35,7 +34,6 @@ export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendat
  };
  return <div ref={motionRef} data-motion-visible={motionVisible} className={compact?'command-embedded':'panel command-panel'}>
   <div className="command-label"><Radio size={15} aria-hidden="true"/><span className="eyebrow">COMANDO DO SISTEMA</span>{!compact&&<button className="text-link command-queue-link" onClick={()=>navigate('agent')}>Ver fila<ArrowUpRight size={15}/></button>}</div>
-  {!active&&<div className="time-choice" role="group" aria-label="Tempo disponível para estudar"><span>Tenho</span>{studyTimeChoices.map(n=><button type="button" key={n} className={`time-choice-button ${availableMinutes===n?'is-selected':''}`} aria-pressed={availableMinutes===n} onClick={()=>setAvailableMinutes(n)}>{n} min</button>)}</div>}
   {next||active?<div className="command-target-row">
    <div className="command-target-copy">
     <h2>{active?.title??next.title}</h2>
@@ -98,7 +96,7 @@ export function PortalFocus({open,setOpen,onSaved,inRefuge=false}:{open:boolean;
     <p className="refuge-focus-rule">Meta mínima de {minimumStudyMinutes} minutos. Você pode salvar o tempo real, mesmo se precisar parar antes.</p>
    </section>}
   </div>
-  {!inRefuge&&<CompanionFocus refuge/>}
+  {!inRefuge&&<CompanionFocus refuge lighting={lighting}/>}
   <footer className="refuge-focus-controls">
    <nav className="refuge-focus-tools" aria-label="Informações do estudo">
     <button type="button" className="text-link" data-study-tool="study" aria-expanded={tool==='study'} aria-controls={toolId} onClick={()=>toggleTool('study')}><Brain size={15}/>Estudo</button>
@@ -117,7 +115,7 @@ export function PortalFocus({open,setOpen,onSaved,inRefuge=false}:{open:boolean;
   </div>;
  }
  return <Dialog open={open} onOpenChange={v=>{if(!v)requestDiscard();}}><DialogContent ref={focusFrame} className={`immersive-focus ${cave?'refuge-focus companion-scene':''} top-0 left-0 translate-x-0 translate-y-0 max-w-none sm:max-w-none`} data-lighting={cave?lighting:undefined} data-quiet={cave?true:undefined} data-summary={f.phase==='summary'} showCloseButton={false} onOpenAutoFocus={e=>{e.preventDefault();focusFrame.current?.focus({preventScroll:true});}} onEscapeKeyDown={e=>{e.preventDefault();if(!discardOpen)requestDiscard();}} onInteractOutside={e=>e.preventDefault()}>
- {cave?<><RefugeBackdrop/><RefugeCaveLife studying/></>:<div className="portal-orbits" aria-hidden="true"><span/><span/><span/></div>}
+ {cave?<><RefugeBackdrop phase={lighting}/><RefugeCaveLife studying/></>:<div className="portal-orbits" aria-hidden="true"><span/><span/><span/></div>}
  <div className="focus-top-controls"><div className="focus-corner-brand" aria-hidden="true">{cave?'SEU REFÚGIO':'THE SYSTEM'} <span>／ FOCUS</span></div>{inRefuge&&cave?<button className="refuge-glass-button refuge-focus-return" type="button" onClick={()=>{if(update(s=>pauseFocus(s))){setNow(Date.now());setOpen(false);}}}><ArrowLeft size={16}/><span>Voltar ao refúgio</span></button>:companionEnabled&&<FocusPresentationControl mode={cave?'refuge':'system'} onChange={mode=>update(s=>setFocusPresentation(s,mode))}/>}</div>
  {cave?caveCanvas:<div className="focus-viewport">{f.phase==='summary'?summary:<section className={`focus-stage ${f.kind==='recall'?'is-recall':''}`}>
   {heading}{guidance}{objective}{recovery}{timer}{recallList}{recallPractice}{actions}{contents}{notes}<CompanionFocus/>{exits}{footnote}

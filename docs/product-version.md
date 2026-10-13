@@ -1,10 +1,20 @@
-# Versão do produto — 2026.10.12
+# Versão do produto — 2026.10.13
 
-Origem revisada: laboratório Sites **v139**, commit `848835eb185179a8d52fcb60ec5c267bb0b3c8d2`. Base desta entrega: GitHub `main` em `044e5b95d01477e89cb63039781ed795abaade29`, que já incluía o produto derivado da v134. O proprietário autorizou esta atualização em 12/10/2026.
+Origem revisada: laboratório Sites **v145**, commit `2cd3b14d8d8b9df6441b5744f229d99f28aaa683`. Base desta entrega: GitHub `main` em `d4a2de233f41c11908f3685c2cde24169140a78a`, que já incluía o produto derivado da v139. O proprietário autorizou esta atualização em 13/10/2026.
 
 Esta entrega transfere as funcionalidades de produto da fonte publicada, com adaptações para a aplicação autenticada. O laboratório conserva seus próprios dados, cenários e controles; não há equivalência integral entre as árvores dos dois ambientes.
 
 ## Implementado nesta entrega
+
+- Títulos dos cards com espaçamento, alinhamento e tamanho uniformes, incluindo o acesso ao refúgio.
+- Remoção da faixa “Tenho” no comando; a fila habitual e o ajuste de meta durante o foco continuam disponíveis.
+- Preparo antecipado do fundo da caverna, respeitando foco, Dungeon, aba oculta, economia de dados e conexões lentas.
+- Refúgio dimensionado pela altura disponível, com posição central da Lumos e espaço reservado aos controles em telas estreitas.
+- Céu noturno preto com estrelas e lua, e iluminação ambiente mais baixa na Lumos.
+- “Pôr do sol” no lugar de “Crepúsculo”, com sol descendo mais baixo; no Amanhecer, o sol nasce. O valor salvo `dusk` permanece compatível.
+- Observar inicia um gesto quando a Lumos está parada, sem reiniciar um gesto em curso; Examinar caverna pausa e retoma o percurso ao fechar o painel. As observações do jardim e da caverna acionam gestos físicos existentes. A cadência automática anterior, com pausas de 35–65 segundos, permanece.
+
+Recursos já entregues e preservados:
 
 - Apresentação “Conheça a Lumos” nos Primeiros passos, com reconhecimento persistente e possibilidade de visitar depois.
 - Cartão compacto “Seu refúgio” acima de “Evolução do monarca”, com retrato, nome e vínculo atuais; substitui o bloco antigo no centro de comando.

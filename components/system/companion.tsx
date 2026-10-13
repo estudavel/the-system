@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState,useCallback,type FormEvent,type CSSProperties,type ReactNode} from 'react';
-import {Heart,Eye,Volume2,Play,Sparkles,Check,Gem,Sprout,Lamp,LockKeyhole,BookOpen,Leaf,Gift,Compass,ArrowLeft,X} from 'lucide-react';
+import {Heart,Eye,Volume2,Play,Sparkles,Check,Gem,Sprout,Lamp,LockKeyhole,BookOpen,Leaf,Gift,Compass,ArrowLeft,ArrowRight,X} from 'lucide-react';
 import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetClose} from '@/components/ui/sheet';
 import {Switch} from '@/components/ui/switch';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
@@ -28,6 +28,7 @@ import {RefugeEnvironment,RefugeLightingControl} from './refuge-environment';
 import {RefugeGardenPanel,RefugePlantSpot} from './refuge-garden';
 import {RefugeCaveLife,RefugeCavePanel,RefugeDiscoverySpot} from './refuge-cave';
 import {RefugeSound} from './refuge-sound';
+import {CompanionBetaBadge} from './companion-beta';
 import {refugeGrowthView,refugeRestingSpots,setRefugeRestingSpot,type RefugeCaveElement,type RefugeRestingSpot} from '@/lib/system/refuge';
 
 const keepsakeIcons={sprout:Sprout,gem:Gem,lamp:Lamp,sparkles:Sparkles,leaf:Leaf,rune:Compass};
@@ -74,6 +75,20 @@ export function CompanionSprite({pose='idle',quiet=false,className='',label='Lum
   {motion==='gift'&&pose!=='sleeping'&&!activity&&<span key={motionId} className="companion-carried-keepsake" aria-hidden="true"><KeepsakeIcon icon={giftIcon} size={20}/></span>}
  </span>;
 }
+export function CompanionRefugeCard({navigate}:{navigate:(id:string)=>void}){
+ const {state,ready,companionEnabled}=useSystem();
+ const heading=useId();
+ if(!ready||!companionEnabled)return null;
+ const v=companionView(state);
+ return <aside className="panel refuge-card" aria-labelledby={heading}>
+  <div className="refuge-card-heading"><h2 id={heading}>Seu refúgio</h2><CompanionBetaBadge/></div>
+  <div className="refuge-card-summary">
+   <div className="refuge-card-portrait" aria-hidden="true"><CompanionSprite quiet pose={v.focused?'sleeping':'idle'} label={v.name} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`}/></div>
+   <div className="refuge-card-copy"><p className="refuge-card-name">{v.name}</p><span className="refuge-card-bond"><Heart size={13} aria-hidden="true"/>{v.bond}</span></div>
+  </div>
+  <button type="button" className="btn secondary refuge-card-enter" onClick={()=>navigate('companion')}>Visitar refúgio<ArrowRight size={15} aria-hidden="true"/></button>
+ </aside>;
+}
 export function CompanionThemePreview(){
  const {state,companionEnabled}=useSystem();
  if(!companionEnabled)return null;
@@ -83,19 +98,6 @@ export function CompanionThemePreview(){
   <CompanionSprite themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} quiet={state.preferences.reducedMotion||v.focused} pose={v.focused?'sleeping':'idle'} label={v.name}/>
   <strong>{v.name}</strong>
  </aside>;
-}
-export function CompanionHub({navigate}:{navigate:(id:string)=>void}){
- const {state,companionEnabled,ready,storageKey,companionMoment}=useSystem();
- const v=companionView(state);
- const momentText=companionMoment?.memoryId?companionMemoryThoughts[companionMoment.memoryId]:companionMoment?companionRitualThought:null;
- const momentGift=companionMoment?.memoryId&&['gift','leaf','stone','rune'].includes(companionMoment.memoryId);
- const presence=useCompanionPresence({identity:`${storageKey}:${state.companion?.metOn}:${today()}`,surface:'hub',enabled:ready&&companionEnabled&&state.companion?.visibleInHub!==false,focused:v.focused,reducedMotion:state.preferences.reducedMotion,habits:[]});
- if(!companionEnabled||state.companion?.visibleInHub===false)return null;
- return <div ref={presence.ref} className={`companion-hub companion-scene ${companionMoment?'has-ritual':''}`} data-motion-visible={presence.visible} data-quiet={presence.quiet}>
-  <CompanionThought text={momentText&&!v.focused?momentText:presence.greeting&&!v.focused?companionGreeting(v.returning):v.message}/>
-  <button type="button" className="companion-hub-creature" onClick={()=>navigate('companion')} aria-label={`Abrir refúgio de ${v.name}`}><CompanionSprite themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose={v.pose} quiet={presence.quiet} motion={companionMoment?(momentGift?'gift':'ritual'):presence.greeting?'greeting':'rest'} motionId={companionMoment?.id} giftIcon={companionMoment?.memoryId==='leaf'?'leaf':companionMoment?.memoryId==='rune'?'rune':'gem'} label={v.name}/>{companionMoment&&<span key={companionMoment.id} className="refuge-study-light" aria-hidden="true"><Sparkles size={16}/></span>}</button>
-  <div className="companion-hub-copy"><span className="eyebrow">SUA COMPANHEIRA</span><strong>{v.name}<span className="tag">{v.bond}</span></strong><button type="button" className="text-link" onClick={()=>navigate('companion')}>Visitar refúgio</button></div>
- </div>;
 }
 export function CompanionFocus({refuge=false}:{refuge?:boolean}){
  const {state,companionEnabled}=useSystem();if(!companionEnabled||state.companion?.visibleInFocus===false)return null;
@@ -199,7 +201,7 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
     <RefugeCaveLife studying={studying}/>
     {!studying&&<header className="refuge-immersive-toolbar">
      <button type="button" className="refuge-glass-button refuge-exit" onClick={()=>navigate('hub')}><ArrowLeft size={18} aria-hidden="true"/><span>Voltar ao Sistema</span></button>
-     <div className="refuge-immersive-title"><span>SEU REFÚGIO</span><h1>{v.name}</h1></div>
+     <div className="refuge-immersive-title"><span>SEU REFÚGIO</span><h1>{v.name}</h1><CompanionBetaBadge/></div>
      <SheetTrigger asChild><button type="button" className="refuge-glass-button refuge-details-trigger"><BookOpen size={18} aria-hidden="true"/><span>História e refúgio</span></button></SheetTrigger>
     </header>}
     <div className="refuge-immersive-presence" inert={studying} aria-hidden={studying?true:undefined} data-focus-companion={c?.visibleInFocus!==false}>
@@ -239,7 +241,7 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
      {c?.studyDays.includes(today())?<p className="companion-today"><Check size={16}/>O encontro de hoje já faz parte da história.</p>:<p className="companion-today">{Math.min(companionDailyMinutes,v.todayMinutes).toLocaleString('pt-BR',{maximumFractionDigits:1})} / {companionDailyMinutes} min juntos hoje</p>}
      <button type="button" className="btn primary" onClick={studyTogether}><Play size={16}/>{v.focused?'Retomar estudo':v.returning?'Retomar com um pequeno passo':'Estudar juntos'}</button><button type="button" className="text-link" onClick={()=>navigate('agent')}>Escolher outra atividade</button>
     </section>
-    <section className="panel companion-options"><h2>Do seu jeito</h2><label className="switch-row"><span>Mostrar companheira no Hub</span><Switch checked={c?.visibleInHub??true} onCheckedChange={value=>update(s=>{s.companion!.visibleInHub=value;})}/></label><label className="switch-row"><span>Companhia silenciosa no foco</span><Switch checked={c?.visibleInFocus??true} onCheckedChange={value=>update(s=>{s.companion!.visibleInFocus=value;})}/></label><p className="muted">Durante o foco, ela descansa. As animações acompanham sua preferência em Configurações.</p></section>
+    <section className="panel companion-options"><h2>Do seu jeito</h2><label className="switch-row"><span>Companhia silenciosa no foco</span><Switch checked={c?.visibleInFocus??true} onCheckedChange={value=>update(s=>{s.companion!.visibleInFocus=value;})}/></label><p className="muted">Durante o foco, ela descansa. As animações acompanham sua preferência em Configurações.</p></section>
    </div>
   <section className="panel companion-discoveries"><div className="companion-section-heading"><h2><Compass size={18}/>Caminhos do refúgio</h2><span className="muted">{discoveries.filter(d=>d.unlocked).length} / 3 recantos</span></div><p className="muted">Observe os pequenos sinais. Os caminhos se revelam com os dias de estudo, que podem ser alternados.</p><div className="companion-discovery-list">{discoveries.map(d=><article key={d.id} className={d.unlocked?'is-discovered':''}><div><span className="eyebrow">{d.unlocked?'CAMINHO DESCOBERTO':d.hinted?'ELA PERCEBEU ALGO':'AINDA EM SILÊNCIO'}</span><h3>{d.unlocked?d.title:d.hidden}</h3><p>{d.unlocked?companionMemories[d.id].description:d.hinted?d.hint:'Novos sinais surgirão ao longo da jornada de vocês.'}</p></div>{d.unlocked?<button type="button" className="btn secondary" disabled={v.focused} onClick={()=>{setDetailsOpen(false);setPlace(d.id);respond({motion:'listen',object:d.id,text:companionMemoryThoughts[d.id]});}}><Eye size={16}/>Explorar</button>:<span className="tag"><LockKeyhole size={14}/>{d.days} dias juntos</span>}</article>)}</div></section>
   <section className="panel companion-collection"><div className="companion-section-heading"><h2><Gift size={18}/>Objetos e presentes</h2><span className="muted">{artifacts.filter(x=>has(x.id)).length} / {artifacts.length} descobertos</span></div><div className="companion-artifacts">{artifacts.map(x=><article key={x.id} className={has(x.id)?'is-discovered':''}><KeepsakeIcon icon={x.icon} size={24}/><h3>{x.name}</h3><p>{has(x.id)?companionMemories[x.id].description:x.rule}</p>{has(x.id)?<button type="button" className="text-link" disabled={v.focused} onClick={()=>{setDetailsOpen(false);respond({motion:'gift',text:companionMemoryThoughts[x.id],object:x.id});}}><BookOpen size={14}/>Lembrar a história</button>:<span><LockKeyhole size={14}/>Por descobrir</span>}</article>)}</div></section>

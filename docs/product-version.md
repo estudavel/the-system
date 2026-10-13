@@ -1,11 +1,14 @@
 # Versão do produto — 2026.10.12
 
-Origem revisada: laboratório Sites **v134**, commit `7892e658442fe5fbd28d1ca3d22a30a51e952701`. Base desta entrega: GitHub `main` em `bf366490ef7b4cd621fed9e144e2795a5a54bca0`. A atualização foi solicitada explicitamente pelo proprietário em 12/10/2026.
+Origem revisada: laboratório Sites **v139**, commit `848835eb185179a8d52fcb60ec5c267bb0b3c8d2`. Base desta entrega: GitHub `main` em `044e5b95d01477e89cb63039781ed795abaade29`, que já incluía o produto derivado da v134. O proprietário autorizou esta atualização em 12/10/2026.
 
 Esta entrega transfere as funcionalidades de produto da fonte publicada, com adaptações para a aplicação autenticada. O laboratório conserva seus próprios dados, cenários e controles; não há equivalência integral entre as árvores dos dois ambientes.
 
 ## Implementado nesta entrega
 
+- Apresentação “Conheça a Lumos” nos Primeiros passos, com reconhecimento persistente e possibilidade de visitar depois.
+- Cartão compacto “Seu refúgio” acima de “Evolução do monarca”, com retrato, nome e vínculo atuais; substitui o bloco antigo no centro de comando.
+- Selo **BETA** que reabre a explicação e a orientação de contato. O reconhecimento não redefine estudos ou memórias.
 - Lumos e refúgio habilitados na conta: desenhos completos, caminhada/autonomia, pensamentos pontuais, carinho, memórias, objetos e recantos.
 - Jardim, floração, inscrição e descoberta do cristal, sem criar estudo, XP ou gold por interação.
 - Iluminação automática/manual, som procedural com volumes individuais e preferências de áudio locais ao aparelho.

@@ -1683,6 +1683,13 @@ html[data-background]:not([data-penalty="true"]):not([data-contrast="true"]) .to
 .refuge-recanto>span{display:flex;align-items:center;gap:.4rem;background:#14181e94;border-radius:.7rem;padding:.5rem .75rem;font-size:.875rem}
 .refuge-immersive-dock{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;padding:.85rem max(1.2rem,env(safe-area-inset-right)) calc(.85rem + env(safe-area-inset-bottom)) max(1.2rem,env(safe-area-inset-left));background:linear-gradient(transparent,#090c108c)}
 .refuge-study-button{background:#dce4eb22;border-color:#ffffff80;font-weight:600}
+.refuge-immersive-dock>.refuge-study-button{background:#e5edf02c;border-color:#ffffffa6;font-weight:700}
+.refuge-interaction-menu[data-slot="dropdown-menu-content"]{width:16rem;max-width:calc(100vw - 24px);max-height:min(24rem,var(--radix-dropdown-menu-content-available-height));padding:.45rem;border:1px solid #ffffff45;border-radius:1rem;background:#171d23ed;color:#f4f6f7;backdrop-filter:blur(18px);box-shadow:0 12px 36px #0006;z-index:70}
+.refuge-interaction-menu [data-slot="dropdown-menu-label"]{padding:.45rem .65rem;color:#d3dce2;font-size:.8125rem;white-space:normal;overflow-wrap:anywhere}
+.refuge-interaction-menu [data-slot="dropdown-menu-item"]{min-height:2.9rem;padding:.65rem;border-radius:.65rem;color:inherit;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.refuge-interaction-menu [data-slot="dropdown-menu-item"]:focus{background:#ffffff18;color:#fff}
+.refuge-interaction-menu [data-slot="dropdown-menu-item"] svg{color:inherit}
+.refuge-interaction-menu small{display:block;margin-top:.15rem;font-size:.75rem;font-weight:400;color:#c5cdd4}
 .refuge-immersive-dock .refuge-lighting-control{margin:0;gap:.6rem;flex-wrap:wrap;justify-content:center;min-width:0}
 .refuge-immersive-dock .refuge-lighting-current{color:#e1e6eb;font-size:.8125rem}
 .refuge-immersive-dock .refuge-lighting-select{width:12.5rem;max-width:100%;min-height:2.75rem;background:#14181e73;color:#f4f5f6;border-color:#ffffff36;border-radius:.85rem;backdrop-filter:blur(14px)}
@@ -2238,6 +2245,7 @@ body:has(.refuge-focus) [data-slot="alert-dialog-overlay"]{background:#101418b3;
  .refuge-illustrated .refuge-immersive-dock>:is(.companion-interactions,.refuge-lighting-control){grid-column:1/-1}
  .refuge-illustrated .refuge-immersive-dock>.refuge-glass-button{width:100%;padding-inline:.5rem;font-size:.75rem}
  .refuge-illustrated .refuge-immersive-dock>.companion-interactions .refuge-glass-button{max-width:none}
+ .refuge-illustrated .refuge-immersive-dock>.refuge-study-button{grid-column:1/-1;font-size:.875rem;min-height:2.9rem}
 }
 
 /* The night sky follows the painted opening in the same world as the art. */

@@ -4,13 +4,13 @@ import {createLumosJourney,sampleLumosJourney,type LumosJourneyPosition} from '@
 import {lumosGroundPivot,lumosPawOffset,refugeWalkingPosition,type LumosActivity,type LumosDestination,type LumosTerrain} from '@/lib/system/lumos-activities';
 import {lumosFrame} from '@/lib/system/lumos-sequences';
 
-export function useLumosJourney({identity,home,target,activity,duration,size,visible,quiet,blocked=false,delivery=false,terrain,restHold=false}:{identity:string;home:LumosDestination;target:LumosDestination;activity:LumosActivity|null;duration:number;size:number;visible:boolean;quiet:boolean;blocked?:boolean;delivery?:boolean;terrain?:LumosTerrain;restHold?:boolean}){
+export function useLumosJourney({identity,home,target,activity,duration,size,visible,quiet,blocked=false,delivery=false,terrain,restHold=false,holdAtDestination=false}:{identity:string;home:LumosDestination;target:LumosDestination;activity:LumosActivity|null;duration:number;size:number;visible:boolean;quiet:boolean;blocked?:boolean;delivery?:boolean;terrain?:LumosTerrain;restHold?:boolean;holdAtDestination?:boolean}){
  const position=useRef<LumosJourneyPosition>({...home,gait:0}),previousAmount=useRef(0),previousActivity=useRef<LumosActivity|null>(activity),elapsed=useRef(0);
  const oldGeometry=useRef({terrain,size}),physical=blocked?'nap':activity,destination=blocked?home:target;
  const terrainKey=terrain?{origin:terrain.origin,scene:{...terrain.scene,clip:undefined}}:undefined;
- const key=JSON.stringify({identity,home,target:destination,activity:physical,delivery:blocked?false:delivery,size,duration,blocked,terrain:terrainKey,restHold});
- const makePlan=()=>createLumosJourney(position.current,home,destination,physical,duration,size,previousAmount.current,blocked?false:delivery,previousActivity.current,{terrain,hold:blocked});
- const [initialPlan]=useState(()=>createLumosJourney(position.current,home,destination,physical,duration,size,0,blocked?false:delivery,physical,{terrain,hold:blocked}));
+ const key=JSON.stringify({identity,home,target:destination,activity:physical,delivery:blocked?false:delivery,size,duration,blocked,terrain:terrainKey,restHold,holdAtDestination});
+ const makePlan=()=>createLumosJourney(position.current,home,destination,physical,duration,size,previousAmount.current,blocked?false:delivery,previousActivity.current,{terrain,hold:blocked||holdAtDestination});
+ const [initialPlan]=useState(()=>createLumosJourney(position.current,home,destination,physical,duration,size,0,blocked?false:delivery,physical,{terrain,hold:blocked||holdAtDestination}));
  const plan=useRef(initialPlan);
  const [snapshot,setSnapshot]=useState(()=>({key,...sampleLumosJourney(plan.current,0)}));
  useEffect(()=>{
@@ -23,13 +23,14 @@ export function useLumosJourney({identity,home,target,activity,duration,size,vis
   }
   oldGeometry.current={terrain,size};
   if(restHold){previousAmount.current=0;previousActivity.current=null;const next={key,...position.current,activity:undefined,amount:0,phase:'rest',walking:false,stride:0,seconds:0,done:true};position.current=next;setSnapshot(next);return;}
-  plan.current=makePlan();elapsed.current=0;
-  setSnapshot({key,...sampleLumosJourney(plan.current,0)});
+  const settled=!blocked&&holdAtDestination&&physical===previousActivity.current&&previousAmount.current>=1&&Math.hypot(position.current.x-destination.x,position.current.y-destination.y)<.5;
+  plan.current=makePlan();elapsed.current=settled?plan.current.duration:0;
+  setSnapshot({key,...sampleLumosJourney(plan.current,elapsed.current)});
  },[key]);
  useEffect(()=>{
   if(restHold)return;
   if(quiet){
-   const next={key,...sampleLumosJourney(plan.current,0),...(physical||delivery?destination:home),activity:physical??undefined,amount:physical?1:0,phase:'enjoy',walking:false,done:blocked};position.current=next;previousAmount.current=next.amount;previousActivity.current=physical;
+   const next={key,...sampleLumosJourney(plan.current,0),...(physical||delivery?destination:home),activity:physical??undefined,amount:physical?1:0,phase:'enjoy',walking:false,done:blocked||holdAtDestination};position.current=next;previousAmount.current=next.amount;previousActivity.current=physical;
    plan.current=makePlan();elapsed.current=plan.current.recover+plan.current.approach+plan.current.settle;setSnapshot(next);return;
   }
   if(!visible)return;

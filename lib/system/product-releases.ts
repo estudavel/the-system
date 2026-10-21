@@ -20,6 +20,16 @@ export const productReleases = [
   changes:{new:['Área Novidades da versão, com os principais marcos do Sistema, das primeiras sessões às Dungeons e à Lumos.','Versão acessível pelo menu, pelo rodapé do painel e pelas configurações.'],improved:['Versões compactas, como 2.2; o terceiro número aparece quando há correções, como 2.2.1.','O selo BETA da Lumos continua identificando o recurso em avaliação.']}
  },
  {
+  version:'2.1.0',title:'Uma companhia mais presente',date:'2026-10-20',historical:true,
+  summary:'A Lumos se aproxima ao ser chamada, permanece por perto e ganha controles mais discretos.',
+  changes:{new:['Chamar faz a Lumos se aproximar e se acomodar perto de você.'],improved:['Depois de visitar o lago, a planta ou a pedra, ela pode descansar por perto.','Hábitos com uma breve preparação, pausas próximas e falas automáticas mais pontuais.','Estudar juntos em destaque; Carinho, Chamar e Observar reunidos em Interagir, também ao tocar na Lumos.'],fixed:['Foco de teclado restaurado ao fechar o menu ou escolher uma interação.']}
+ },
+ {
+  version:'2.0.1',title:'Retomar com tranquilidade',historical:true,
+  summary:'Correções na recuperação de sessões de foco e na consistência dos simulados.',
+  changes:{fixed:['Recuperação do foco pendente do mesmo aparelho, pausado no último instante registrado, sem contar o tempo ausente.','Preservação de notas, checklist, tentativas e resumo na recuperação de uma sessão compatível.','Exclusão consistente de simulados e sessões vinculadas, com recálculo das métricas e validação do saldo de gold.']}
+ },
+ {
   version:'2.0.0',title:'Lumos e seu refúgio',historical:true,
   summary:'O início de uma nova fase, com uma companheira para a jornada de estudos.',
   changes:{new:['Lumos, vínculo e memórias construídos a partir dos estudos registrados.','Refúgio com jardim, descobertas, presentes e iluminação ao longo do dia.','Estudar juntos, com a Lumos descansando durante o foco.']}

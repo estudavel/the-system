@@ -50,6 +50,23 @@ export function startFocus(s:State,item?:Recommendation,now=Date.now(),goal=item
 export function pauseFocus(s:State,now=Date.now()){if(!s.activeFocus)return;const f=s.activeFocus;f.accumulatedMs=elapsedMs(f,now);f.startedAt=null;f.lastSeenAt=now;}
 export function resumeFocus(s:State,now=Date.now()){if(!s.activeFocus)return;const f=s.activeFocus;if(f.startedAt!==null)return;f.startedAt=now;f.lastSeenAt=now;f.recovered=false;}
 export function recoverFocus(s:State){if(s.activeFocus){pauseFocus(s,s.activeFocus.lastSeenAt);s.activeFocus.recovered=true;}return s;}
+/** Account snapshots omit device clocks. Restore only an unsaved, still valid local draft. */
+export function restoreDeviceFocus(seed:State,local:State|null){
+  const focus=local?.activeFocus,objectiveId=currentObjective(seed);
+  if(!focus||!local||seed.activeFocus||seed.activeDungeon||local.activeDungeon||
+    currentObjective(local)!==objectiveId||local.profile.createdDay!==seed.profile.createdDay||
+    !seed.objectives.some(o=>o.id===objectiveId&&!o.archived)||seed.sessions.some(x=>x.focusId===focus.id))return seed;
+  const belongs=(row:{objectiveId?:string})=>(row.objectiveId??seed.contestProfile.id)===objectiveId;
+  if(focus.subjectId&&!seed.subjects.some(x=>x.id===focus.subjectId&&!x.archived&&belongs(x)))return seed;
+  if(focus.courseId&&!seed.contestSubjects.some(x=>x.id===focus.courseId&&!x.archived&&belongs(x)&&!seed.disciplines.find(d=>d.id===x.disciplineId)?.archived))return seed;
+  if(focus.microtopicId&&!seed.microtopics.some(x=>x.id===focus.microtopicId&&seed.contestSubjects.some(c=>c.id===x.courseId&&!c.archived&&belongs(c))))return seed;
+  if(focus.blockId&&!seed.cycleBlocks.some(x=>x.id===focus.blockId&&!x.done&&cycleBinding(seed,x).available))return seed;
+  const reviewIds=new Set([...(focus.reviewIds??[]),...(focus.reviewId?[focus.reviewId]:[])]);
+  if([...reviewIds].some(id=>!seed.reviews.some(r=>r.id===id&&!r.done&&belongs(r)&&reviewAvailable(seed,r))))return seed;
+  if(focus.summary?.selections.some(x=>!seed.microtopics.some(m=>m.id===x.microtopicId&&m.courseId===focus.courseId)))return seed;
+  seed.activeFocus=structuredClone(focus);
+  return recoverFocus(seed);
+}
 function markQuest(s:State,index:number){let q=s.quests.find(x=>x.date===today());if(!q){q={date:today(),steps:[false,false,false,false,false,false],claimed:false};s.quests.push(q);}if(!q.claimed)q.steps[index]=true;}
 export function scheduleFirstReview(s:State,micro:Microtopic){
   const current=s.reviews.find(r=>r.microtopicId===micro.id&&!r.done);if(current)return current.due;

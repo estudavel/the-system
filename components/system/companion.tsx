@@ -4,6 +4,7 @@ import {Heart,Eye,Volume2,Play,Sparkles,Check,Gem,Sprout,Lamp,LockKeyhole,BookOp
 import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetClose} from '@/components/ui/sheet';
 import {Switch} from '@/components/ui/switch';
 import {RadioGroup,RadioGroupItem} from '@/components/ui/radio-group';
+import {DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuLabel,DropdownMenuItem} from '@/components/ui/dropdown-menu';
 import {useSystem} from '@/lib/system/store';
 import {formatDate,today} from '@/lib/system/model';
 import {companionView,companionMemories,companionStudy,nameCompanion,companionDailyMinutes,companionKeepsakes,companionDiscoveriesView,type CompanionPose,type CompanionMemoryId} from '@/lib/system/companion';
@@ -29,12 +30,13 @@ import {RefugeGardenPanel,RefugePlantSpot} from './refuge-garden';
 import {RefugeCaveLife,RefugeCavePanel,RefugeDiscoverySpot} from './refuge-cave';
 import {RefugeSound} from './refuge-sound';
 import {CompanionBetaBadge} from './companion-beta';
+import {companionRestAfter,type RefugeRestScene,type RefugeVisitScene} from '@/lib/system/refuge-companion-intentions';
 import {refugeGrowthView,refugeRestingSpots,setRefugeRestingSpot,type RefugeCaveElement,type RefugeRestingSpot,type RefugeTimeOfDay} from '@/lib/system/refuge';
 
 // Environmental light is independent from the optional decorative glow.
 const lumosAmbientLight={day:[1,1,1],dawn:[.9,.88,.86],dusk:[.78,.7,.68],night:[.36,.42,.54]} satisfies Record<RefugeTimeOfDay,number[]>;
 const keepsakeIcons={sprout:Sprout,gem:Gem,lamp:Lamp,sparkles:Sparkles,leaf:Leaf,rune:Compass};
-type RefugeReaction={motion:CompanionMotion;text:string;object?:CompanionMemoryId|null;scene?:CompanionHabit['scene'];durationMs?:number};
+type RefugeReaction={motion:CompanionMotion;text:string;object?:CompanionMemoryId|null;scene?:RefugeVisitScene;durationMs?:number};
 function KeepsakeIcon({icon,size=23}:{icon:keyof typeof keepsakeIcons;size?:number}){const Icon=keepsakeIcons[icon];return <Icon size={size} aria-hidden="true"/>;}
 function CompanionThought({text,announce=false}:{text:string;announce?:boolean}){
  return <p className="companion-thought" role="status" aria-live={announce?'polite':'off'} aria-atomic="true"><span>{text}</span><span className="companion-thought-trail" aria-hidden="true"><i/><i/></span></p>;
@@ -128,6 +130,11 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const [observation,setObservation]=useState<{serial:number;text:string}|null>(null);
  const [placedKeepsake,setPlacedKeepsake]=useState<CompanionMemoryId|null>(null);
  const [place,setPlace]=useState<'home'|'nook'|'passage'|'archive'>('home');
+ const [restingScene,setRestingScene]=useState<RefugeRestScene|null>(null);
+ const [interactionsOpen,setInteractionsOpen]=useState(false);
+ const interactionTrigger=useRef<HTMLButtonElement|null>(null),interactionOrigin=useRef<HTMLButtonElement|null>(null),afterInteractionClose=useRef<(()=>void)|null>(null);
+ function openInteractions(button:HTMLButtonElement){if(v.focused)return;interactionOrigin.current=button;setInteractionsOpen(true);}
+ function selectInteraction(kind:'pet'|'call'|'watch'){afterInteractionClose.current=()=>react(kind);setInteractionsOpen(false);}
  // The refuge owns visibility. The stationary home marker must not pause an
  // actor that has walked elsewhere in the visible landscape.
  const actor=useRef<HTMLDivElement|null>(null);
@@ -152,13 +159,15 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const lightingMode=state.preferences.refugeLighting??'auto',lighting=useRefugeLighting(lightingMode);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),turn=useRef(0),petTurn=useRef(0),observations=useRef(0);
  const refugeHabits=companionRefugeHabits(state);
- const presence=useCompanionPresence({identity:`${storageKey}:${c?.metOn}:${today()}`,surface:'refuge',enabled:ready,focused:v.focused,reducedMotion:state.preferences.reducedMotion,habits:refugeHabits,phase:lighting,replySerial:observation?.serial??interaction?.serial,interacting:!!interaction||!!companionMoment||place!=='home',paused:detailsOpen});
+ const presence=useCompanionPresence({identity:`${storageKey}:${c?.metOn}:${today()}`,surface:'refuge',enabled:ready,focused:v.focused,reducedMotion:state.preferences.reducedMotion,habits:refugeHabits,phase:lighting,replySerial:observation?.serial??interaction?.serial,interacting:!!interaction||!!companionMoment||place!=='home',paused:detailsOpen||interactionsOpen,restingPlace:restingScene});
  const ritual=useRefugeStudyRitual({identity:`${storageKey}:${c?.metOn}`,focusId:state.activeFocus?.id??null,studying,momentId:companionMoment?.id??null,visible:presence.visible,reducedMotion:state.preferences.reducedMotion,interrupted:detailsOpen||!!state.activeDungeon});
  useEffect(()=>{if(place!=='home'||!presence.visible){setInteraction(null);if(timer.current)clearTimeout(timer.current);}},[place,presence.visible]);
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
  useEffect(()=>{if(!observation)return;const finish=setTimeout(()=>setObservation(null),5500);return()=>clearTimeout(finish);},[observation?.serial]);
- useEffect(()=>{if(detailsOpen||v.focused||!presence.visible)setObservation(null);},[detailsOpen,v.focused,presence.visible]);
+ useEffect(()=>{if(detailsOpen||interactionsOpen||v.focused||!presence.visible)setObservation(null);},[detailsOpen,interactionsOpen,v.focused,presence.visible]);
  useEffect(()=>{setInteraction(null);setPlace('home');if(timer.current)clearTimeout(timer.current);petTurn.current=0;observations.current=0;},[c?.metOn,v.focused]);
+ useEffect(()=>{setRestingScene(null);},[c?.metOn,v.focused,c?.refuge?.restingSpot,place]);
+ useEffect(()=>{if(v.focused||!presence.visible){setInteractionsOpen(false);afterInteractionClose.current=null;}},[v.focused,presence.visible]);
  useEffect(()=>setPlacedKeepsake(null),[c?.metOn]);
  const respond=useCallback((value:RefugeReaction)=>{
   setObservation(null);
@@ -169,10 +178,10 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  function react(kind:'pet'|'call'|'watch',side:'left'|'right'='left'){
   if(v.focused)return;
   if(kind==='pet')respond(companionPet(petTurn.current++,side));
-  else if(kind==='call')respond({motion:'greeting',text:'Estou aqui!'});
+  else if(kind==='call'){setPlace('home');respond({motion:'greeting',text:'Vou ficar pertinho de você.',scene:'call',durationMs:12000});}
   else {
    // Watching must not restart an existing physical gesture or its walking path.
-   if(!interaction?.scene&&!presence.habit?.scene&&!companionMoment&&!ritual.kind&&!presence.greeting){
+   if(!interaction?.scene&&!presence.habit?.scene&&!companionMoment&&!ritual.kind){
     const visits=refugeHabits.filter(h=>h.scene==='water'||h.scene==='plant'||h.scene==='stone');
     const visit=visits[observations.current++%visits.length];
     if(visit){setPlace('home');respond(visit);return;}
@@ -190,11 +199,11 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const memories=c?.memories??[],has=(id:string)=>memories.some(x=>x.id===id);
  const artifacts=companionKeepsakes,discoveries=companionDiscoveriesView(c);
  const momentGift=companionMoment?.memoryId&&['gift','leaf','stone','rune'].includes(companionMoment.memoryId);
- const motion=v.focused?'rest':interaction?.motion??(companionMoment?(momentGift?'gift':'ritual'):presence.greeting?'greeting':presence.habit?.motion??'rest');
+ const motion=v.focused?'rest':interaction?.motion??(companionMoment?(momentGift?'gift':'ritual'):presence.greeting?'greeting':presence.intent?'listen':presence.habit?.motion??'rest');
  const activeObject=interaction?.object??companionMoment?.memoryId??presence.habit?.object;
  const activeKeepsake=artifacts.find(a=>a.id===activeObject);
- const physicalScene=v.focused||companionMoment||ritual.kind||presence.greeting||place!=='home'?null:interaction?.scene??presence.habit?.scene??null;
- const activity:LumosActivity|null=physicalScene==='plant'?'sniff':physicalScene==='water'?'drink':physicalScene==='sleep'?'nap':physicalScene==='sit'||physicalScene==='stone'?'sit':null;
+ const physicalScene=v.focused||companionMoment||ritual.kind||place!=='home'?null:interaction?.scene??(!presence.greeting?presence.habit?.scene:null)??null;
+ const activity:LumosActivity|null=physicalScene==='plant'?'sniff':physicalScene==='water'?'drink':physicalScene==='sleep'?'nap':physicalScene==='sit'||physicalScene==='stone'||physicalScene==='call'?'sit':null;
  const activityDuration=interaction?.durationMs??presence.habit?.durationMs??14000;
  useEffect(()=>{if(!interaction?.scene||!presence.quiet)return;const finish=setTimeout(()=>setInteraction(null),interaction.durationMs??14000);return()=>clearTimeout(finish);},[interaction?.serial,presence.quiet]);
  const landedKeepsake=artifacts.find(a=>a.id===placedKeepsake&&has(a.id));
@@ -209,11 +218,11 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
  const travelPose=v.focused?'sleeping':v.pose;
  const placeTitle=discoveries.find(d=>d.id===place)?.title??'Refúgio';
  const bondPercent=v.target?Math.min(100,v.days/v.target*100):100;
- const thoughtEvent=v.focused||detailsOpen?null:observation?{id:`observation-${observation.serial}`,text:observation.text}:interaction?{id:`reply-${interaction.serial}`,text:interaction.text}:companionMoment?{id:`moment-${companionMoment.id}`,text:companionMoment.memoryId?companionMemoryThoughts[companionMoment.memoryId]:companionRitualThought}:presence.greeting?{id:`greeting-${c?.metOn}`,text:companionGreeting(v.returning)}:presence.habitSpeaks&&presence.habit?{id:`habit-${presence.habitSerial}`,text:presence.habit.text}:null;
+ const thoughtEvent=v.focused||detailsOpen||interactionsOpen?null:observation?{id:`observation-${observation.serial}`,text:observation.text}:interaction?{id:`reply-${interaction.serial}`,text:interaction.text}:companionMoment?{id:`moment-${companionMoment.id}`,text:companionMoment.memoryId?companionMemoryThoughts[companionMoment.memoryId]:companionRitualThought}:presence.greeting?{id:`greeting-${c?.metOn}`,text:companionGreeting(v.returning)}:presence.habitSpeaks&&presence.habit?{id:`habit-${presence.habitSerial}`,text:presence.habit.text}:null;
  const thoughtText=useCompanionThought(thoughtEvent?.id??null,thoughtEvent?.text??null,presence.visible);
  const thought=thoughtText?<CompanionThought announce={!!interaction||!!observation||!!companionMoment} text={thoughtText}/>:null;
  const creature=<div ref={actor} className="refuge-actor-origin" data-study-ritual={ritual.kind??undefined} data-ritual-phase={ritual.phase}>
-  <LumosRefugeActor Sprite={CompanionSprite} lighting={lighting} thought={thought} root={presence.ref} origin={actor} stage={garden.stage} location={garden.location?.id} spot={restingSpot} place={place} activity={activity} scene={physicalScene} serial={interaction?.serial??`auto-${presence.habitSerial??0}`} duration={activityDuration} visible={presence.visible&&!detailsOpen} quiet={presence.reduced??state.preferences.reducedMotion} focused={v.focused} ritual={ritual} onPet={side=>react('pet',side)} onComplete={()=>{if(interaction?.scene)setInteraction(null);else presence.finishHabit?.(presence.habitSerial);}} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose={travelPose} motion={motion} motionId={interaction?.serial??companionMoment?.id} giftIcon={activeKeepsake?.icon} label={v.name}/>
+  <LumosRefugeActor Sprite={CompanionSprite} lighting={lighting} thought={thought} root={presence.ref} origin={actor} stage={garden.stage} location={garden.location?.id} spot={restingSpot} place={place} activity={activity} scene={physicalScene} restingScene={restingScene} stayAfterVisit serial={interaction?.serial??`auto-${presence.habitSerial??0}`} duration={activityDuration} visible={presence.visible&&!detailsOpen&&!interactionsOpen} quiet={presence.reduced??state.preferences.reducedMotion} focused={v.focused} ritual={ritual} onPet={side=>react('pet',side)} onInteract={openInteractions} interactionOpen={interactionsOpen} onComplete={()=>{if(!physicalScene)return;setRestingScene(previous=>companionRestAfter(physicalScene,previous));if(interaction?.scene)setInteraction(null);else presence.finishHabit?.(presence.habitSerial);}} themeKey={`${state.preferences.primary}:${state.preferences.secondary}`} pose={travelPose} motion={motion} motionId={interaction?.serial??companionMoment?.id??(presence.intent?`intent-${presence.habitSerial+1}`:undefined)} giftIcon={activeKeepsake?.icon} label={v.name}/>
   {(physicalScene==='present'?activeKeepsake:landedKeepsake)&&<span className="refuge-placed-keepsake" data-delivering={physicalScene==='present'} aria-hidden="true"><KeepsakeIcon icon={(physicalScene==='present'?activeKeepsake:landedKeepsake)!.icon} size={24}/></span>}
   <span className="refuge-wandering-spark" aria-hidden="true"><Sparkles size={17}/></span>
  </div>;
@@ -233,9 +242,17 @@ export function CompanionRefuge({start,navigate,focusContent,savedContent}:{star
     </div>
     {!studying&&<footer ref={savedResult} tabIndex={hasSavedResult?-1:undefined} className="refuge-immersive-dock" data-saved-result={hasSavedResult}>
      {savedContent??<>
-     <div className="companion-interactions" aria-label="Interagir com a companheira"><button type="button" className="refuge-glass-button" disabled={v.focused} onClick={()=>react('pet')}><Heart size={17} aria-hidden="true"/>Carinho</button><button type="button" className="refuge-glass-button" disabled={v.focused} onClick={()=>react('call')}><Volume2 size={17} aria-hidden="true"/>Chamar</button><button type="button" className="refuge-glass-button" disabled={v.focused} onClick={()=>react('watch')}><Eye size={17} aria-hidden="true"/>Observar</button></div>
      <button ref={studyButton} type="button" className="refuge-glass-button refuge-study-button" onClick={studyTogether}><Play size={17} aria-hidden="true"/>{v.focused?'Retomar estudo':'Estudar juntos'}</button>
-     <button type="button" className="refuge-glass-button" onClick={event=>showCave('lake',event.currentTarget)}><Compass size={17} aria-hidden="true"/>Examinar caverna</button>
+     <DropdownMenu open={interactionsOpen} onOpenChange={setInteractionsOpen}>
+      <DropdownMenuTrigger asChild><button ref={interactionTrigger} type="button" className="refuge-glass-button refuge-interaction-trigger" disabled={v.focused} aria-label={`Interações de ${v.name}`} onPointerDown={()=>{interactionOrigin.current=null;}}><PawPrint size={17} aria-hidden="true"/>Interagir</button></DropdownMenuTrigger>
+      <DropdownMenuContent className="refuge-interaction-menu" side="top" align="center" sideOffset={10} collisionPadding={12} aria-label={`Interações de ${v.name}`} onCloseAutoFocus={event=>{const action=afterInteractionClose.current,origin=interactionOrigin.current;afterInteractionClose.current=null;interactionOrigin.current=null;if(action){event.preventDefault();(origin?.isConnected?origin:interactionTrigger.current)?.focus({preventScroll:true});action();}else if(origin?.isConnected){event.preventDefault();origin.focus({preventScroll:true});}}}>
+       <DropdownMenuLabel>{v.name}</DropdownMenuLabel>
+       <DropdownMenuItem onSelect={()=>selectInteraction('pet')}><Heart aria-hidden="true"/><span>Carinho</span></DropdownMenuItem>
+       <DropdownMenuItem onSelect={()=>selectInteraction('call')}><Volume2 aria-hidden="true"/><span>Chamar<small>Venha ficar perto de mim</small></span></DropdownMenuItem>
+       <DropdownMenuItem onSelect={()=>selectInteraction('watch')}><Eye aria-hidden="true"/><span>Observar</span></DropdownMenuItem>
+      </DropdownMenuContent>
+     </DropdownMenu>
+     <button type="button" className="refuge-glass-button refuge-examine-button" onClick={event=>showCave('lake',event.currentTarget)}><Compass size={17} aria-hidden="true"/>Examinar caverna</button>
      <RefugeLightingControl mode={lightingMode} phase={lighting} onChange={value=>update(s=>{s.preferences.refugeLighting=value;})}/>
      </>}
     </footer>}

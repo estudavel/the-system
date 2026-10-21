@@ -1,6 +1,14 @@
 # The System — 2.2
 
-## Entrega de versões e novidades — 21/10/2026
+## Entrega complementar autorizada — 21/10/2026
+
+Base GitHub: `ea434008528184aac3dfc4d505edc88af5ede68e`. Fonte revisada: laboratório Sites 173, `b51049618ff5edbdc194f2cb14bc00f6cbab64ed`.
+
+Incluídos os conjuntos 2.0.1 e 2.1: recuperação pausada do foco do mesmo aparelho, preservação do rascunho, exclusão consistente de simulados e sessões vinculadas com validação de gold, aproximação ao chamar a Lumos, repouso próximo, preparação de hábitos, falas pontuais e menu Interagir com retorno do foco de teclado. O histórico passa a incluir as duas entradas. A versão atual permanece 2.2.
+
+Arte, motor principal de caminhada, poses, estudos existentes, vínculo e memórias são preservados. Não há transferência de dados, rotas, controles ou imagens de tentativas descartadas do laboratório. Auth, hospedagem, schema e dependências não foram alterados. Verificações desta entrega são registradas em `docs/github-mirror.md`; as seções seguintes são históricas.
+
+## Histórico — entrega inicial de versões e novidades — 21/10/2026
 
 Origem revisada: Sites `9c4e920dcb2df72232282d52a93c84b774f10cee`. Base GitHub preservada: `c503b8a424df6cdf4fcf5632c2f799138cf2bb6a`. Esta entrega transfere a página `#updates`, o histórico conciso, os acessos no menu/rodapé/configurações, o título e a exibição compacta das versões. O proprietário autorizou o envio nesta conversa.
 

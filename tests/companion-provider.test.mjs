@@ -12,8 +12,8 @@ const ts=createRequire(import.meta.url)('typescript');
 
 // Execute the actual provider with controlled React hooks and device storage.
 // This exercises the companion feature boundary without network or browser claims.
-function provider(enabled,seed=model.initialState()){
- const slots=[],effects=[],storage=new Map();let cursor=0,dirty=false,output;
+function provider(enabled,seed=model.initialState(),local=null){
+ const slots=[],effects=[],storage=new Map(local?[['test-account',JSON.stringify(local)]]:[]);let cursor=0,dirty=false,output;
  const same=(a,b)=>a&&b&&a.length===b.length&&a.every((x,i)=>x===b[i]);
  const hooks={createContext:()=>({Provider:'Provider'}),useContext:()=>null,
   useRef(value){const i=cursor++;return slots[i]??={current:value};},
@@ -49,4 +49,14 @@ test('enabled provider initializes without historical rewards and records a save
  assert.equal(h.value.state.sessions.length,2);assert.equal(h.value.state.companion.studyDays.length,1);
  const saved=JSON.parse(h.storage.get('test-account'));assert.equal(saved.companion.memories.filter(x=>x.id==='light').length,1);
  assert.equal(saved.sessions.length,2);assert.equal(s.sessions.length,1);assert.equal(s.companion,undefined);
+});
+
+test('real account provider restores the device focus draft over its cloud snapshot without replacing account records',()=>{
+ const local=model.initialState();engine.startFocus(local,undefined,1000);local.activeFocus.lastSeenAt=61000;local.activeFocus.notes='Continuar daqui';
+ const seed=structuredClone(local);seed.activeFocus=null;seed.profile.name='Nome da conta';
+ const h=provider(false,seed,local),saved=JSON.parse(h.storage.get('test-account'));
+ assert.equal(h.value.ready,true);assert.equal(h.value.state.profile.name,'Nome da conta');
+ assert.equal(saved.activeFocus.notes,'Continuar daqui');assert.equal(saved.activeFocus.startedAt,null);
+ assert.equal(saved.activeFocus.accumulatedMs,60000);assert.equal(saved.activeFocus.recovered,true);
+ assert.equal(saved.sessions.length,0);assert.equal(model.stats(saved).gold,0);assert.equal(seed.activeFocus,null);
 });

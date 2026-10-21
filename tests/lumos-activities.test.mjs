@@ -12,6 +12,7 @@ import {refugeSceneLayout} from '../lib/system/refuge-scene.ts';
 import * as model from '../lib/system/model.ts';
 import * as companion from '../lib/system/companion.ts';
 import * as personality from '../lib/system/companion-personality.ts';
+import * as intentions from '../lib/system/refuge-companion-intentions.ts';
 import * as refuge from '../lib/system/refuge.ts';
 import * as engine from '../lib/system/engine.ts';
 import {growTestGarden} from './helpers/companion-state.mjs';
@@ -96,9 +97,9 @@ test('real refuge buttons select unified actions and journeys without changing s
  const destinations=actions.refugeActivityDestinations({left:0,top:0,width:1000,height:800},{left:370,top:500,width:260,height:260},{left:750,top:520,width:120,height:120},'bloom');
  const environment=Object.assign(()=>null,{displayName:'RefugeEnvironment'}),actor=Object.assign(()=>null,{displayName:'LumosRefugeActor'}),cavePanel=()=>null,gardenPanel=()=>null;
  let presence={ref:{current:null},visible:true,quiet:false,greeting:false,habit:null,habitSerial:0},presenceProps;
- const sheet=()=>null;
+ const sheet=()=>null,menu=Object.fromEntries(['DropdownMenu','DropdownMenuTrigger','DropdownMenuContent','DropdownMenuLabel','DropdownMenuItem'].map(name=>[name,()=>null]));
  const modules={'@/lib/system/store':{useSystem:()=>({state,ready:true,storageKey:'test',visitor:false,companionEnabled:true,update(){throw Error('Free gestures must never write account records');}})},'@/lib/system/model':model,'@/lib/system/companion':companion,'@/lib/system/companion-personality':personality,'@/lib/system/refuge':refuge,'@/lib/system/lumos-activities':actions,
-  './refuge-environment':{RefugeEnvironment:environment},'./lumos-refuge-actor':{LumosRefugeActor:actor},
+  './refuge-environment':{RefugeEnvironment:environment},'./lumos-refuge-actor':{LumosRefugeActor:actor},'@/components/ui/dropdown-menu':menu,'@/lib/system/refuge-companion-intentions':intentions,
   './refuge-cave':{RefugeCavePanel:cavePanel},'./refuge-garden':{RefugeGardenPanel:gardenPanel},'@/components/ui/sheet':{Sheet:sheet},
   './use-refuge-study-ritual':{useRefugeStudyRitual:()=>({kind:null,quiet:false})},
   './use-companion-thought':{useCompanionThought:()=>null},
@@ -109,7 +110,19 @@ test('real refuge buttons select unified actions and journeys without changing s
  vm.runInNewContext(source,{exports,require:id=>id==='react'?hooks:id==='react/jsx-runtime'?{jsx,jsxs:jsx}:modules[id]??{},setTimeout:()=>1,clearTimeout(){}});
  const text=n=>Array.isArray(n)?n.map(text).join(''):typeof n==='string'?n:n&&typeof n==='object'?text(n.props?.children):'';
  const render=focusContent=>{for(let n=0;n<20;n++){cursor=0;dirty=false;const tree=exports.CompanionRefuge({start(){},navigate(){},focusContent});while(effects.length)effects.shift()();if(!dirty)return tree;}throw Error('Refuge did not settle');};
- const actorIn=tree=>nodes(tree).find(n=>n.type===actor),buttonIn=(tree,label)=>nodes(tree).find(n=>n.type==='button'&&text(n)===label);
+ const actorIn=tree=>nodes(tree).find(n=>n.type===actor),buttonIn=(tree,label)=>{
+  const button=nodes(tree).find(n=>n.type==='button'&&text(n)===label);if(button)return button;
+  const item=nodes(tree).find(n=>n.type===menu.DropdownMenuItem&&text(n).startsWith(label));
+  return item?{props:{onClick(){nodes(render()).find(n=>n.type===menu.DropdownMenu).props.onOpenChange(true);const open=render();nodes(open).find(n=>n.type===menu.DropdownMenuItem&&text(n).startsWith(label)).props.onSelect();const closed=render();nodes(closed).find(n=>n.type===menu.DropdownMenuContent).props.onCloseAutoFocus({preventDefault(){}});}}}:undefined;
+ };
+ // Both the character and the discreet footer open the same keyboard menu.
+ let restoredFocus=false;actorIn(render()).props.onInteract({isConnected:true,focus(){restoredFocus=true;}});
+ let openedMenu=render();assert.equal(actorIn(openedMenu).props.visible,false);assert.equal(presenceProps.paused,true);
+ nodes(openedMenu).find(n=>n.type===menu.DropdownMenu).props.onOpenChange(false);
+ nodes(render()).find(n=>n.type===menu.DropdownMenuContent).props.onCloseAutoFocus({preventDefault(){}});assert.equal(restoredFocus,true);
+ let actionFocus=false;nodes(render()).find(n=>n.type==='button'&&n.props.className?.includes('refuge-interaction-trigger')).props.ref.current={isConnected:true,focus(){actionFocus=true;}};
+ buttonIn(render(),'Chamar').props.onClick();assert.equal(actionFocus,true,'Selecting an action restores focus to its trigger');let called=actorIn(render());assert.equal(called.props.scene,'call');assert.equal(called.props.activity,'sit');assert.equal(called.props.stayAfterVisit,true);
+ called.props.onComplete();assert.equal(actorIn(render()).props.restingScene,'visitor');assert.deepEqual(state,before);
  // The idle observation must start a physical visit, not only a thought bubble.
  buttonIn(render(),'Observar').props.onClick();let observed=actorIn(render());assert.equal(observed.props.activity,'drink');assert.equal(observed.props.scene,'water');observed.props.onComplete();assert.equal(actorIn(render()).props.activity,null);
  // A drawer pauses a walk with its identity intact; closing can resume that walk.
@@ -132,7 +145,7 @@ test('real refuge buttons select unified actions and journeys without changing s
   const repeated=nodes(render()).find(n=>n.type===actor);assert.notEqual(repeated.props.serial,firstSerial);
   assert.equal(repeated.key,art.key,'The keyboard target is not remounted');
   assert.deepEqual(state,before);
-  const watch=nodes(render()).find(n=>n.type==='button'&&text(n)==='Observar');watch.props.onClick();const observed=nodes(render()).find(n=>n.type===actor);assert.equal(observed.props.serial,repeated.props.serial);assert.equal(observed.props.activity,activity,'Observation never replaces a running action');
+  const watch=buttonIn(render(),'Observar');watch.props.onClick();const observed=nodes(render()).find(n=>n.type===actor);assert.equal(observed.props.serial,repeated.props.serial);assert.equal(observed.props.activity,activity,'Observation never replaces a running action');
  }
  engine.startFocus(state,companion.companionStudy(state));const studying=structuredClone(state),focusContent={type:'div',props:{'data-inline-focus':true}};
  const focused=nodes(render(focusContent));assert.equal(focused.filter(n=>n.type===actor).length,1);assert.equal(focused.find(n=>n.type===actor).props.focused,true);assert.equal(focused.find(n=>n.type===environment).props.studying,true);

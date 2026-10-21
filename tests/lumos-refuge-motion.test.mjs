@@ -9,6 +9,7 @@ import * as journey from '../lib/system/lumos-journey.ts';
 import * as layout from '../lib/system/refuge-scene.ts';
 import * as thoughts from '../lib/system/lumos-thought.ts';
 import * as ritual from '../lib/system/refuge-study-ritual.ts';
+import * as intentions from '../lib/system/refuge-companion-intentions.ts';
 import {sprite,expand,nodes} from './helpers/companion-sprite.mjs';
 const ts=createRequire(import.meta.url)('typescript');
 
@@ -20,7 +21,7 @@ function actorClock(width=390,height=844){
  hooks.useEffect=hooks.useLayoutEffect=(fn,deps)=>{const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>v!==old.deps[j])){slots[i]={deps};effects.push(()=>{old?.cleanup?.();slots[i].cleanup=fn();});}};
  const landscape={getBoundingClientRect:()=>({width,height}),querySelector:()=>null,addEventListener(){},removeEventListener(){}};
  const env={ResizeObserver:class{observe(){}disconnect(){}},window:{addEventListener(){},removeEventListener(){}},requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id)};
- const modules={'@/lib/system/lumos-activities':activities,'@/lib/system/lumos-sequences':sequences,'@/lib/system/lumos-journey':journey,'@/lib/system/refuge-scene':layout,'@/lib/system/lumos-thought':thoughts,'@/lib/system/refuge-study-ritual':ritual,'./use-refuge-images':{useRefugeImages:()=>({ready,failed:false})}};
+ const modules={'@/lib/system/lumos-activities':activities,'@/lib/system/lumos-sequences':sequences,'@/lib/system/lumos-journey':journey,'@/lib/system/refuge-scene':layout,'@/lib/system/lumos-thought':thoughts,'@/lib/system/refuge-study-ritual':ritual,'@/lib/system/refuge-companion-intentions':intentions,'./use-refuge-images':{useRefugeImages:()=>({ready,failed:false})}};
  const load=file=>{const exports={};vm.runInNewContext(ts.transpileModule(readFileSync('components/system/'+file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:id=>id==='react'?hooks:id==='react/jsx-runtime'?{jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})}:modules[id]??{},...env});return exports;};
  modules['./use-lumos-journey']=load('use-lumos-journey.ts');modules['./use-lumos-ritual-pose']=load('use-lumos-ritual-pose.ts');const component=load('lumos-refuge-actor.tsx');
  let props={Sprite:()=>null,root:{current:{querySelector:()=>landscape}},origin:{current:{}},stage:'bloom',spot:'home',place:'home',activity:'drink',scene:'water',serial:'auto-1',duration:14000,visible:true,quiet:false,focused:false,pose:'idle',ritual:{kind:null,frame:0,phase:'rest'},onPet(){},onComplete(){}};
@@ -50,6 +51,26 @@ test('study from rest waits for decoding, visibly settles, and pauses only when 
 
 test('reduced motion still displays a fully lying companion during study without an animation loop',()=>{
  const h=actorClock();h.render({focused:true,pose:'sleeping',activity:null,scene:null,quiet:true});assert.equal(h.pending,0);assert.equal(h.spriteProps.activityAmount,1);assert.equal(h.drawing()['data-sequence'],'nap');assert.equal(h.drawing()['data-frame'],11);h.cleanup();
+});
+
+test('calling uses the native walk, settles near the visitor and holds the same seated pose until the next action',()=>{
+ for(const [width,height]of [[320,736],[390,844],[1440,900]]){
+  let completed=0;const h=actorClock(width,height);h.render({stayAfterVisit:true,activity:'sit',scene:'call',serial:'call',onComplete:()=>completed++});
+  h.advance(1200);assert.equal(h.spriteProps.walking,true);assert.equal(h.drawing()['data-sequence'],'walk');
+  h.advance(10000);assert.equal(completed,1);assert.equal(h.spriteProps.walking,false);assert.equal(h.drawing()['data-sequence'],'sit');assert.equal(h.drawing()['data-frame'],11);
+  const held=h.button.props.style.transform;
+  h.render({activity:null,scene:null,serial:'idle',restingScene:'visitor'});h.advance(3000);assert.equal(h.button.props.style.transform,held);assert.equal(h.drawing()['data-sequence'],'sit');assert.equal(h.spriteProps.activityAmount,1);assert.equal(h.pending,0);
+  h.render({focused:true,pose:'sleeping'});h.advance(30000);assert.equal(h.drawing()['data-sequence'],'nap');assert.equal(h.spriteProps.activityAmount,1);assert.equal(h.pending,0);h.cleanup();
+ }
+});
+
+test('after drinking she settles on nearby dry ground, pauses with menus, and keeps reduced motion static',()=>{
+ const h=actorClock();h.render({stayAfterVisit:true});h.advance(35000);assert.equal(h.drawing()['data-sequence'],'drink');
+ const atWater=h.button.props.style.transform;
+ h.render({activity:null,scene:null,serial:'idle',restingScene:'water'});h.advance(1000);h.render({visible:false});const paused=h.button.props.style.transform;
+ h.advance(5000);assert.equal(h.button.props.style.transform,paused);assert.equal(h.pending,0);
+ h.render({visible:true});h.advance(20000);assert.equal(h.drawing()['data-sequence'],'sit');assert.notEqual(h.button.props.style.transform,atWater);assert.equal(h.spriteProps.activityAmount,1);assert.equal(h.pending,0);h.cleanup();
+ const quiet=actorClock();quiet.render({stayAfterVisit:true,quiet:true,activity:'sit',scene:'call'});assert.equal(quiet.spriteProps.walking,false);assert.equal(quiet.drawing()['data-sequence'],'sit');assert.equal(quiet.pending,0);quiet.cleanup();
 });
 
 

@@ -56,7 +56,7 @@ test('habits are spaced and stop during petting, focus, hidden views and either 
 });
 
 test('physical cave habits finish their longer gestures and cancel when a manual reaction, focus or visibility interrupts',()=>{
- const h=scene();h.render({habits:[{motion:'listen',scene:'water',durationMs:10000,text:'Vou olhar a água.',object:null}]});h.intersect(true);h.advance(4200+35000);assert.equal(h.value.habit.scene,'water');
+ const h=scene();h.render({habits:[{motion:'listen',scene:'water',durationMs:10000,text:'Vou olhar a água.',object:null}]});h.intersect(true);h.advance(4200+35800);assert.equal(h.value.habit.scene,'water');
  h.advance(30000);assert.equal(h.value.habit.scene,'water','A physical action is not cut by its nominal timer');const id=h.value.habitSerial;h.value.finishHabit(id-1);assert.equal(h.value.habit.scene,'water');h.value.finishHabit(id);h.render();assert.equal(h.value.habit,null);
  h.advance(35000);assert.equal(h.value.habit,null);h.advance(210000);assert.equal(h.value.habit.scene,'water');h.render({interacting:true});assert.equal(h.value.habit,null);assert.equal(h.timers,0);
  h.render({interacting:false});h.advance(35000);assert.equal(h.value.habit,null);h.hide(true);assert.equal(h.value.habit,null);assert.equal(h.timers,0);h.hide(false);h.render({focused:true});assert.equal(h.timers,0);
@@ -64,9 +64,9 @@ test('physical cave habits finish their longer gestures and cancel when a manual
 });
 
 test('autonomous gestures stay silent after a greeting or a reply and speech has a cooldown',()=>{
- const h=scene();h.render({habits:[{motion:'rest',scene:'sit',durationMs:10000,text:'Vou ficar aqui.',object:null},{motion:'listen',scene:'water',durationMs:10000,text:'Vou tomar água.',object:null}]});h.intersect(true);h.advance(4200+35000);
+ const h=scene();h.render({habits:[{motion:'rest',scene:'sit',durationMs:10000,text:'Vou ficar aqui.',object:null},{motion:'listen',scene:'water',durationMs:10000,text:'Vou tomar água.',object:null},{motion:'spark',durationMs:10000,text:'Uma faísca.',object:null}]});h.intersect(true);h.advance(4200+35000);
  assert.equal(h.value.habitSpeaks,false);h.value.finishHabit();h.render();h.advance(35000);assert.equal(h.value.habitSpeaks,false);
- for(let i=0;i<20&&!h.value.habitSpeaks;i++){h.value.finishHabit();h.render();h.advance(35000);}assert.equal(h.value.habitSpeaks,true);
+ for(let i=0;i<20&&!h.value.habitSpeaks;i++){h.value.finishHabit();h.render();h.advance(35800);}assert.equal(h.value.habitSpeaks,true);
  h.render({interacting:true});assert.equal(h.value.habitSpeaks,false);h.render({interacting:false});h.advance(35000);assert.equal(h.value.habitSpeaks,false);h.cleanup();
 });
 
@@ -74,9 +74,18 @@ test('autonomous gestures stay silent after a greeting or a reply and speech has
 test('examining pauses new habits while retaining a running physical gesture until it resumes',()=>{
  const h=scene(),habit={motion:'listen',scene:'water',durationMs:14000,text:'Água.',object:null};
  h.render({habits:[habit],paused:true});h.intersect(true);h.advance(4200+70000);assert.equal(h.value.habit,null,'Opening a panel cannot start a hidden journey');
- h.render({paused:false});h.advance(35000);assert.equal(h.value.habit.scene,'water');const serial=h.value.habitSerial;
+ h.render({paused:false});h.advance(35800);assert.equal(h.value.habit.scene,'water');const serial=h.value.habitSerial;
  h.render({paused:true});h.advance(60000);assert.equal(h.value.habit.scene,'water');assert.equal(h.value.habitSerial,serial);
  h.render({paused:false,replySerial:1});assert.equal(h.value.habitSerial,serial);h.value.finishHabit(serial);h.render();assert.equal(h.value.habit,null);
- h.render({paused:true});h.advance(280000);assert.equal(h.value.habit,null);h.render({paused:false});h.advance(35000);assert.equal(h.value.habit.scene,'water','Autonomy is still available after an examination');
+ h.render({paused:true});h.advance(280000);assert.equal(h.value.habit,null);h.render({paused:false});h.advance(35800);assert.equal(h.value.habit.scene,'water','Autonomy is still available after an examination');
  h.render({focused:true});assert.equal(h.value.habit,null);assert.equal(h.timers,0);assert.deepEqual(h.cleanup(),{timers:0,events:0,media:0,disconnected:true});
+});
+
+test('an autonomous visit has a short preparation, waits behind a panel and cancels safely for focus',()=>{
+ const h=scene();h.render({habits:[{motion:'listen',scene:'water',durationMs:14000,text:'Água.',object:null}]});h.intersect(true);
+ h.advance(4200+35000);assert.equal(h.value.habit,null);assert.equal(h.value.intent.scene,'water');
+ h.render({paused:true});h.advance(5000);assert.equal(h.value.habit,null);assert.equal(h.value.intent.scene,'water');
+ h.render({paused:false});h.advance(400);assert.equal(h.value.intent,null);assert.equal(h.value.habit.scene,'water');const serial=h.value.habitSerial;
+ h.render({restingPlace:'water'});assert.equal(h.value.habitSerial,serial,'Changing temporary position does not restart the scheduler');
+ h.render({focused:true});assert.equal(h.value.habit,null);assert.equal(h.value.intent,null);assert.equal(h.timers,0);h.cleanup();
 });

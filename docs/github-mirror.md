@@ -45,3 +45,21 @@ Nenhuma mudança em estudos, regras de recompensa, engine, arte/marcha da Lumos,
 TypeScript (`npx tsc --noEmit`), build Vinext pelo helper oficial e `npm run build:vercel` passaram. A suíte `TZ=America/Sao_Paulo node --test tests/*.test.mjs` passou com **330 testes, zero falhas e zero ignorados**. `git diff --check` aprovado. Uma conferência direta do formatador validou sete casos: 1.0.0, 2.0.0, 2.1.0, 2.10.0, 2.0.1, 2.1.10 e 2.1.100.
 
 No Chrome remoto foi conferida a interface integrada do produto com estado vazio de teste local, sem conta conectada: desktop, quadros de 320 e 390 px, cartão de configurações, histórico com título/texto longo expandido, explicação das versões, teclado e menu móvel com acesso à versão e fechamento após navegar. As páginas auxiliares de verificação foram retiradas da fonte antes da entrega. Não houve teste em aparelho físico, login real, sincronização remota ou certificação da implantação Vercel.
+
+
+## Entrega complementar autorizada em 21/10/2026 — 2.0.1 e 2.1
+
+Base: `ea434008528184aac3dfc4d505edc88af5ede68e`, com os 390 arquivos conferidos por hash. Fonte: Sites 173, `b51049618ff5edbdc194f2cb14bc00f6cbab64ed`. O proprietário autorizou especificamente a transferência dos dois conjuntos que ainda faltavam.
+
+O produto recebe recuperação pausada do rascunho de foco no mesmo aparelho, exclusão conjunta de simulado e sessões vinculadas, recálculo das métricas e validação de gold. Recebe também aproximação ao chamar, descanso próximo, preparação dos hábitos, falas menos frequentes e controles reunidos em Interagir com restauração do foco de teclado. As notas 2.0.1 e 2.1 passam a integrar o histórico do GitHub; a versão corrente permanece 2.2.
+
+As alterações de CSS somam somente as regras revisadas dos controles. Arte, poses, motor principal de caminhada, dados de conta, vínculos/memórias, auth, schema, dependências e hospedagem são preservados. Não entram módulos, fixtures, rotas, controles nem imagens exclusivas do laboratório. Os testes sintéticos pertencem à suíte de desenvolvimento e não carregam registros de usuário no produto.
+
+
+### Validação da entrega complementar
+
+TypeScript (`npx tsc --noEmit`), build Vinext pelo helper oficial, `npm run build:vercel` e `git diff --check` passaram. A suíte final `TZ=America/Sao_Paulo node --test tests/*.test.mjs` passou com **346 testes, zero falhas, cancelamentos ou ignorados**. Antes dela, os 15 testes específicos de recuperação/exclusão/intenção também passaram.
+
+Conferência no Chrome remoto com aplicação real e estado sintético local, sem conta/sincronização: desktop e quadros de 320 e 390 px; controles e menu Interagir; abertura pela personagem; Escape com retorno de foco; Chamar com chegada e repouso sentado próximo; entrada em Estudar juntos e saída sem salvar somente a sessão de teste. O diálogo de exclusão vinculada exibiu nome longo e consequências em desktop, 390 e 320 px; as exclusões foram canceladas. A exclusão efetiva, recálculo e rejeição por saldo negativo são cobertos pelos testes de código, não por uma conta real.
+
+As duas páginas temporárias e o adaptador de UUID para a prévia HTTP foram removidos antes dos builds e da suíte final. O `model.ts` final coincide com a base. Não houve teste em aparelho físico, login/sincronização real, medição de FPS, avaliação subjetiva de uma nova marcha ou certificação de implantação Vercel.

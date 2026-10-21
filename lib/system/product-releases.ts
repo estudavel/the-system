@@ -1,0 +1,62 @@
+/** Product releases, independent from Sites publications and State.version. */
+export type ProductVersion = `${number}.${number}.${number}`;
+/** Keep all three parts in release records; omit only an exact zero patch in the UI. */
+export const formatProductVersion = (version:ProductVersion):string => version.replace(/\.0$/, '');
+export type ReleaseChanges = {new?:readonly string[];improved?:readonly string[];fixed?:readonly string[]};
+export type ProductRelease = {
+ version:ProductVersion;
+ title:string;
+ date?:string;
+ historical?:boolean;
+ summary:string;
+ changes:ReleaseChanges;
+};
+
+/** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
+export const productReleases = [
+ {
+  version:'2.2.0',title:'A evolução tem uma história',date:'2026-10-21',
+  summary:'Uma versão clara para acompanhar o que chega, o que melhora e o que foi corrigido.',
+  changes:{new:['Área Novidades da versão, com os principais marcos do Sistema, das primeiras sessões às Dungeons e à Lumos.','Versão acessível pelo menu, pelo rodapé do painel e pelas configurações.'],improved:['Versões compactas, como 2.2; o terceiro número aparece quando há correções, como 2.2.1.','O selo BETA da Lumos continua identificando o recurso em avaliação.']}
+ },
+ {
+  version:'2.0.0',title:'Lumos e seu refúgio',historical:true,
+  summary:'O início de uma nova fase, com uma companheira para a jornada de estudos.',
+  changes:{new:['Lumos, vínculo e memórias construídos a partir dos estudos registrados.','Refúgio com jardim, descobertas, presentes e iluminação ao longo do dia.','Estudar juntos, com a Lumos descansando durante o foco.']}
+ },
+ {
+  version:'1.5.0',title:'Uma visão da sua semana',date:'2026-09-30',historical:true,
+  summary:'Planejar a semana e entender melhor onde o esforço está sendo investido.',
+  changes:{new:['Metas semanais de tempo, questões e revisões, distribuídas entre os dias disponíveis.','Balanço com comparação entre semanas e tempo de estudo por disciplina.']}
+ },
+ {
+  version:'1.4.0',title:'Dungeons com começo, desafio e resultado',date:'2026-09-30',historical:true,
+  summary:'Os simulados ganham um fluxo de desafio, com preparação, cronômetro e análise.',
+  changes:{new:['Dungeon com cronômetro, pausa e registro de questões e acertos.','Análise do resultado, comparação com a meta e registro dos erros para revisar.'],improved:['Chave arrastável com mouse ou toque para abrir o portal, com alternativa por botão.']}
+ },
+ {
+  version:'1.3.0',title:'Uma chave para o próximo desafio',date:'2026-09-28',historical:true,
+  summary:'A missão diária passa a poder revelar uma chave de Dungeon conforme o progresso nos estudos.',
+  changes:{new:['Chaves de Dungeon como recompensa da missão diária quando os critérios de preparo são atingidos.','Desafios com rank e metas de tempo e questões, acompanhados de uma animação de abertura com a chave.']}
+ },
+ {
+  version:'1.2.0',title:'Missões que acompanham sua rotina',date:'2026-09-15',historical:true,
+  summary:'A missão diária ganha personalização para combinar com o seu planejamento.',
+  changes:{new:['Metas personalizáveis para as atividades da missão diária.','Escolha dos dias e do ritmo de estudo, com acompanhamento do que já foi realizado.']}
+ },
+ {
+  version:'1.1.0',title:'Foco, memória e um próximo passo',date:'2026-09-08',historical:true,
+  summary:'O Sistema passa a orientar o estudo e acompanhar as sessões de foco e revisão ativa.',
+  changes:{new:['Sessões de foco com pausa e contabilização do tempo estudado.','Recall com tentativa de lembrar e agendamento da próxima revisão conforme a avaliação.','Comando do Sistema com recomendações para escolher a próxima atividade.']}
+ },
+ {
+  version:'1.0.0',title:'Os primeiros passos do Sistema',historical:true,
+  summary:'A base para organizar os estudos e acompanhar a evolução.',
+  changes:{new:['Organização de matérias, questões e revisões.','Registro de simulados (Dungeons), ciclo de estudos e acompanhamento do progresso.']}
+ }
+] as const satisfies readonly ProductRelease[];
+
+export const currentProductRelease:ProductRelease = productReleases[0];
+export const productVersion:ProductVersion = currentProductRelease.version;
+export const productVersionLabel = formatProductVersion(productVersion);
+export const productTitle = `The System — ${productVersionLabel}`;

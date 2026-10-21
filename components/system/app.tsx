@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import {useEffect,useState,useRef,type ReactNode} from 'react';
 import {X,Hexagon,LayoutDashboard,Crosshair,Columns3,Repeat2,Swords,Workflow,BookOpen,Target,Layers,Compass,Orbit,CalendarDays,ClipboardCheck,BarChart3,NotebookPen,ListChecks,Crown,Gift,Settings as SettingsIcon,Trophy,ShieldAlert,Flame,Coins,Heart,Zap,Scan,CheckCheck,Plus,Play,Pause,RotateCcw,Timer,PanelLeftClose,Landmark,Radio,Radar,Menu,PawPrint} from 'lucide-react';
-import {SidebarProvider,Sidebar,SidebarHeader,SidebarContent,SidebarMenu,SidebarMenuItem,SidebarMenuButton,SidebarTrigger,useSidebar} from '@/components/ui/sidebar';
+import {SidebarProvider,Sidebar,SidebarHeader,SidebarFooter,SidebarContent,SidebarMenu,SidebarMenuItem,SidebarMenuButton,SidebarTrigger,useSidebar} from '@/components/ui/sidebar';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from '@/components/ui/alert-dialog';
 import {Skeleton} from '@/components/ui/skeleton';
@@ -28,6 +28,7 @@ import {NotificationCenter} from './notification-center';
 import {DungeonAnalysisDialog} from './dungeon-analysis';
 import {DungeonKeyReceived} from './dungeon-key-received';
 import {entrySections} from './entry-sections';
+import {ProductVersionLink} from './product-updates';
 import {preloadRefugeBackdrop,useRefugePreload} from './use-refuge-preload';
 const CompanionRefuge=dynamic(()=>import('./companion').then(m=>m.CompanionRefuge),{loading:SectionLoading});
 const PenaltyZone=dynamic(()=>import('./penalty-zone').then(m=>m.PenaltyZone),{loading:SectionLoading});
@@ -50,6 +51,7 @@ const ErrorForm=dynamic(()=>import('./records').then(m=>m.ErrorForm),{loading:Se
 const Pillars=dynamic(()=>import('./records').then(m=>m.Pillars),{loading:SectionLoading});
 const Shop=dynamic(()=>import('./rewards-settings').then(m=>m.Shop),{loading:SectionLoading});
 const ShopPage=dynamic(()=>import('./rewards-settings').then(m=>m.ShopPage),{loading:SectionLoading});
+const ProductUpdates=dynamic(()=>import('./product-updates').then(m=>m.ProductUpdates),{loading:SectionLoading});
 const Settings=dynamic(()=>import('./rewards-settings').then(m=>m.Settings),{loading:SectionLoading});
 const RewardForm=dynamic(()=>import('./rewards-settings').then(m=>m.RewardForm),{loading:SectionLoading});
 const Contests=dynamic(()=>import('./contests').then(m=>m.Contests),{loading:SectionLoading});
@@ -72,7 +74,7 @@ const sectionTabs:Record<string,{id:string;label:string}[]>={
  metrics:[{id:'metrics',label:'Métricas'},{id:'weekly',label:'Balanço semanal'},{id:'rank',label:'Rank'}],
  pillars:[{id:'pillars',label:'Quatro pilares'},{id:'philosophy',label:'Vida e filosofia'}],
  guide:[{id:'guide',label:'Como funciona'},{id:'getting-started',label:'Primeiros passos'},{id:'glossary',label:'Glossário'}],
- settings:[{id:'settings',label:'Preferências'},{id:'privacy',label:'Privacidade e segurança'}]
+ settings:[{id:'settings',label:'Preferências'},{id:'updates',label:'Novidades'},{id:'privacy',label:'Privacidade e segurança'}]
 };
 const sectionFor=(id:string)=>Object.entries(sectionTabs).find(([,tabs])=>tabs.some(tab=>tab.id===id))?.[0]??id;
 const ids=[...navigation.flatMap(g=>g.items.map(i=>i.id)),...Object.values(sectionTabs).flatMap(tabs=>tabs.map(tab=>tab.id)),'account'];
@@ -83,7 +85,7 @@ function SideNav({view,navigate}:{view:string;navigate:(v:string)=>void}){
  const {state,companionEnabled}=useSystem();const {setOpenMobile}=useSidebar();const t=stats(state),penalty=penaltyActive(state);
  return <Sidebar className="system-sidebar"><SidebarHeader className="brand-area"><button onClick={()=>navigate('hub')} className="brand" aria-label="The System, painel do caçador"><div className="brand-symbol"><Hexagon size={31} strokeWidth={1.4}/><Zap size={13}/></div><span>the system<span className="brand-version">PERSONAL EVOLUTION OS</span></span></button><button className="mobile-sidebar-close icon-button" aria-label="Fechar menu" onClick={()=>setOpenMobile(false)}><PanelLeftClose size={20}/></button></SidebarHeader>
  <SidebarContent className="sidebar-scroll"><div className="player-section"><div className="player-profile"><HunterEmblem/><div><strong>{state.profile.name}</strong><span className="small muted">the system</span></div><span className="rank-badge">{t.rank}</span></div><button className={`hp-shortcut ${penalty?'active':''}`} onClick={()=>navigate('penalty')} aria-label={`HP ${state.profile.hp} de 100. ${penalty?'Entrar na Zona de Penalidade':'Conhecer a Zona de Penalidade'}`}><span><Heart size={16}/>HP <strong>{state.profile.hp}/100</strong></span><span>{penalty?'Zona ativa':'Ver Zona'}<ShieldAlert size={14}/></span></button><Bar value={state.profile.hp} label="HP e limite da Zona de Penalidade" className="sidebar-hp-meter"/></div>
- <nav aria-label="Navegação principal">{navigation.map(group=><div className="nav-group" key={group.label}><p className="nav-label">{group.label}</p><SidebarMenu>{group.items.filter(item=>companionEnabled||item.id!=='companion').map(item=><SidebarMenuItem key={item.id}><SidebarMenuButton isActive={sectionFor(view)===item.id} onClick={()=>navigate(item.id)} aria-current={sectionFor(view)===item.id?'page':undefined} className="nav-button"><item.icon size={17}/><span><Term text={item.label}/></span>{sectionFor(view)===item.id&&<span className="nav-active-mark"/>}</SidebarMenuButton></SidebarMenuItem>)}</SidebarMenu></div>)}</nav></SidebarContent></Sidebar>;
+ <nav aria-label="Navegação principal">{navigation.map(group=><div className="nav-group" key={group.label}><p className="nav-label">{group.label}</p><SidebarMenu>{group.items.filter(item=>companionEnabled||item.id!=='companion').map(item=><SidebarMenuItem key={item.id}><SidebarMenuButton isActive={sectionFor(view)===item.id} onClick={()=>navigate(item.id)} aria-current={sectionFor(view)===item.id?'page':undefined} className="nav-button"><item.icon size={17}/><span><Term text={item.label}/></span>{sectionFor(view)===item.id&&<span className="nav-active-mark"/>}</SidebarMenuButton></SidebarMenuItem>)}</SidebarMenu></div>)}</nav></SidebarContent><SidebarFooter className="product-version-footer"><ProductVersionLink onOpen={()=>navigate('updates')}/></SidebarFooter></Sidebar>;
 }
 function MobileNav({view,navigate}:{view:string;navigate:(v:string)=>void}){
  const {setOpenMobile}=useSidebar();const quick=[{id:'hub',label:'Painel',icon:LayoutDashboard},{id:'agent',label:'Comando',icon:Radio},{id:'today',label:'Missão',icon:Crosshair},{id:'reviews',label:'Revisões',icon:Layers}];
@@ -105,6 +107,7 @@ const sessionResult=<SessionSavedDialog embedded={immersiveRefuge} receipt={rece
 const q=daily(state);let content:ReactNode;const kindMap:Record<string,Entry['kind']>={today:'task',routines:'routine',knowledge:'knowledge',philosophy:'philosophy',plans:'plan',weekly:'weekly',rank:'checklist'};
 if(view==='hub')content=<Dashboard navigate={navigate} newSubject={()=>editSubject()} study={()=>visitor?requestAccess():setModal({type:'study'})} shop={()=>setShop(true)} start={begin}/>;
 else if(view==='companion'&&companionEnabled)content=<CompanionRefuge start={beginInRefuge} navigate={navigate} focusContent={focus&&state.activeFocus?<PortalFocus inRefuge open={focus} setOpen={setFocus} onSaved={setReceipt}/>:undefined} savedContent={receipt?sessionResult:undefined}/>;
+else if(view==='updates')content=<ProductUpdates/>;
 else if(view==='plans')content=<CalendarPage edit={editEntry} remove={removeEntry} start={begin}/>;
 else if(view==='weekly')content=<WeeklyReport><Entries kind="weekly" edit={editEntry} remove={removeEntry} embedded/></WeeklyReport>;
 else if(kindMap[view])content=<>{view==='today'&&<DailyMission/>}<Entries key={kindMap[view]} kind={kindMap[view]} edit={editEntry} remove={removeEntry}/>{view==='knowledge'&&<section className="panel knowledge-runes"><CardTitleLocal/><p className="muted">Transforme um conceito em pergunta e pratique a recuperação ativa.</p><button className="btn secondary" onClick={()=>editReview('flashcard')}><Plus size={16}/>Criar flashcard</button></section>}</>;
@@ -126,7 +129,7 @@ else if(view==='getting-started')content=<FirstSteps/>;
 else if(view==='glossary')content=<Glossary/>;
 else if(view==='account')content=visitor?<VisitorAccount/>:<AccountPage/>;
 else if(view==='shop')content=<ShopPage open={()=>setShop(true)} edit={editReward} confirm={confirm}/>;
-else content=visitor?<VisitorAccount/>:<Settings confirm={confirm}/>;
+else content=visitor?<VisitorAccount/>:<Settings confirm={confirm} onOpenVersions={()=>navigate('updates')}/>;
 const tabs=sectionTabs[sectionFor(view)];
 if(tabs)content=<><nav className="section-tabs" aria-label={`Seções de ${navigation.flatMap(group=>group.items).find(item=>item.id===sectionFor(view))?.label??'esta área'}`}><div>{tabs.map(tab=><button type="button" key={tab.id} className={view===tab.id?'active':''} aria-current={view===tab.id?'page':undefined} onClick={()=>navigate(tab.id)}>{tab.label}</button>)}</div></nav>{content}</>;
 let modalTitle='',modalDescription='',modalBody:ReactNode=null;

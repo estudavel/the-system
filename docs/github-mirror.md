@@ -11,7 +11,7 @@ Preservar mudanças realizadas diretamente no GitHub e nunca forçar a atualiza�
 
 Enviar apenas código versionado, sem credenciais administrativas, arquivos de ambiente, dependências instaladas ou dados privados de estudo. URLs e chaves publicáveis de cliente não substituem autenticação e RLS.
 
-## Versão enviada
+## Referência histórica — entrega de 13/10/2026
 
 Produto **2026.10.13**, origem laboratório Sites **v145**, commit `2cd3b14d8d8b9df6441b5744f229d99f28aaa683`. Base preservada: GitHub `main` em `d4a2de233f41c11908f3685c2cde24169140a78a`, com a entrega da v139. O proprietário pediu esta atualização explicitamente em 13/10/2026. A atualização usa a árvore atual como base e avanço normal da branch, sem forçar ou substituir seu histórico.
 
@@ -21,7 +21,7 @@ Preserva os recursos já entregues: apresentação “Conheça a Lumos”, selos
 
 Detalhes e pendências herdadas estão em `docs/product-version.md`. Documentos históricos de arte e planejamento não comprovam a implementação de propostas.
 
-## Validação desta transferência
+## Validação histórica da transferência de 13/10/2026
 
 Os **374 arquivos da base** foram conferidos por hash contra a árvore da main atual antes da integração. TypeScript (`tsc --noEmit`), build Vinext novo e `node --test tests/*.test.mjs` aprovados: **330 testes, zero falhas e zero ignorados**. `npm run build:vercel` também passou, com compilação e geração das rotas de produção do Next. `git diff --check` aprovado.
 
@@ -30,3 +30,18 @@ Os testes incluem persistência/RLS local com PGlite, HTTP, preservação de com
 A infraestrutura de controle de navegador exigida pelo ambiente Sites não está disponível. Layout em navegador/aparelho, áudio percebido, login real e implantação Vercel não foram certificados nesta sessão; builds e testes locais não comprovam esses fluxos. Dependências, SQL, permissões, configuração de produto e documentos de estudos mantêm os contratos existentes.
 
 GitHub guarda código e histórico. Os estudos da versão com login são sincronizados pelo Supabase; os backups JSON continuam disponíveis em Minha conta. A integração não sincroniza alterações do GitHub de volta ao Sites automaticamente.
+
+
+## Entrega autorizada em 21/10/2026 — versão 2.2
+
+Integração restrita ao sistema de versões e novidades publicado e revisado no laboratório, fonte `9c4e920dcb2df72232282d52a93c84b774f10cee`, sobre a main `c503b8a424df6cdf4fcf5632c2f799138cf2bb6a`. Os 387 arquivos da base foram materializados e conferidos por hash contra a árvore atual do GitHub antes da edição.
+
+A página, o cartão de configurações, os acessos no menu/rodapé e o título usam uma fonte de versão comum e omitem o zero final na interface. As notas do GitHub incluem apenas funcionalidades presentes na base; 2.0.1 e 2.1 continuam restritas ao histórico do laboratório nesta entrega. Foi registrada a obrigação de atualizar o histórico em toda próxima entrega, preservando a autorização específica para envios externos.
+
+Nenhuma mudança em estudos, regras de recompensa, engine, arte/marcha da Lumos, conta, SQL, dependências, configuração de hospedagem ou rotas de demonstração. O envio de código ao GitHub não comprova implantação concluída na Vercel.
+
+### Verificação desta entrega
+
+TypeScript (`npx tsc --noEmit`), build Vinext pelo helper oficial e `npm run build:vercel` passaram. A suíte `TZ=America/Sao_Paulo node --test tests/*.test.mjs` passou com **330 testes, zero falhas e zero ignorados**. `git diff --check` aprovado. Uma conferência direta do formatador validou sete casos: 1.0.0, 2.0.0, 2.1.0, 2.10.0, 2.0.1, 2.1.10 e 2.1.100.
+
+No Chrome remoto foi conferida a interface integrada do produto com estado vazio de teste local, sem conta conectada: desktop, quadros de 320 e 390 px, cartão de configurações, histórico com título/texto longo expandido, explicação das versões, teclado e menu móvel com acesso à versão e fechamento após navegar. As páginas auxiliares de verificação foram retiradas da fonte antes da entrega. Não houve teste em aparelho físico, login real, sincronização remota ou certificação da implantação Vercel.

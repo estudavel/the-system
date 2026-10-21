@@ -1,3 +1,15 @@
+# The System — 2.2
+
+## Entrega de versões e novidades — 21/10/2026
+
+Origem revisada: Sites `9c4e920dcb2df72232282d52a93c84b774f10cee`. Base GitHub preservada: `c503b8a424df6cdf4fcf5632c2f799138cf2bb6a`. Esta entrega transfere a página `#updates`, o histórico conciso, os acessos no menu/rodapé/configurações, o título e a exibição compacta das versões. O proprietário autorizou o envio nesta conversa.
+
+A versão interna é 2.2.0, exibida como 2.2. As notas deste ambiente excluem os marcos 2.0.1 e 2.1, cujas funcionalidades permanecem no laboratório. Não foram transferidos os comportamentos recentes da Lumos, as correções da v154, dados fictícios ou controles/rotas de demonstração. Estudos, vínculo, memórias, arte, caminhada, glass adaptativo, auth e schema permanecem na base do GitHub.
+
+Atualizar as notas de versão em toda próxima entrega de funcionalidade, melhoria ou correção passou a ser uma regra do AGENTS.md. Isso não concede autorização permanente para pushes externos. Regras em `docs/versioning.md`.
+
+## Histórico da base preservada
+
 # Versão do produto — 2026.10.13
 
 Origem revisada: laboratório Sites **v145**, commit `2cd3b14d8d8b9df6441b5744f229d99f28aaa683`. Base desta entrega: GitHub `main` em `d4a2de233f41c11908f3685c2cde24169140a78a`, que já incluía o produto derivado da v139. O proprietário autorizou esta atualização em 13/10/2026.

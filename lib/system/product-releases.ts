@@ -15,6 +15,11 @@ export type ProductRelease = {
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.2.1',title:'Sua conta mais organizada',date:'2026-11-02',
+  summary:'Perfil, segurança, backup e privacidade com uma organização mais equilibrada.',
+  changes:{improved:['Perfil e Segurança separados, com campos de senha exibidos somente ao abrir Alterar senha.','Cards com espaçamentos consistentes e colunas independentes no desktop; sequência única em telas pequenas.','Título do navegador simplificado para The System; o número continua em Novidades e nas configurações.'],fixed:['Espaço vazio entre os cards de conta causado pelo formulário de senha sempre aberto.']}
+ },
+ {
   version:'2.2.0',title:'A evolução tem uma história',date:'2026-10-21',
   summary:'Uma versão clara para acompanhar o que chega, o que melhora e o que foi corrigido.',
   changes:{new:['Área Novidades da versão, com os principais marcos do Sistema, das primeiras sessões às Dungeons e à Lumos.','Versão acessível pelo menu, pelo rodapé do painel e pelas configurações.'],improved:['Versões compactas, como 2.2; o terceiro número aparece quando há correções, como 2.2.1.','O selo BETA da Lumos continua identificando o recurso em avaliação.']}
@@ -69,4 +74,5 @@ export const productReleases = [
 export const currentProductRelease:ProductRelease = productReleases[0];
 export const productVersion:ProductVersion = currentProductRelease.version;
 export const productVersionLabel = formatProductVersion(productVersion);
-export const productTitle = `The System — ${productVersionLabel}`;
+// Production keeps a stable title; the numbered title belongs to the Sites laboratory.
+export const productTitle = 'The System';

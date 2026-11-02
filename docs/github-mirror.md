@@ -63,3 +63,15 @@ TypeScript (`npx tsc --noEmit`), build Vinext pelo helper oficial, `npm run buil
 Conferência no Chrome remoto com aplicação real e estado sintético local, sem conta/sincronização: desktop e quadros de 320 e 390 px; controles e menu Interagir; abertura pela personagem; Escape com retorno de foco; Chamar com chegada e repouso sentado próximo; entrada em Estudar juntos e saída sem salvar somente a sessão de teste. O diálogo de exclusão vinculada exibiu nome longo e consequências em desktop, 390 e 320 px; as exclusões foram canceladas. A exclusão efetiva, recálculo e rejeição por saldo negativo são cobertos pelos testes de código, não por uma conta real.
 
 As duas páginas temporárias e o adaptador de UUID para a prévia HTTP foram removidos antes dos builds e da suíte final. O `model.ts` final coincide com a base. Não houve teste em aparelho físico, login/sincronização real, medição de FPS, avaliação subjetiva de uma nova marcha ou certificação de implantação Vercel.
+
+
+## Entrega autorizada — 2.2.1 — 02/11/2026
+
+A main de partida é `9f86a978bbf5eb0f0e522d377966eb4e1529e6bf`, árvore `612bef11c3c73b11a1ba28e80ccc1fd75119847a`. Os 398 arquivos foram reconstituídos e conferidos pelo hash Git antes de aplicar a integração. A reorganização da conta vem da fonte Sites `a02e308b3641ddb96eb7c8e062f1b3f216ecdcb4` (publicação 174): Perfil separado de Segurança, senha sob demanda e espaçamentos consistentes.
+
+O produto passa a usar o título estável `The System`; somente o laboratório mantém o número na aba. O histórico do produto recebe 2.2.1 e a política fica registrada em AGENTS.md. Arquivos exclusivos do GitHub e os demais 392 arquivos de produto permanecem preservados. Dados e controles de laboratório não integram o diff.
+
+O layout foi conferido na prévia sintética do laboratório em desktop de 1280 px e quadros de 320/390 px, incluindo teclado, cancelamento, fonte ampliada e textos longos. Essa conferência não equivale a login, troca de senha, sincronização real ou teste em aparelho físico.
+
+
+Validação desta transferência: TypeScript sem emissão, build Vinext, build Next/Vercel (compilação e geração estática), teste de HTML do Worker (1 aprovado) e `git diff --check`. A resposta HTTP compilada retornou 200 e `<title>The System</title>`; o HTML estático gerado pelo Next também contém esse título exato. A página de conta e o bloco CSS transferidos são idênticos aos conferidos visualmente no laboratório. A suíte completa não foi repetida para esta alteração de interface/metadados. Não houve teste em conta real nem certificação de implantação da Vercel.

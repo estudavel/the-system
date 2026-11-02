@@ -42,3 +42,17 @@ Esta transferência preserva o código exclusivo do GitHub, os estudos, a autent
 
 
 Validação desta transferência: TypeScript sem emissão, build Vinext, build Next/Vercel (compilação e geração estática), teste de HTML do Worker (1 aprovado) e `git diff --check`. A resposta HTTP compilada retornou 200 e `<title>The System</title>`; o HTML estático gerado pelo Next também contém esse título exato. A página de conta e o bloco CSS transferidos são idênticos aos conferidos visualmente no laboratório. A suíte completa não foi repetida para esta alteração de interface/metadados. Não houve teste em conta real nem certificação de implantação da Vercel.
+
+
+## Revisão autorizada da 2.2.1 — senha no Perfil — 02/11/2026
+
+Base GitHub conferida: `432a410d0ec783fb4f0a37cbef57a53a4abebb80`, árvore `13ecb84a8fd8c090dd419f87163df6e187f54098`, idêntica ao checkout de integração antes desta revisão. Fonte publicada do laboratório: `0a5c450ab11500275c9a4a6997f59fe798fc2d4b`.
+
+O card Segurança e a expansão inline são substituídos por Trocar / Esqueci minha senha dentro de Perfil. O pop-up oferece troca autenticada e solicitação explícita de link para o e-mail da conta, usando o mesmo retorno `/?account=1` do login. Abrir não solicita envio; ações pendentes e recuperação já solicitada ficam protegidas contra duplicação. Fechar ou mudar de opção limpa os campos de senha. Perfil e Backup ficam lado a lado, com Privacidade e meus dados em toda a largura abaixo e coluna única no celular.
+
+A versão da mesma entrega em revisão continua 2.2.1 e as notas correntes descrevem a composição final. O título do produto permanece The System, sem número, e a regra em AGENTS.md é preservada. O diff transfere somente os arquivos de produto e seus testes/documentação; não inclui controles, rotas de QA, dados ou exportações de contexto do laboratório.
+
+A interface foi conferida antes desta transferência no laboratório, em Chrome remoto com estado sintético: desktop de 1280 px e quadros de 320/390 px, fonte ampliada, e-mail longo, validação de confirmação diferente, Escape e retorno de foco. Esses resultados não equivalem a login, recuperação por e-mail, alteração de senha ou sincronização reais.
+
+
+Validação desta revisão na base do GitHub: TypeScript sem emissão, builds Vinext e Next/Vercel, quatro testes do diálogo com Auth simulado, teste de HTML do Worker (1 aprovado) e `git diff --check`, todos aprovados. A resposta HTTP do Worker retornou 200; o HTML do Worker e o HTML estático do Next preservam o título exato The System. O componente, a página de conta, os testes e o bloco CSS transferidos são idênticos à fonte visualmente conferida no laboratório. A suíte completa não foi repetida. A entrega não certifica envio real de recuperação, troca de senha, login, sincronização ou implantação da Vercel.

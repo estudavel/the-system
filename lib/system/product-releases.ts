@@ -17,7 +17,7 @@ export const productReleases = [
  {
   version:'2.2.1',title:'Sua conta mais organizada',date:'2026-11-02',
   summary:'Perfil, segurança, backup e privacidade com uma organização mais equilibrada.',
-  changes:{improved:['Perfil e Segurança separados, com campos de senha exibidos somente ao abrir Alterar senha.','Cards com espaçamentos consistentes e colunas independentes no desktop; sequência única em telas pequenas.','Título do navegador simplificado para The System; o número continua em Novidades e nas configurações.'],fixed:['Espaço vazio entre os cards de conta causado pelo formulário de senha sempre aberto.']}
+  changes:{improved:['Troca e recuperação de senha em um pop-up acessível pelo card Perfil.','Perfil e Backup lado a lado, com Privacidade e meus dados em toda a largura e espaçamentos consistentes; coluna única no celular.','Título do navegador simplificado para The System; o número continua em Novidades e nas configurações.'],fixed:['Espaço vazio na organização dos cards da conta, com a senha exibida somente sob demanda.']}
  },
  {
   version:'2.2.0',title:'A evolução tem uma história',date:'2026-10-21',

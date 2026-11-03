@@ -15,6 +15,11 @@ export type ProductRelease = {
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.2.2',title:'Ajustes visuais da conta',date:'2026-11-02',
+  summary:'Perfil mais compacto e controles administrativos que acompanham a aparência escolhida.',
+  changes:{fixed:['Abas, contadores, filtros, campos e botões administrativos usam cores adaptativas do tema, com seleção e foco mais claros.'],improved:['Acabamento transparente nos controles administrativos, preservando o alto contraste e as cores dos alertas.','Abas administrativas em duas colunas nos celulares estreitos, evitando que títulos sejam cortados entre letras.','Salvar perfil e Redefinir senha lado a lado, com acesso ao pop-up pelo card Perfil.']}
+ },
+ {
   version:'2.2.1',title:'Sua conta mais organizada',date:'2026-11-02',
   summary:'Perfil, segurança, backup e privacidade com uma organização mais equilibrada.',
   changes:{improved:['Troca e recuperação de senha em um pop-up acessível pelo card Perfil.','Perfil e Backup lado a lado, com Privacidade e meus dados em toda a largura e espaçamentos consistentes; coluna única no celular.','Título do navegador simplificado para The System; o número continua em Novidades e nas configurações.'],fixed:['Espaço vazio na organização dos cards da conta, com a senha exibida somente sob demanda.']}

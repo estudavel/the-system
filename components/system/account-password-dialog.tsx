@@ -30,7 +30,7 @@ export function AccountPasswordDialog({email}:{email:string}){
   }finally{pending.current=false;setBusy(false);}
  };
  return <Dialog open={open} onOpenChange={changeOpen}>
-  <DialogTrigger asChild><button className="btn secondary account-password-trigger" type="button"><KeyRound size={17} aria-hidden="true"/>Trocar / Esqueci minha senha</button></DialogTrigger>
+  <DialogTrigger asChild><button className="btn secondary account-password-trigger" type="button"><KeyRound size={17} aria-hidden="true"/>Redefinir senha</button></DialogTrigger>
   <DialogContent className="system-modal account-password-modal" showCloseButton={false}>
    <DialogClose className="account-password-close" aria-label="Fechar" disabled={busy}><X size={18} aria-hidden="true"/></DialogClose>
    <DialogHeader><DialogTitle>Trocar ou recuperar senha</DialogTitle><DialogDescription>Atualize sua senha ou solicite um link de recuperação por e-mail.</DialogDescription></DialogHeader>

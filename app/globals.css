@@ -974,7 +974,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
 .account-grid .account-sync-card{padding:20px;gap:12px;min-width:0;overflow-wrap:anywhere}
 .account-grid .account-sync-card p{margin:0;line-height:1.6}
 .account-grid>.privacy-requests{grid-column:1/-1}
-.account-password-trigger{margin-top:auto}
+.account-profile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;margin-top:auto;min-width:0}
+.account-profile-actions>.btn{width:100%;min-width:0;margin:0;min-height:44px;padding:10px 8px;gap:6px;white-space:normal;height:auto;line-height:1.4}
 .account-password-modal{width:calc(100vw - 32px);max-width:520px;max-height:min(90svh,calc(100dvh - 32px));padding:24px;gap:20px}
 .account-password-close{position:absolute;top:12px;right:12px}
 .account-password-tabs{min-width:0;gap:20px}
@@ -1089,6 +1090,45 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
  .account-admin .access-tabs [data-slot="tabs-trigger"]{padding:10px 6px;line-height:1.35}
  .account-admin .access-filters{gap:14px}
  .account-admin .account-import-preview{padding:14px;gap:12px}
+}
+
+/* Administrative controls use the selected accent, including interactive states. */
+.account-admin,.access-modal{
+ --admin-control-bg:color-mix(in srgb,var(--surface-base) 48%,transparent);
+ --admin-control-border:color-mix(in srgb,var(--primary) 32%,var(--border));
+ --admin-hover-bg:color-mix(in srgb,var(--primary) 10%,transparent);
+ --admin-selected-bg:color-mix(in srgb,var(--primary) 16%,transparent);
+ --admin-selected-border:color-mix(in srgb,var(--primary) 60%,transparent);
+ --admin-focus:var(--primary);
+ --admin-accent:var(--primary);
+}
+.account-admin .access-tabs{background:color-mix(in srgb,var(--surface-deep) 35%,transparent);border:1px solid var(--admin-control-border)}
+.account-admin .access-tabs [data-slot=tabs-trigger]{background:transparent;border:1px solid transparent;color:var(--muted-foreground);box-shadow:none}
+.account-admin .access-tabs [data-slot=tabs-trigger]:hover:not([data-state=active]){background:var(--admin-hover-bg);color:var(--foreground)}
+.account-admin .access-tabs [data-slot=tabs-trigger][data-state=active]{background:var(--admin-selected-bg);border-color:var(--admin-selected-border);color:var(--foreground);box-shadow:inset 0 -2px 0 var(--admin-selected-border)}
+.account-admin .access-tab-count{color:var(--muted-foreground);opacity:1}
+.account-admin .access-tabs [data-state=active] .access-tab-count{color:var(--admin-accent)}
+.account-admin :is(input:not([type=date]):not([type=checkbox]),textarea,.picker,.access-date-control),.access-modal :is(input:not([type=checkbox]),textarea,.picker){background:var(--admin-control-bg);border-color:var(--admin-control-border);color:var(--foreground);box-shadow:none}
+.account-admin :is(.picker,.access-date-control):hover,.access-modal .picker:hover{border-color:var(--admin-selected-border)}
+.account-admin .access-date-control input[type=date]{background:transparent;color:var(--foreground)}
+.account-admin .btn.secondary,.access-modal .btn.secondary{background:var(--admin-control-bg);border-color:var(--admin-control-border);color:var(--foreground)}
+.account-admin .btn.secondary:hover:not(:disabled),.access-modal .btn.secondary:hover:not(:disabled){background:var(--admin-hover-bg);border-color:var(--admin-selected-border)}
+.account-admin .btn.ghost:hover:not(:disabled),.account-admin .icon-button:hover:not(:disabled){background:var(--admin-hover-bg);color:var(--admin-accent)}
+.account-admin .access-view-controls .is-active{background:var(--admin-selected-bg);border-color:var(--admin-selected-border);color:var(--foreground)}
+.account-admin .access-view-controls .is-active:hover:not(:disabled){background:var(--admin-selected-bg);border-color:var(--admin-selected-border)}
+.account-admin :is(.access-refresh,.access-new-invite,.access-filters .field>span)>svg{color:var(--admin-accent)}
+.account-admin :is(button,input,textarea):focus-visible,.access-modal :is(button,input,textarea):focus-visible{outline:2px solid var(--admin-focus);outline-offset:3px;--tw-ring-color:var(--admin-focus)}
+.account-admin .access-date-control:focus-within{outline-color:var(--admin-focus);border-color:var(--admin-selected-border)}
+.account-admin .access-date-control input[type=date]:focus-visible{outline:none}
+.access-modal [data-slot=alert-dialog-cancel]{background:var(--admin-control-bg);border-color:var(--admin-control-border);color:var(--foreground)}
+.access-modal [data-slot=alert-dialog-cancel]:hover{background:var(--admin-hover-bg);border-color:var(--admin-selected-border)}
+[data-contrast=true] .account-admin,[data-contrast=true] .access-modal{--admin-control-bg:var(--surface-deep);--admin-control-border:var(--foreground);--admin-selected-bg:var(--surface-raised);--admin-selected-border:var(--foreground);--admin-focus:var(--foreground);--admin-accent:var(--foreground)}
+
+@media(max-width:420px){
+ .account-admin .access-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .account-admin .access-tabs [data-slot=tabs-trigger],.account-admin .access-tabs [data-slot=tabs-trigger]:nth-child(n+4){grid-column:auto;gap:6px;padding:10px 4px}
+ .account-admin .access-tabs [data-slot=tabs-trigger]:last-child{grid-column:1/-1}
+ .account-admin .access-tabs [data-slot=tabs-trigger]>span:first-child{min-width:0;overflow-wrap:normal;word-break:normal}
 }
 
 /* First study guidance: intrinsic-safe columns and restrained visuals. */

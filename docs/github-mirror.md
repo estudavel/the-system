@@ -89,3 +89,19 @@ A interface foi conferida antes desta transferência no laboratório, em Chrome 
 
 
 Validação desta revisão na base do GitHub: TypeScript sem emissão, builds Vinext e Next/Vercel, quatro testes do diálogo com Auth simulado, teste de HTML do Worker (1 aprovado) e `git diff --check`, todos aprovados. A resposta HTTP do Worker retornou 200; o HTML do Worker e o HTML estático do Next preservam o título exato The System. O componente, a página de conta, os testes e o bloco CSS transferidos são idênticos à fonte visualmente conferida no laboratório. A suíte completa não foi repetida. A entrega não certifica envio real de recuperação, troca de senha, login, sincronização ou implantação da Vercel.
+
+
+## 2.2.2 — cores administrativas e ações de Perfil — 02/11/2026
+
+Transferência explicitamente autorizada dos dois ajustes. Base GitHub: `9b56442223fee3e50df41932b85fa77cdab7c1af`, árvore `6c1cf0d4b2ddcb44ac2372f450a3c8518a7c9681`, idêntica ao checkout antes da integração. Fonte final publicada no Sites: `3aa5a6da302f92acda5bb9a91f5f9af570b0d302`; inclui as cores revisadas anteriormente em `25b50366646b45274843c610cd7e4905c47d59c6`.
+
+Administração recebe superfícies transparentes e bordas, foco, seleção e hover derivados do tema. Alto contraste mantém tratamento próprio; os alertas semânticos são preservados. Nos celulares estreitos, as abas usam duas colunas para evitar cortes entre letras.
+
+Salvar perfil e Redefinir senha ficam lado a lado, com a mesma largura e altura. O segundo rótulo foi simplificado e o pop-up existente foi preservado. O salvamento continua associado ao formulário de nome por identificador único; abrir o diálogo não salva o perfil. A versão corrente do produto passa a 2.2.2, com o título The System sem número. O histórico anterior e a regra de título em AGENTS.md são preservados.
+
+A transferência leva somente CSS, os dois componentes do perfil e histórico/documentação. Nenhuma configuração de permissão, operação administrativa, estudo, memória ou código do refúgio foi alterado. Rotas, controles e dados de laboratório ficam fora do diff.
+
+A interface foi conferida no laboratório com dados sintéticos: desktop de 1280 px e quadros de 320/390 px, fonte ampliada e teclado, associação do formulário, salvamento do nome fictício e abertura do diálogo sem salvar o rascunho. Na conferência das cores anterior a este complemento, foram observados carmesim, esmeralda, violeta e alto contraste, inclusive diálogos cancelados sem execução administrativa. Não são verificações de conta real ou aparelho físico.
+
+
+Validação desta transferência: TypeScript sem emissão, builds Vinext e Next/Vercel, quatro testes do diálogo com Auth simulado, teste de HTML do Worker (1 aprovado) e `git diff --check`, todos aprovados. Worker HTTP 200 e HTML estático do Next com título exato The System. Os dois componentes e os blocos CSS transferidos são idênticos à fonte publicada e conferida no laboratório. A suíte completa não foi repetida; envio de recuperação, troca de senha, login, sincronização e implantação da Vercel não foram certificados nesta entrega.

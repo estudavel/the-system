@@ -60,3 +60,14 @@ test('real account provider restores the device focus draft over its cloud snaps
  assert.equal(saved.activeFocus.accumulatedMs,60000);assert.equal(saved.activeFocus.recovered,true);
  assert.equal(saved.sessions.length,0);assert.equal(model.stats(saved).gold,0);assert.equal(seed.activeFocus,null);
 });
+
+test('an import callback obtained before a focus starts cannot replace its draft or IDs',()=>{
+ const h=provider(false),importEarlier=h.value.replace;
+ h.act(s=>engine.startFocus(s,undefined,1000));const before=JSON.stringify(h.value.state),stored=h.storage.get('test-account');
+ assert.equal(importEarlier(model.initialState(),{importing:true}),false);assert.equal(JSON.stringify(h.value.state),before);assert.equal(h.storage.get('test-account'),stored);
+});
+test('an import cannot replace a paused Dungeon, while an idle import still works',()=>{
+ const h=provider(false);h.act(s=>{s.dungeonKeys.push({id:'synthetic-key',objectiveId:s.activeObjectiveId,grantedOn:model.today(),status:'available',usedAt:null,simulationId:null,targetQuestions:10,targetMinutes:25});dungeon.startDungeon(s,'synthetic-key',1000);dungeon.pauseDungeon(s,2000);s.activeDungeon.draft.hits=3;});
+ const before=JSON.stringify(h.value.state),stored=h.storage.get('test-account');assert.equal(h.value.replace(model.initialState(),{importing:true}),false);assert.equal(JSON.stringify(h.value.state),before);assert.equal(h.storage.get('test-account'),stored);
+ const idle=provider(false),incoming=model.initialState();incoming.profile.name='Imported';assert.equal(idle.value.replace(incoming,{importing:true}),true);assert.equal(JSON.parse(idle.storage.get('test-account')).profile.name,'Imported');
+});

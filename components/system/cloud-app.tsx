@@ -22,7 +22,7 @@ export default function CloudApp(){
  const [demo]=useState(()=>visitorState()),[loginOpen,setLoginOpen]=useState(false),[intent,setIntent]=useState<VisitorIntent|null>(null);
  const requestAccess=useCallback((action?:'focus'|'agent')=>{const next=visitorIntent(window.location.hash.slice(1)||'hub',action);setIntent(next);try{sessionStorage.setItem('the-system:visitor-intent',JSON.stringify(next));}catch{}setLoginOpen(true);},[]);
  const resumed=useCallback(()=>{setIntent(null);try{sessionStorage.removeItem('the-system:visitor-intent');}catch{}},[]);
- useEffect(()=>{try{const raw=sessionStorage.getItem('the-system:visitor-intent');if(raw){const next=JSON.parse(raw);if(typeof next.view==='string')setIntent(visitorIntent(next.view,next.action==='focus'||next.action==='agent'?next.action:undefined));}}catch{}},[]);
+ useEffect(()=>{if(new URLSearchParams(window.location.search).get('account')==='1'){setLoginOpen(true);setIntent(visitorIntent(window.location.hash.slice(1)||'account'));return;}try{const raw=sessionStorage.getItem('the-system:visitor-intent');if(raw){const next=JSON.parse(raw);if(typeof next.view==='string')setIntent(visitorIntent(next.view,next.action==='focus'||next.action==='agent'?next.action:undefined));}}catch{}},[]);
  const recoveryMode=useRef(false);
  const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[setup,setSetup]=useState(false),[authError,setAuthError]=useState(''),[registrationDone,setRegistrationDone]=useState(false);
  useEffect(()=>{

@@ -105,3 +105,17 @@ A interface foi conferida no laboratório com dados sintéticos: desktop de 1280
 
 
 Validação desta transferência: TypeScript sem emissão, builds Vinext e Next/Vercel, quatro testes do diálogo com Auth simulado, teste de HTML do Worker (1 aprovado) e `git diff --check`, todos aprovados. Worker HTTP 200 e HTML estático do Next com título exato The System. Os dois componentes e os blocos CSS transferidos são idênticos à fonte publicada e conferida no laboratório. A suíte completa não foi repetida; envio de recuperação, troca de senha, login, sincronização e implantação da Vercel não foram certificados nesta entrega.
+
+## Entrega autorizada — 2.3 — 07/11/2026
+
+A proprietária solicitou transferir todas as implementações de produto pendentes do laboratório. Base GitHub conferida novamente: `e556e4a719d2a9486b6fc0b706fbcaacc1704164`, árvore `ed286a7114cab90f079975ec7b51ff170e8ed677`. Os 400 arquivos da base foram materializados e conferidos por hash Git antes de editar. Fonte publicada: Sites 182, `aa8cf98c696e36caa441121363f35f158e8fd966`.
+
+A integração inclui a Central de Segurança administrativa com senha exclusiva, limite de tentativas, acesso temporário e seus 12 controles datados. Inclui componente, estilos, Edge Function, migração aditiva e testes. A função e a migração já pertenciam à implantação Supabase da entrega de origem: este envio registra as fontes, sem reaplicar SQL ou reimplantar funções. A central permanece restrita a admins no menu, nas rotas e no servidor; contas comuns recebem notas públicas apropriadas. A página de login reconhece o link explícito de conta e conserva seu destino, respeitando a restrição da central.
+
+Também entram o bloqueio de importação durante foco/Dungeon, revalidação do estado atual no provider, pausa e preservação dos rascunhos ao sair, cópia local/backup conferido, preservação de salvamentos incertos e proteção contra respostas tardias. Logout usa o escopo local para preservar outros dispositivos. Detalhes e limites constam de `security-center.md` e `security-first-lot.md`.
+
+O produto mantém o título `The System`, o destino Supabase de produção, os arquivos exclusivos, os estudos e os contratos existentes. Não entram a demonstração da central, dados fictícios, rotas/controles do laboratório, tela de preparação das contas nem a definição Vite que fixa o ambiente como laboratório. Testes sintéticos são arquivos de desenvolvimento e não carregam histórico acadêmico no produto. O compromisso de usar apenas recursos gratuitos foi preservado, sem criar projetos ou branches pagos.
+
+Validação executada nesta base: TypeScript sem emissão, build Vinext, build Next/Vercel e suíte completa `TZ=America/Sao_Paulo node --test tests/*.test.mjs`, com **379 testes aprovados**, zero falhas, cancelamentos ou ignorados. A contagem difere dos 385 testes do laboratório porque sua suíte contém casos exclusivos da demonstração. O HTML estático do Next conserva o título exato `The System`; `git diff --check` passou.
+
+Não houve teste com login, senha, estudo ou sincronização reais. A prévia visual da implementação de origem foi bloqueada pela revisão automática por possível transmissão de código privado; esta transferência não repete a rota bloqueada nem declara validação visual em computador/celular. A confirmação de commit no GitHub e os builds locais não comprovam, por si, a implantação Vercel; seu estado deve ser conferido separadamente.

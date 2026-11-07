@@ -10,13 +10,30 @@ export type ProductRelease = {
  historical?:boolean;
  summary:string;
  changes:ReleaseChanges;
+ audience?:'admin';
+ publicNotes?:{title:string;summary:string;changes:ReleaseChanges};
 };
+
+/** Keep administrative release details out of the ordinary account interface. */
+export function productReleaseForAudience(release:ProductRelease,admin=false):ProductRelease{
+ if(admin===true)return release;
+ const {audience,publicNotes,...notes}=release;
+ if(publicNotes)return {...notes,...publicNotes};
+ if(audience==='admin')return {...notes,title:'Atualização do Sistema',summary:'Ajustes internos e melhorias de funcionamento.',changes:{}};
+ return notes;
+}
 
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.3.0',title:'Central de segurança',date:'2026-11-05',audience:'admin',
+  summary:'Primeira central administrativa de acompanhamento, com senha exclusiva e desbloqueio temporário.',
+  changes:{new:['Central de Segurança com 12 frentes, evidências datadas e filtros de pendências.','Senha administrativa individual verificada no servidor, limite de tentativas e acesso por até dez minutos.'],improved:['Separação entre controles examinados, pendências e itens ainda não verificados; sem apresentar a auditoria como monitoramento contínuo.','Central de segurança identificada no último item do menu Sistema, logo após Configurações, para administradores.'],fixed:['Contas comuns não veem atalhos ou notas administrativas; links diretos para a central retornam ao painel do caçador.','Proteções de importação com foco/Dungeon e saída de conta com cópia preservada ou backup conferido, validadas com dados sintéticos.']}
+ },
+ {
   version:'2.2.2',title:'Ajustes visuais da conta',date:'2026-11-02',
   summary:'Perfil mais compacto e controles administrativos que acompanham a aparência escolhida.',
+  publicNotes:{title:'Ajustes visuais da conta',summary:'Perfil mais compacto, com ações mais fáceis de encontrar.',changes:{improved:['Salvar perfil e Redefinir senha lado a lado, com acesso ao pop-up pelo card Perfil.']}},
   changes:{fixed:['Abas, contadores, filtros, campos e botões administrativos usam cores adaptativas do tema, com seleção e foco mais claros.'],improved:['Acabamento transparente nos controles administrativos, preservando o alto contraste e as cores dos alertas.','Abas administrativas em duas colunas nos celulares estreitos, evitando que títulos sejam cortados entre letras.','Salvar perfil e Redefinir senha lado a lado, com acesso ao pop-up pelo card Perfil.']}
  },
  {

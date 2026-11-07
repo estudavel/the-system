@@ -47,7 +47,7 @@ function fixture(){
   calls.push([name,body]);const fail=body.action==='request-access'?failRequest:failConfigured;
   return {data:fail?{error:'Não foi possível enviar.'}:{ok:true},error:null};
  }}};
- const window={location:{href:'https://example.test/?account=1',pathname:'/',origin:'https://example.test'},history:{replaceState:noOp}};
+ const window={location:{href:'https://example.test/?account=1',pathname:'/',origin:'https://example.test',search:'?account=1',hash:''},history:{replaceState:noOp}};
  const storage={getItem:()=>null,setItem:noOp,removeItem:noOp};
  const account=load('components/system/account-access.tsx',hooks(),{
   './access-requests-admin':{AccessRequestsAdmin:stub('AccessRequestsAdmin')},'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},
@@ -61,7 +61,7 @@ function fixture(){
   './privacy':{PrivacyLink:stub('PrivacyLink')},'./access-contact':contact,'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},
   './cloud-sync':{},'@/lib/cloud/auth-link':{authLinkFailure}
  };
- const Cloud=load('components/system/cloud-app.tsx',h,modules,{window,sessionStorage:storage,URL,setTimeout:fn=>{fn();return 0;}}).default;
+ const Cloud=load('components/system/cloud-app.tsx',h,modules,{window,sessionStorage:storage,URL,URLSearchParams,setTimeout:fn=>{fn();return 0;}}).default;
  function render(){h.reset();return Cloud();}
  render();h.flush();
  return {client,account,contact,calls,window,render,

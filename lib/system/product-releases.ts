@@ -26,9 +26,9 @@ export function productReleaseForAudience(release:ProductRelease,admin=false):Pr
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
-  version:'2.3.0',title:'Central de segurança',date:'2026-11-05',audience:'admin',
-  summary:'Primeira central administrativa de acompanhamento, com senha exclusiva e desbloqueio temporário.',
-  changes:{new:['Central de Segurança com 12 frentes, evidências datadas e filtros de pendências.','Senha administrativa individual verificada no servidor, limite de tentativas e acesso por até dez minutos.'],improved:['Separação entre controles examinados, pendências e itens ainda não verificados; sem apresentar a auditoria como monitoramento contínuo.','Central de segurança identificada no último item do menu Sistema, logo após Configurações, para administradores.'],fixed:['Contas comuns não veem atalhos ou notas administrativas; links diretos para a central retornam ao painel do caçador.','Proteções de importação com foco/Dungeon e saída de conta com cópia preservada ou backup conferido, validadas com dados sintéticos.']}
+  version:'2.3.0',title:'Segurança reforçada',date:'2026-11-05',
+  summary:'O Sistema está mais seguro, com novas medidas de proteção e melhorias de confiabilidade.',
+  changes:{improved:['Reforços de segurança para proteger sua conta e seus dados.']}
  },
  {
   version:'2.2.2',title:'Ajustes visuais da conta',date:'2026-11-02',

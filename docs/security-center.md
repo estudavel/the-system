@@ -6,7 +6,7 @@ Integração autorizada em 07/11/2026, a partir da fonte publicada do laboratór
 
 Central de consulta em `#security`, com acesso por Minha conta → Administração e pelo último item do menu Sistema, após Configurações. Somente administradores veem esses acessos. Contas comuns e visitantes recebem o painel do caçador ao abrir o endereço direto, inclusive após perda do papel administrativo. O componente protegido não inicializa o cliente nem listeners quando montado sem papel admin.
 
-Novidades e Sobre o Sistema mostram notas genéricas da 2.3 para contas comuns; a 2.2.2 conserva suas notas públicas de Perfil. Os detalhes administrativos aparecem para admins. Essa projeção é apresentação, não segredo do código cliente: a autorização efetiva permanece no servidor.
+Na revisão de texto de 07/11/2026, Novidades e Sobre o Sistema passam a apresentar a 2.3 como “Segurança reforçada”, somente com mensagem geral de proteção e confiabilidade, inclusive para administradores. As medidas implementadas não são detalhadas nessas notas. A 2.2.2 conserva suas notas públicas de Perfil e os detalhes históricos apropriados aos admins. Essa projeção é apresentação, não segredo do código cliente: a autorização efetiva permanece no servidor.
 
 A função `security-center` valida o usuário no Auth e confere papel admin, associação ativa e prazo em todas as chamadas. A senha exclusiva protege somente esta central; o painel e a função `account-admin` conservam suas permissões anteriores. Os 12 controles distinguem itens examinados, pendentes e não verificados. A central não lê estudos nem contém comandos para alterar infraestrutura ou permissões.
 

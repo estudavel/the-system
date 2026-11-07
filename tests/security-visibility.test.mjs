@@ -73,11 +73,12 @@ test('ordinary and anonymous release/about interfaces disclose no administrative
   assert.match(html,/2\.3/);assert.match(html,/Salvar perfil e Redefinir senha/);
  }
 });
-test('administrators and the isolated laboratory retain the complete release notes',()=>{
+test('current release notes use general security wording for administrators and the laboratory',()=>{
  const admin=updatesFixture(true),lab=updatesFixture(false);
- assert.match(renderToStaticMarkup(createElement(admin.ProductAboutCard)),/Central de segurança/);
- assert.match(renderToStaticMarkup(createElement(admin.ProductUpdates)),/senha exclusiva/);
- assert.match(renderToStaticMarkup(createElement(lab.ProductUpdates,{laboratory:true})),/Central de segurança/);
+ for(const html of [renderToStaticMarkup(createElement(admin.ProductAboutCard)),renderToStaticMarkup(createElement(admin.ProductUpdates)),renderToStaticMarkup(createElement(lab.ProductUpdates,{laboratory:true}))]){
+  assert.match(html,/Segurança reforçada/);
+  assert.doesNotMatch(html,/12 frentes|senha exclusiva|limite de tentativas|desbloqueio temporário|até dez minutos/);
+ }
 });
 test('public projection preserves versions/history and cannot mutate the administrative records',()=>{
  const before=JSON.stringify(releases.productReleases);

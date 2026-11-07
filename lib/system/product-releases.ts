@@ -27,8 +27,8 @@ export function productReleaseForAudience(release:ProductRelease,admin=false):Pr
 export const productReleases = [
  {
   version:'2.3.0',title:'Segurança reforçada',date:'2026-11-05',
-  summary:'O Sistema está mais seguro, com novas medidas de proteção e melhorias de confiabilidade.',
-  changes:{improved:['Reforços de segurança para proteger sua conta e seus dados.']}
+  summary:"Esta atualização reforça a proteção da sua conta e dos seus dados, com melhorias voltadas à preservação dos estudos e a uma experiência mais confiável no dia a dia.",
+  changes:{improved:["Proteção reforçada para sua conta e suas informações pessoais.","Mais cuidado com a preservação dos seus registros e do progresso nos estudos.","Melhorias de confiabilidade para reduzir o risco de perda de alterações."]}
  },
  {
   version:'2.2.2',title:'Ajustes visuais da conta',date:'2026-11-02',

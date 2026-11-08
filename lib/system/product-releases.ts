@@ -26,6 +26,11 @@ export function productReleaseForAudience(release:ProductRelease,admin=false):Pr
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.4.0',title:'Mais proteção e controle',date:'2026-11-07',
+  summary:'Uma nova etapa de cuidados com sua conta, seus registros e a continuidade dos estudos.',
+  changes:{new:['Mais controle sobre as cópias guardadas neste aparelho.'],improved:['Componentes atualizados e medidas adicionais preparadas para reforçar a proteção da conta.','Melhorias para acompanhar a proteção da conta e a preservação dos registros.'],fixed:['Reforços de confiabilidade para preservar os registros em situações de erro.']}
+ },
+ {
   version:'2.3.0',title:'Segurança reforçada',date:'2026-11-05',
   summary:"Esta atualização reforça a proteção da sua conta e dos seus dados, com melhorias voltadas à preservação dos estudos e a uma experiência mais confiável no dia a dia.",
   changes:{improved:["Proteção reforçada para sua conta e suas informações pessoais.","Mais cuidado com a preservação dos seus registros e do progresso nos estudos.","Melhorias de confiabilidade para reduzir o risco de perda de alterações."]}

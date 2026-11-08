@@ -50,7 +50,7 @@ function fixture(){
  const window={location:{href:'https://example.test/?account=1',pathname:'/',origin:'https://example.test',search:'?account=1',hash:''},history:{replaceState:noOp}};
  const storage={getItem:()=>null,setItem:noOp,removeItem:noOp};
  const account=load('components/system/account-access.tsx',hooks(),{
-  './access-requests-admin':{AccessRequestsAdmin:stub('AccessRequestsAdmin')},'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},
+  './account-mfa':{AdminMfaBoundary:({children})=>children},'./access-requests-admin':{AccessRequestsAdmin:stub('AccessRequestsAdmin')},'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},
   '@/lib/cloud/client':{cloudClient:()=>client}
  },{window});
  const modules={
@@ -67,7 +67,7 @@ function fixture(){
  return {client,account,contact,calls,window,render,
   async auth(event='SIGNED_IN'){authCallback(event,event==='SIGNED_OUT'?null:{user});await Promise.resolve();},
   passwordSetup(onDone){const ph=hooks(),module=load('components/system/account-access.tsx',ph,{
-   './access-requests-admin':{AccessRequestsAdmin:stub('AccessRequestsAdmin')},'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},'@/lib/cloud/client':{cloudClient:()=>client}
+   './account-mfa':{AdminMfaBoundary:({children})=>children},'./access-requests-admin':{AccessRequestsAdmin:stub('AccessRequestsAdmin')},'./login-backdrop':{LoginBackdrop:stub('LoginBackdrop')},'@/lib/cloud/client':{cloudClient:()=>client}
   },{window});return {render(){ph.reset();return module.PasswordSetup({onDone});}};},
   accessRequest(){const rh=hooks(),module=load('components/system/access-request.tsx',rh,{'./privacy':{PrivacyNotice:stub('PrivacyNotice'),privacyContact:'support@example.test'},'./account-access':account,'./access-contact':contact});return {render(){rh.reset();return module.AccessRequestForm({onBack:noOp});}};},
   fail(name,value){if(name==='request')failRequest=value;if(name==='password')failPassword=value;if(name==='configured')failConfigured=value;if(name==='refresh')failRefresh=value;}

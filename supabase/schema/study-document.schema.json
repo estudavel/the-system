@@ -1,0 +1,3181 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "companion": {
+      "type": "object",
+      "properties": {
+        "refuge": {
+          "type": "object",
+          "properties": {
+            "restingSpot": {
+              "type": "string",
+              "enum": [
+                "home",
+                "water",
+                "plant",
+                "stone"
+              ]
+            },
+            "seedFoundOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "planting": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "type": "string",
+                      "enum": [
+                        "entrance",
+                        "lake",
+                        "nook"
+                      ]
+                    },
+                    "plantedOn": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "growthDays": {
+                      "maxItems": 100000,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "sproutedOn": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "leavesOn": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "buddedOn": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "bloomedOn": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "location",
+                    "plantedOn",
+                    "growthDays",
+                    "sproutedOn",
+                    "leavesOn"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inscriptionReadOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "crystalFoundOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "seedFoundOn",
+            "planting"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "lastVisitOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "returnedOn": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visibleInHub": {
+          "type": "boolean"
+        },
+        "visibleInFocus": {
+          "type": "boolean"
+        },
+        "baselineIds": {
+          "maxItems": 100000,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220
+          }
+        },
+        "studyDays": {
+          "maxItems": 100000,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "memories": {
+          "maxItems": 17,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "encounter",
+                  "light",
+                  "seed",
+                  "trust",
+                  "sprout",
+                  "gift",
+                  "lantern",
+                  "memory",
+                  "dungeon",
+                  "weekly",
+                  "harmony",
+                  "nook",
+                  "leaf",
+                  "passage",
+                  "stone",
+                  "archive",
+                  "rune"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "id",
+              "date"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name",
+        "metOn",
+        "lastVisitOn",
+        "returnedOn",
+        "visibleInHub",
+        "visibleInFocus",
+        "baselineIds",
+        "studyDays",
+        "memories"
+      ]
+    },
+    "achievementHistory": {
+      "maxItems": 1000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "unlockedOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "unlockedOn"
+        ]
+      }
+    },
+    "retiredPersonalFronts": {
+      "type": "object",
+      "properties": {
+        "pillars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "archived": {
+                "default": false,
+                "type": "boolean"
+              },
+              "legacy": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description"
+            ]
+          }
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "pillarId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "pillarId"
+            ]
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "pillar": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "pillar"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pillars",
+        "objectives",
+        "subjects"
+      ]
+    },
+    "version": {
+      "type": "number",
+      "const": 2
+    },
+    "objectives": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "archived": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "activeObjectiveId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "disciplines": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "archived": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "objectiveId",
+          "name"
+        ]
+      }
+    },
+    "objectiveCycles": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "blocks": {
+            "minItems": 20,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "discipline": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "disciplineId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "objectiveId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "courseId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "subjectId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "durationMinutes": {
+                  "type": "integer",
+                  "minimum": 5,
+                  "maximum": 180
+                },
+                "plannedDate": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fixed": {
+                  "type": "boolean"
+                },
+                "generated": {
+                  "type": "boolean"
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "subject": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "weight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "relevance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "completedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "number",
+                "subject",
+                "weight",
+                "relevance",
+                "done",
+                "completedAt"
+              ]
+            }
+          },
+          "blockCount": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "objectiveId",
+          "blocks"
+        ]
+      }
+    },
+    "penaltyRun": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "route": {
+          "type": "string",
+          "enum": [
+            "memory",
+            "combat",
+            "rebuild"
+          ]
+        },
+        "started": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "entryReason": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "courseId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subjectId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "daily"
+          ]
+        },
+        "finished": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "actions": {
+          "type": "number",
+          "minimum": 0
+        },
+        "baselineReviews": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "reflection": {
+          "type": "string",
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "id",
+        "route",
+        "started",
+        "title",
+        "reason",
+        "courseId",
+        "subjectId",
+        "status",
+        "finished",
+        "minutes",
+        "actions",
+        "baselineReviews",
+        "reflection"
+      ]
+    },
+    "penaltyHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "route": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "finished": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "actions": {
+            "type": "number",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "id",
+          "route",
+          "finished",
+          "minutes",
+          "actions",
+          "title"
+        ]
+      }
+    },
+    "cycleCatalogFingerprint": {
+      "type": "string"
+    },
+    "cycleBlockCount": {
+      "default": 20,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "cycleHistory": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "plannedMinutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "actualMinutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "discipline": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "plannedMinutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "actualMinutes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "completed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "number",
+                "title",
+                "discipline",
+                "plannedMinutes",
+                "actualMinutes",
+                "completed"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "objectiveId",
+          "closedAt",
+          "plannedMinutes",
+          "actualMinutes",
+          "blocks"
+        ]
+      }
+    },
+    "onboarding": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "step",
+        "name",
+        "objective",
+        "subject",
+        "topic"
+      ]
+    },
+    "missionPlans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "effectiveFrom": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "maintenance": {
+            "type": "object",
+            "properties": {
+              "reviews": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "required": [
+              "reviews"
+            ]
+          },
+          "activeDays": {
+            "minItems": 1,
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "goals": {
+            "minItems": 1,
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "minutes",
+                    "questions",
+                    "reviews",
+                    "recalls",
+                    "dungeons",
+                    "errors",
+                    "cycle"
+                  ]
+                },
+                "target": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1440
+                }
+              },
+              "required": [
+                "kind",
+                "target"
+              ]
+            }
+          }
+        },
+        "required": [
+          "effectiveFrom",
+          "activeDays",
+          "goals"
+        ]
+      }
+    },
+    "weeklyGoals": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "weekStart": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10080
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviews": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "availableDays": {
+            "minItems": 1,
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "dailyMinutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "objectiveId",
+          "weekStart",
+          "minutes",
+          "questions",
+          "reviews",
+          "availableDays",
+          "dailyMinutes"
+        ]
+      }
+    },
+    "catalogImports": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agentDeferrals": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "until": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "until"
+        ]
+      }
+    },
+    "agentChoice": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "id",
+            "date"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "trackedAchievement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emblem": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hp": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "gold": {
+          "type": "number"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "lastStudyDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastDailyClaim": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdDay": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "lastCheck": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "hpReason": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "lastRecoveryDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "levelFloor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        }
+      },
+      "required": [
+        "name",
+        "hp",
+        "gold",
+        "level",
+        "lastStudyDate",
+        "lastDailyClaim",
+        "createdDay",
+        "lastCheck",
+        "hpReason"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "discipline": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "pillar": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "theory": {
+            "type": "boolean"
+          },
+          "revisions": {
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "discipline",
+          "theory",
+          "revisions",
+          "notes",
+          "updatedAt",
+          "archived"
+        ]
+      }
+    },
+    "batteries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "subjectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "questions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "index",
+          "questions",
+          "hits"
+        ]
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "subject",
+              "portal",
+              "flashcard",
+              "recall"
+            ]
+          },
+          "subjectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "due": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "microtopicId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "seriesId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "subjectId",
+          "due",
+          "done",
+          "answer",
+          "completedAt"
+        ]
+      }
+    },
+    "quests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "steps": {
+            "minItems": 6,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "claimed": {
+            "type": "boolean"
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "minutes",
+                    "questions",
+                    "reviews",
+                    "recalls",
+                    "dungeons",
+                    "errors",
+                    "cycle"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "progress": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "target": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "waived": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "title",
+                "progress",
+                "target",
+                "unit",
+                "note"
+              ]
+            }
+          }
+        },
+        "required": [
+          "date",
+          "steps",
+          "claimed"
+        ]
+      }
+    },
+    "cycleBlocks": {
+      "minItems": 20,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "discipline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "courseId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subjectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 180
+          },
+          "plannedDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fixed": {
+            "type": "boolean"
+          },
+          "generated": {
+            "type": "boolean"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "relevance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "subject",
+          "weight",
+          "relevance",
+          "done",
+          "completedAt"
+        ]
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "courseId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "activity": {
+            "type": "string",
+            "enum": [
+              "theory",
+              "questions",
+              "review",
+              "practice"
+            ]
+          },
+          "objective": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "objectiveResult": {
+            "type": "string",
+            "enum": [
+              "done",
+              "partial",
+              "pending"
+            ]
+          },
+          "questions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "studied": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "microtopicId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ongoing",
+                    "done"
+                  ]
+                }
+              },
+              "required": [
+                "microtopicId",
+                "title",
+                "status"
+              ]
+            }
+          },
+          "subjectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "study",
+              "questions",
+              "review",
+              "cycle",
+              "simulation",
+              "daily",
+              "portal",
+              "free-focus",
+              "recall",
+              "reinforcement"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "agent",
+              "focus",
+              "cycle",
+              "system"
+            ]
+          },
+          "microtopicId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "focusId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "simulationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "errorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "blockId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "title",
+          "date",
+          "minutes",
+          "kind"
+        ]
+      }
+    },
+    "dungeonKeys": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "grantedOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "grantedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "used"
+            ]
+          },
+          "rank": {
+            "type": "string",
+            "enum": [
+              "D",
+              "C",
+              "B"
+            ]
+          },
+          "targetQuestions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "targetMinutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 180
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "usedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "simulationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "objectiveId",
+          "grantedOn",
+          "grantedAt",
+          "status",
+          "rank",
+          "targetQuestions",
+          "targetMinutes",
+          "disciplineId",
+          "title",
+          "reason",
+          "usedAt",
+          "simulationId"
+        ]
+      }
+    },
+    "simulations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "dungeonKeyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "questions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "questions",
+          "hits",
+          "minutes",
+          "date"
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "reviewedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "subject",
+          "answer",
+          "done",
+          "date"
+        ]
+      }
+    },
+    "rewards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "film",
+              "book",
+              "moon",
+              "gift",
+              "coffee",
+              "game"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "cost",
+          "icon",
+          "active"
+        ]
+      }
+    },
+    "purchases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rewardId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "rewardId",
+          "name",
+          "cost",
+          "createdAt"
+        ]
+      }
+    },
+    "pillars": {
+      "minItems": 4,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description"
+        ]
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "routine",
+              "knowledge",
+              "philosophy",
+              "plan",
+              "weekly",
+              "checklist"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "date",
+          "done",
+          "createdAt"
+        ]
+      }
+    },
+    "feed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "createdAt"
+        ]
+      }
+    },
+    "contestProfile": {
+      "default": {
+        "id": "personal",
+        "name": "Meu objetivo"
+      },
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "contestSubjects": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "discipline": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "disciplineId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "macrogroup": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "macro": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "incidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subjectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "discipline",
+          "macrogroup",
+          "weight",
+          "macro",
+          "incidence",
+          "subjectId"
+        ]
+      }
+    },
+    "microtopics": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "courseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "incidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "id",
+          "courseId",
+          "title",
+          "incidence",
+          "done",
+          "completedAt",
+          "notes"
+        ]
+      }
+    },
+    "recallHistory": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "reviewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "seriesId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "good",
+              "easy"
+            ]
+          },
+          "attempt": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "nextDue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggestedDue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "followUpRating": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "good",
+              "easy"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reviewId",
+          "seriesId",
+          "title",
+          "stage",
+          "rating",
+          "attempt",
+          "date",
+          "nextDue"
+        ]
+      }
+    },
+    "reviewReschedules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "reviewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "fromDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "toDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "recovery"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reviewId",
+          "fromDate",
+          "toDate",
+          "createdAt",
+          "source"
+        ]
+      }
+    },
+    "activeFocus": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "courseId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviewIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "focus",
+                "summary"
+              ]
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1440
+                },
+                "durationEdited": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "activity": {
+                  "type": "string",
+                  "enum": [
+                    "theory",
+                    "questions",
+                    "review",
+                    "practice"
+                  ]
+                },
+                "questions": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000
+                },
+                "hits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "objectiveResult": {
+                  "type": "string",
+                  "enum": [
+                    "done",
+                    "partial",
+                    "pending"
+                  ]
+                },
+                "cycleComplete": {
+                  "type": "boolean"
+                },
+                "selections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "microtopicId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "ongoing",
+                          "done"
+                        ]
+                      },
+                      "due": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "microtopicId",
+                      "status",
+                      "due"
+                    ]
+                  }
+                },
+                "recalls": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "reviewId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "attempt": {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      "revealed": {
+                        "type": "boolean"
+                      },
+                      "rating": {
+                        "type": "string",
+                        "enum": [
+                          "hard",
+                          "good",
+                          "easy"
+                        ]
+                      },
+                      "nextDue": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reviewId",
+                      "attempt",
+                      "revealed",
+                      "rating",
+                      "nextDue"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "minutes",
+                "activity",
+                "questions",
+                "hits",
+                "note",
+                "cycleComplete",
+                "selections",
+                "recalls"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "free",
+                "portal",
+                "recall",
+                "cycle",
+                "reinforcement"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "objective": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "subjectId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "microtopicId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviewId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "startedAt": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accumulatedMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lastSeenAt": {
+              "type": "number",
+              "minimum": 0
+            },
+            "goalMinutes": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 180
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "attempt": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "answerRevealed": {
+              "type": "boolean"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "recovered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "subtitle",
+            "subjectId",
+            "microtopicId",
+            "reviewId",
+            "blockId",
+            "startedAt",
+            "accumulatedMs",
+            "lastSeenAt",
+            "goalMinutes",
+            "notes",
+            "attempt",
+            "answerRevealed",
+            "createdAt",
+            "recovered"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "activeDungeon": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "keyId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "objectiveId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "combat",
+                "result"
+              ]
+            },
+            "startedAt": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accumulatedMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 86400000
+            },
+            "lastSeenAt": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recovered": {
+              "type": "boolean"
+            },
+            "draft": {
+              "type": "object",
+              "properties": {
+                "questions": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "hits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1440
+                },
+                "date": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    {
+                      "type": "string",
+                      "const": ""
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "questions",
+                "hits",
+                "minutes",
+                "date"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "keyId",
+            "objectiveId",
+            "phase",
+            "startedAt",
+            "accumulatedMs",
+            "lastSeenAt",
+            "recovered",
+            "draft"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notificationReads": {
+      "default": [],
+      "maxItems": 1000,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "lumosBetaSeen": {
+          "type": "boolean"
+        },
+        "focusPresentation": {
+          "type": "string",
+          "enum": [
+            "system",
+            "refuge"
+          ]
+        },
+        "refugeLighting": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "dawn",
+            "day",
+            "dusk",
+            "night"
+          ]
+        },
+        "theme": {
+          "type": "string"
+        },
+        "backgroundStyle": {
+          "type": "string",
+          "enum": [
+            "aurora",
+            "grid",
+            "eclipse",
+            "solid"
+          ]
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": [
+            "system",
+            "modern",
+            "humanist",
+            "editorial",
+            "mono"
+          ]
+        },
+        "fontScale": {
+          "type": "string",
+          "enum": [
+            "small",
+            "normal",
+            "large"
+          ]
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "comfortable",
+            "compact"
+          ]
+        },
+        "highContrast": {
+          "type": "boolean"
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "showGlow": {
+          "type": "boolean"
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "languageMode": {
+          "type": "string",
+          "enum": [
+            "thematic",
+            "plain"
+          ]
+        },
+        "onboardingDismissed": {
+          "type": "boolean"
+        },
+        "onboardingSeen": {
+          "type": "boolean"
+        },
+        "sidebarVisible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "theme",
+        "fontFamily",
+        "fontScale",
+        "density",
+        "highContrast",
+        "reducedMotion",
+        "showGlow",
+        "primary",
+        "secondary",
+        "background"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "profile",
+    "subjects",
+    "batteries",
+    "reviews",
+    "quests",
+    "cycleBlocks",
+    "sessions",
+    "simulations",
+    "errors",
+    "rewards",
+    "purchases",
+    "pillars",
+    "entries",
+    "feed",
+    "preferences"
+  ]
+}

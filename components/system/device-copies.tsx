@@ -1,0 +1,17 @@
+'use client';
+import {useCallback,useEffect,useState} from 'react';
+import {accountDeviceCopies,removeAccountArchive,type DeviceCopy} from '@/lib/cloud/device-copies';
+import {useAccount} from './cloud-sync';
+export function DeviceCopies(){
+ const account=useAccount();
+ if(!account)return null;
+ return <DeviceCopyManager key={account.userId} userId={account.userId}/>;
+}
+export function DeviceCopyManager({userId,storage}:{userId:string;storage?:Storage}){
+ const deviceStorage=()=>storage??localStorage;
+ const [copies,setCopies]=useState<DeviceCopy[]>([]),[error,setError]=useState(''),[downloaded,setDownloaded]=useState<string[]>([]),[ack,setAck]=useState('');
+ const reload=useCallback(()=>{try{setCopies(accountDeviceCopies(storage??localStorage,userId));}catch{setError('Não foi possível conferir as cópias deste aparelho.');}},[storage,userId]);
+ useEffect(()=>{const timer=setTimeout(reload,0);return()=>clearTimeout(timer);},[reload]);
+ const labels={device:'Cópia em uso neste aparelho',pending:'Salvamento pendente',recovery:'Cópia de recuperação',archive:'Arquivo de recuperação anterior'};
+ return <section className="panel settings-panel account-device-copies"><h2>Cópias neste aparelho</h2><p>Os arquivos locais permanecem neste perfil do navegador até você removê-los. Em um aparelho compartilhado, saia da conta e confira as cópias que deseja manter.</p><p className="small muted">Cópias em uso, recuperações e salvamentos pendentes ficam protegidos. Arquivos baixados são gerenciados por você, fora do Sistema.</p><button className="btn secondary" onClick={reload}>Conferir cópias locais</button>{copies.length===0?<p className="muted">Nenhuma cópia desta conta foi encontrada neste aparelho.</p>:copies.map(copy=><div key={copy.key} className="panel panel-padding form-stack"><div><strong>{labels[copy.kind]}</strong><p className="small muted">{Math.ceil(copy.bytes/1024)} KB{copy.createdAt?` · ${new Date(copy.createdAt).toLocaleString('pt-BR')}`:''}</p></div><div className="button-row"><button className="btn secondary" onClick={()=>{try{const raw=deviceStorage().getItem(copy.key);if(raw===null)throw Error();const link=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));link.href=url;link.download=`the-system-recuperacao-${copy.createdAt??Date.now()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setDownloaded(old=>[...old,copy.key]);setError('');}catch{setError('Não foi possível baixar esta cópia. Nenhum arquivo foi removido.');}}}>Baixar original</button>{copy.removable&&<button className="btn secondary" disabled={!downloaded.includes(copy.key)} onClick={()=>setAck(copy.key)}>Revisar remoção</button>}</div>{ack===copy.key&&<><p>Uma cópia antiga pode conter alterações que nunca foram sincronizadas. Confira o arquivo baixado antes de remover.</p><label className="backup-acknowledgement"><input type="checkbox" onChange={e=>{if(e.target.checked&&window.confirm('Você conferiu o arquivo e deseja remover somente esta cópia antiga deste aparelho?')){try{removeAccountArchive(deviceStorage(),userId,copy.key,true);setAck('');reload();}catch(e){setError(e instanceof Error?e.message:'Não foi possível remover.');}}}}/><span>Conferi o arquivo baixado e não preciso manter esta cópia antiga no navegador.</span></label><button className="text-link" onClick={()=>setAck('')}>Manter no aparelho</button></>}</div>)}{error&&<p className="notice" role="alert">{error}</p>}</section>;
+}

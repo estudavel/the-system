@@ -1,25 +1,32 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.116.0';
 import {invitationActions} from './invitations.js';
 import {appendAccessEvent} from './audit.js';
+import {adminMfaError,boundedJson} from '../_shared/admin-mfa.js';
 const origins=new Set(['https://the-system-awakened.estudavel.chatgpt.site','https://estudavel.vercel.app','https://estudavel.app','https://www.estudavel.app','https://system-ten-blue.vercel.app','https://system-estudavels-projects.vercel.app','https://system-git-migration-vercel-supabase-estudavels-projects.vercel.app']);
 // Canonical destination; also allow this URL in Supabase Auth settings.
 const authRedirect='https://www.estudavel.app';
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'';
- const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin',...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'}:{})};
+ const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff',...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'}:{})};
  const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
  if(req.method==='OPTIONS')return new Response(null,{status:origins.has(origin)?204:403,headers});
  if(req.method!=='POST'||!origins.has(origin))return reply({error:'Origem não autorizada.'},403);
  let auditContext=null;
- const audit=async(admin,actor,body,outcome,result)=>{try{await appendAccessEvent(admin,actor,body,outcome,result);return true;}catch(error){console.error('Administrative history write failed',error);return false;}};
+ const audit=async(admin,actor,body,outcome,result)=>{try{await appendAccessEvent(admin,actor,body,outcome,result);return true;}catch{console.error('Administrative history unavailable');return false;}};
  try{
   const admin=createClient(Deno.env.get('SUPABASE_URL'),Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
-  const raw=await req.text();if(raw.length>4096)return reply({error:'Solicitação inválida.'},400);
-  const body=JSON.parse(raw);
+  const body=await boundedJson(req);
   if(body.action==='request-access'){
    const name=String(body.name||'').trim(),email=String(body.email||'').trim().toLowerCase();
    if(body.website)return reply({ok:true});
    if(!name||name.length>80||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply({error:'Informe seu nome e um e-mail válido.'},400);
+   // Gateway-provided address is used only for throttling, never authorization.
+   const address=(req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()||'unknown').slice(0,200);
+   const signingKey=await crypto.subtle.importKey('raw',new TextEncoder().encode(Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')), {name:'HMAC',hash:'SHA-256'},false,['sign']);
+   const signed=await crypto.subtle.sign('HMAC',signingKey,new TextEncoder().encode('access-request:'+address));
+   const fingerprint=Array.from(new Uint8Array(signed),b=>b.toString(16).padStart(2,'0')).join('');
+   const limit=await admin.rpc('reserve_access_request',{p_fingerprint:fingerprint});
+   if(limit.error||limit.data!==true)return reply({error:'Não foi possível registrar agora. Aguarde alguns minutos.'},429);
    const {error}=await admin.rpc('submit_access_request',{p_name:name,p_email:email});
    return error?reply({error:'Não foi possível registrar agora. Tente novamente em alguns minutos.'},429):reply({ok:true});
   }
@@ -44,6 +51,7 @@ Deno.serve(async req=>{
    return reply({ok:true});
   }
   if(actor.role!=='admin')return reply({error:'Somente o administrador pode gerenciar acessos.'},403);
+  const mfaError=adminMfaError(user,token);if(mfaError)return reply({error:mfaError,mfaRequired:true},403);
   auditContext={admin,actor:user.id,body};
   if(body.action==='access-history'){
    const offset=Number(body.offset??0);
@@ -67,5 +75,5 @@ Deno.serve(async req=>{
    return reply({ok:true,...(!logged?{auditWarning:true}:{})});
   }
   return reply({error:'Ação desconhecida.'},400);
- }catch(error){if(auditContext)await audit(auditContext.admin,auditContext.actor,auditContext.body,'failed',{});return reply({error:error instanceof Error?error.message:'Não foi possível concluir a solicitação.'},400);}
+ }catch{if(auditContext)await audit(auditContext.admin,auditContext.actor,auditContext.body,'failed',{});return reply({error:'Não foi possível concluir a solicitação. Confira os dados e tente novamente.'},400);}
 });

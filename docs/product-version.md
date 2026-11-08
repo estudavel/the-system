@@ -62,3 +62,7 @@ Foram preservados os arquivos exclusivos do GitHub `components/system/mission-gu
 Esta transferência não implementa as propostas dos documentos de planejamento. Permanecem pendentes a recuperação de foco local ao carregar seed remoto, a guarda de importação durante Dungeon, a coerência de exclusão do tempo de simulado entre métricas globais e semanais, o escopo de correções por objetivo e a integração de helpers de acompanhamento/histórico de conquistas.
 
 A conferência visual/auditiva em navegador e aparelho e a verificação após login real não estão certificadas por testes de domínio ou build. Consulte `docs/github-mirror.md` para o resultado da validação desta entrega. Documentos históricos de arte/refúgio descrevem etapas distintas e não substituem o renderer atual.
+
+## Entrega 2.4 — 07/11/2026
+
+Código preparado a partir do laboratório 185, com componentes atualizados, cuidados adicionais de segurança e gestão de cópias locais. As notas públicas permanecem gerais. Os fluxos de MFA/recuperação e diagnósticos têm frontend correspondente; a ativação dos handlers/migração no backend e o upgrade de Postgres continuam separados. Ver docs/security-hardening-2.4.md para escopo e validação. O título do produto permanece The System.

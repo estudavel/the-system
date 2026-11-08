@@ -119,3 +119,11 @@ O produto mantém o título `The System`, o destino Supabase de produção, os a
 Validação executada nesta base: TypeScript sem emissão, build Vinext, build Next/Vercel e suíte completa `TZ=America/Sao_Paulo node --test tests/*.test.mjs`, com **379 testes aprovados**, zero falhas, cancelamentos ou ignorados. A contagem difere dos 385 testes do laboratório porque sua suíte contém casos exclusivos da demonstração. O HTML estático do Next conserva o título exato `The System`; `git diff --check` passou.
 
 Não houve teste com login, senha, estudo ou sincronização reais. A prévia visual da implementação de origem foi bloqueada pela revisão automática por possível transmissão de código privado; esta transferência não repete a rota bloqueada nem declara validação visual em computador/celular. A confirmação de commit no GitHub e os builds locais não comprovam, por si, a implantação Vercel; seu estado deve ser conferido separadamente.
+
+## Entrega autorizada — 2.4 — 07/11/2026
+
+Transferência da segurança revisada no laboratório 185 (fonte 7a3909f5b910eb75839f1f5147e63e6f2ffa067d), sobre main b9c2ab26dabb19af81c9f9a927a29c2b41040f5a. Os 416 arquivos e modos da árvore base 3f7e81d266fe452f5ecdd42cef39593e17473b4a foram conferidos antes da integração.
+
+Entram dependências atualizadas, headers, gestão de cópias locais, interface de MFA/recuperação administrativa, diagnósticos e migração/handlers preparados para ativação coordenada. Título The System e política/rotas de produto preservados; nenhum cenário, controle ou dado do laboratório integra o diff. O banco e as funções Supabase reais não são alterados pelo push. Detalhes, ordem de ativação e limites em security-hardening-2.4.md.
+
+Verificação da base integrada: 392 testes aprovados, builds Vinext/Next, TypeScript, compatibilidade do schema, título The System e diff sem whitespace inválido. Audit com zero críticas/altas e 16 nós moderados. Conferência visual e fluxos reais continuam pendentes; o envio não ativa o backend Supabase. Os arquivos protegidos de conta/estudos e a política de produto foram preservados.

@@ -60,7 +60,7 @@ export function createSecurityHandler({admin,reauthenticate,now=()=>Date.now()})
    const access=await store('check',{sessionHash:await digest(session),binding});
    if(!access.allowed)return reply({error:'O acesso expirou. Desbloqueie a central novamente.'},403);
    if(body.action==='lock'){await store('lock');return reply({ok:true});}
-   if(body.action==='overview'){const result=await admin.rpc('admin_security_diagnostics',{p_user:user.id});const diagnostics=result.error?{checkedAt:null,source:'database-catalog',checks:[],error:'Verificações do banco indisponíveis.'}:result.data;return reply({auditDate,controls,diagnostics,checkedAt:new Date(now()).toISOString(),expiresAt:access.expires_at,scope:'Consulta protegida por identidade administrativa, segundo fator e senha exclusiva. Verificações atuais e auditoria histórica têm evidências separadas.'});}
+   if(body.action==='overview'){const result=await admin.rpc('admin_security_diagnostics',{p_user:user.id});const diagnostics=result.error?{checkedAt:null,source:'database-catalog',checks:[],error:'Verificações do banco indisponíveis.'}:result.data;return reply({auditDate,controls,diagnostics,checkedAt:new Date(now()).toISOString(),expiresAt:access.expires_at,scope:'Consulta protegida por identidade administrativa e senha exclusiva; segundo fator exigido somente quando ativado na conta. Verificações atuais e auditoria histórica têm evidências separadas.'});}
    return reply({error:'Ação desconhecida.'},400);
   }catch{return reply({error:'Não foi possível consultar a central. Tente novamente.'},503);}
  };

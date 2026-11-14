@@ -2,7 +2,11 @@
 export function adminMfaError(user,token,now=Date.now(),fresh=false){
  try{
   const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-  if(claims.sub!==user.id||typeof claims.session_id!=='string'||claims.aal!=='aal2'||!user.factors?.some(f=>f.factor_type==='totp'&&f.status==='verified'))return 'Confirme seu aplicativo autenticador antes de usar a administração.';
+  if(claims.sub!==user.id||typeof claims.session_id!=='string')return 'Sessão administrativa inválida.';
+  // Enrollment is optional. Only a verified factor opts this account into MFA.
+  const enabled=user.factors?.some(f=>f.factor_type==='totp'&&f.status==='verified')===true;
+  if(!enabled&&!fresh)return null;
+  if(!enabled||claims.aal!=='aal2')return 'Confirme seu aplicativo autenticador antes de usar a administração.';
   if(fresh&&!claims.amr?.some(m=>m.method==='totp'&&typeof m.timestamp==='number'&&m.timestamp*1000<=now+30000&&m.timestamp*1000>=now-300000))return 'Confirme um novo código do autenticador para redefinir a senha da central.';
   return null;
  }catch{return 'Confirme seu aplicativo autenticador antes de usar a administração.';}

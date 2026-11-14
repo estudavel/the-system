@@ -76,10 +76,13 @@ test('credential recovery changes only the caller, invalidates the handle, and a
  await db.exec('reset role');await db.exec('set role authenticated');await assert.rejects(db.query('select public.admin_security_reset($1,$2,$3)',[a,'e'.repeat(64),'f'.repeat(64)]),/permission denied/);
  }finally{await db.close();}
 });
-test('administration requires verified TOTP and recovery requires a fresh verified claim',()=>{
+test('administrative MFA is opt-in, while recovery still requires a fresh verified claim',()=>{
  const now=Date.now(),user={id:a,factors:[{factor_type:'totp',status:'verified'}]};
  const token=claims=>'e30.'+Buffer.from(JSON.stringify({sub:a,session_id:'test',...claims})).toString('base64url')+'.synthetic';
- assert.ok(adminMfaError(user,token({aal:'aal1'}),now));assert.ok(adminMfaError({...user,factors:[]},token({aal:'aal2'}),now));
+ assert.ok(adminMfaError(user,token({aal:'aal1'}),now));assert.equal(adminMfaError({...user,factors:[]},token({aal:'aal1'}),now),null);
+ assert.equal(adminMfaError({...user,factors:[{factor_type:'totp',status:'unverified'}]},token({aal:'aal1'}),now),null);
+ assert.ok(adminMfaError({...user,factors:[]},token({aal:'aal1'}),now,true));
+ assert.ok(adminMfaError({...user,id:b,factors:[]},token({aal:'aal1'}),now));
  assert.equal(adminMfaError(user,token({aal:'aal2'}),now),null);
  assert.ok(adminMfaError(user,token({aal:'aal2',amr:[{method:'totp',timestamp:Math.floor(now/1000)-301}]}),now,true));
  assert.equal(adminMfaError(user,token({aal:'aal2',amr:[{method:'totp',timestamp:Math.floor(now/1000)}]}),now,true),null);

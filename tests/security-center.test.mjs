@@ -54,3 +54,21 @@ test('reset requires verified MFA, a fresh code and account password, then inval
   const history=(await f.db.query('select * from public.access_events')).rows;assert.equal(history.length,1);assert.doesNotMatch(JSON.stringify(history),/synthetic-current-password|synthetic-new-central-secret/);
  }finally{await f.close();}
 });
+
+test('administrator without MFA can unlock with the exclusive password; enrollment then requires the code',async()=>{
+ const f=await fixture();try{
+  const token='e30.'+Buffer.from(JSON.stringify({sub:adminId,session_id:'optional-mfa-session',aal:'aal1'})).toString('base64url')+'.synthetic';
+  const send=(action,body={},session='')=>f.request(action,body,session,token);
+  f.identity({id:adminId,email:'synthetic@example.test',factors:[]});
+  assert.equal((await send('status')).status,200);
+  assert.equal((await send('overview')).status,403);
+  assert.equal((await send('setup',{currentPassword:'wrong',password:'synthetic-exclusive-password'})).status,401);
+  const result=await(await send('setup',{currentPassword:'synthetic-current-password',password:'synthetic-exclusive-password'})).json();assert.ok(result.session);
+  assert.equal((await send('overview',{},result.session)).status,200);
+  assert.equal((await send('lock',{},result.session)).status,200);
+  assert.equal((await send('unlock',{password:'wrong-exclusive-password'})).status,401);
+  const opened=await(await send('unlock',{password:'synthetic-exclusive-password'})).json();assert.ok(opened.session);
+  f.identity({id:adminId,email:'synthetic@example.test',factors:[{factor_type:'totp',status:'verified'}]});
+  assert.equal((await send('overview',{},opened.session)).status,403);
+ }finally{await f.close();}
+});

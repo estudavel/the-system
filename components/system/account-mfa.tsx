@@ -12,7 +12,7 @@ export function AccountMfa({api}:{api?:MfaApi}={}){
  useEffect(()=>{const valid=ticket();void Promise.resolve().then(()=>load(valid)).catch(()=>{if(valid())setMessage('Não foi possível conferir os autenticadores.');});},[load,ticket]);
  const act=async(fn:(valid:()=>boolean)=>Promise<void>)=>{if(busy)return;const valid=ticket();setBusy(true);setMessage('');try{await fn(valid);}catch{if(valid())setMessage('Não foi possível concluir. Confira o código e sua conexão antes de tentar novamente.');}finally{if(valid())setBusy(false);}};
  return <section id="account-mfa" className="panel settings-panel account-mfa">
-  <h2>Autenticação em duas etapas</h2><p>Use um aplicativo autenticador para proteger as ações administrativas. A configuração usa códigos TOTP, sem SMS.</p>
+  <h2>Autenticação em duas etapas · opcional</h2><p>Você escolhe se deseja ativar um aplicativo autenticador. Sem ele, entre na central com sua conta administrativa e a senha exclusiva. Ao confirmar um autenticador, o código também será solicitado nas próximas sessões administrativas.</p>
   <p className="small muted">Cadastre também um autenticador de reserva em outro aparelho. O Sistema não guarda uma cópia que permita recuperar o segredo do seu aplicativo.</p>
   {factors.map(f=><div key={f.id} className="button-row"><span>{f.friendly_name||'Aplicativo autenticador'} · {f.status==='verified'?'Confirmado':'Configuração pendente'}</span>{f.status!=='verified'&&<button className="text-link" disabled={busy} onClick={()=>void act(async valid=>{
    const latest=await mfa().listFactors();if(!valid())return;if(latest.error||latest.data.all.some(x=>x.id===f.id&&x.status==='verified'))throw Error();
@@ -32,7 +32,7 @@ export function AccountMfa({api}:{api?:MfaApi}={}){
    <button className="btn primary" disabled={busy||code.length!==6}>Confirmar autenticador</button>
   </form>}
   {factors.some(f=>f.status==='verified')&&<MfaChallenge api={api} onDone={()=>setMessage('Segundo fator confirmado para esta sessão.')}/>}
-  <p className="small muted">Se perder todos os autenticadores, será necessário um procedimento administrativo de recuperação de identidade. Não há desbloqueio público sem o segundo fator.</p>
+  <p className="small muted">Se optar pelo 2FA e perder todos os autenticadores, procure suporte para recuperar esse acesso. Seus estudos e registros serão preservados.</p>
   {message&&<p className="notice" role="status">{message}</p>}
  </section>;
 }
@@ -58,7 +58,7 @@ export function AdminMfaBoundary({children}:{children:ReactNode}){
  const ticket=usePrivateAction(()=>setAllowed(false));
  const sequence=useRef(0);
  const check=useCallback(()=>{const request=++sequence.current,valid=ticket();void cloudClient().auth.mfa.getAuthenticatorAssuranceLevel().then(({data,error})=>{
-  if(valid()&&request===sequence.current){setFailed(!!error);setAllowed(!error&&data?.currentLevel==='aal2');}
+  if(valid()&&request===sequence.current){setFailed(!!error);setAllowed(!error&&(data?.currentLevel==='aal2'||(data?.currentLevel==='aal1'&&data?.nextLevel==='aal1')));}
  }).catch(()=>{if(valid()&&request===sequence.current){setFailed(true);setAllowed(false);}});},[ticket]);
  useEffect(()=>{
   check();const timer=setInterval(check,30000);let queued:ReturnType<typeof setTimeout>|undefined;
@@ -66,5 +66,5 @@ export function AdminMfaBoundary({children}:{children:ReactNode}){
   return()=>{clearInterval(timer);clearTimeout(queued);subscription.data.subscription.unsubscribe();};
  },[check]);
  if(allowed)return <>{children}</>;
- return <section className="panel settings-panel"><h2>Confirme seu acesso administrativo</h2><p>{failed?'Não foi possível conferir sua sessão.':allowed===null?'Conferindo a proteção da sessão…':'Para abrir os controles administrativos, ative e confirme um aplicativo autenticador.'}</p><a className="btn secondary" href="#account">Configurar em Minha conta</a>{allowed===false&&<MfaChallenge onDone={check}/>}<button className="text-link" onClick={check}>Conferir novamente</button></section>;
+ return <section className="panel settings-panel"><h2>Confirme seu acesso administrativo</h2><p>{failed?'Não foi possível conferir sua sessão.':allowed===null?'Conferindo a proteção da sessão…':'Confirme o aplicativo autenticador que você ativou para esta conta. O cadastro é opcional; contas sem 2FA ativado acessam a central com a senha exclusiva.'}</p><a className="btn secondary" href="#account">Configurar em Minha conta</a>{allowed===false&&<MfaChallenge onDone={check}/>}<button className="text-link" onClick={check}>Conferir novamente</button></section>;
 }

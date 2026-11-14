@@ -26,6 +26,11 @@ export function productReleaseForAudience(release:ProductRelease,admin=false):Pr
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.4.1',title:'Acesso mais fluido',date:'2026-11-14',
+  summary:'Ajustes para tornar o acesso às áreas de gestão mais simples e confiável.',
+  changes:{fixed:['Correção de um bloqueio indevido de acesso.'],improved:['Orientações mais claras sobre os recursos de proteção opcionais.']}
+ },
+ {
   version:'2.4.0',title:'Mais proteção e controle',date:'2026-11-07',
   summary:'Uma nova etapa de cuidados com sua conta, seus registros e a continuidade dos estudos.',
   changes:{new:['Mais controle sobre as cópias guardadas neste aparelho.'],improved:['Componentes atualizados e medidas adicionais preparadas para reforçar a proteção da conta.','Melhorias para acompanhar a proteção da conta e a preservação dos registros.'],fixed:['Reforços de confiabilidade para preservar os registros em situações de erro.']}

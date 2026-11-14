@@ -36,3 +36,19 @@ test('reset requires matching distinct passwords and clears all secrets on failu
 test('administrative boundary fails closed when assurance lookup rejects',async()=>{
  const api={getAuthenticatorAssuranceLevel:async()=>{throw Error('offline');}};const f=fixture('account-mfa.tsx','AdminMfaBoundary',api,{children:'protected-content'});f.render();await flush();const tree=f.render();assert.doesNotMatch(text(tree),/protected-content/);assert.match(text(tree),/Não foi possível conferir/);f.close();
 });
+
+test('administrator without enabled MFA reaches the protected screen with an aal1 session',async()=>{
+ const api={getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:'aal1',nextLevel:'aal1'},error:null})};
+ const f=fixture('account-mfa.tsx','AdminMfaBoundary',api,{children:'exclusive-password-screen'});f.render();await flush();const tree=f.render();assert.match(text(tree),/exclusive-password-screen/);assert.doesNotMatch(text(tree),/ative e confirme|Código de verificação/);f.close();
+});
+test('an opted-in administrator still confirms MFA and an aal2 session can continue',async()=>{
+ for(const currentLevel of ['aal1','aal2']){
+  const api={getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel,nextLevel:'aal2'},error:null})};
+  const f=fixture('account-mfa.tsx','AdminMfaBoundary',api,{children:'exclusive-password-screen'});f.render();await flush();const tree=f.render();
+  if(currentLevel==='aal1'){assert.doesNotMatch(text(tree),/exclusive-password-screen/);assert.match(text(tree),/autenticador que você ativou/);}else assert.match(text(tree),/exclusive-password-screen/);f.close();
+ }
+});
+test('enrollment remains optional and opening its settings never enrolls a factor',async()=>{
+ let enrollments=0;const api={listFactors:async()=>({data:{all:[],totp:[]}}),enroll:async()=>{enrollments++;throw Error('must be explicit');}};
+ const f=fixture('account-mfa.tsx','AccountMfa',api,{api});f.render();await flush();assert.match(text(f.render()),/opcional/);assert.equal(enrollments,0);f.close();
+});

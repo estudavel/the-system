@@ -76,7 +76,7 @@ test('ordinary and anonymous release/about interfaces disclose no administrative
 test('current release notes use general security wording for administrators and the laboratory',()=>{
  const admin=updatesFixture(true),lab=updatesFixture(false);
  for(const html of [renderToStaticMarkup(createElement(admin.ProductAboutCard)),renderToStaticMarkup(createElement(admin.ProductUpdates)),renderToStaticMarkup(createElement(lab.ProductUpdates,{laboratory:true}))]){
-  assert.match(html,/Mais proteção e controle/);
+  assert.match(html,/Acesso mais fluido/);
   assert.doesNotMatch(html,/12 frentes|senha exclusiva|limite de tentativas|desbloqueio temporário|até dez minutos/);
  }
 });

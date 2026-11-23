@@ -4,7 +4,7 @@ import {RefugeBackdrop,FocusPresentationControl} from './refuge-environment';
 import {RefugeCaveLife} from './refuge-cave';
 import {useRefugeLighting} from './use-refuge-lighting';
 import {setFocusPresentation} from '@/lib/system/refuge';
-import {themeRecommendations as recommendations,openSessionSummary} from '@/lib/system/theme-agent';
+import {themeRecommendations as recommendations,recommendationForTime,openSessionSummary} from '@/lib/system/theme-agent';
 import {useVisibleMotion} from './use-visible-motion';
 import {useEffect,useState,useRef,useId} from 'react';
 import {Orbit,ArrowLeft,ArrowUpRight,Play,Pause,Timer,Brain,Check,LogOut,ShieldAlert,Radio,Radar,NotebookPen,Target,Trash2,ChevronDown,ScanLine} from 'lucide-react';
@@ -13,7 +13,7 @@ import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertD
 import {toast} from 'sonner';
 import {useSystem} from '@/lib/system/store';
 import {today,formatDate,subjectStats} from '@/lib/system/model';
-import {minimumStudyMinutes,studyTimeChoices,studyGoalMinutes} from '@/lib/system/study-time';
+import {minimumStudyMinutes,studyTimeChoices,studyGoalMinutes,type StudyTimeChoice} from '@/lib/system/study-time';
 import {elapsedMs,pauseFocus,resumeFocus,finishFocus,discardFocus,type Recommendation,type Rating} from '@/lib/system/engine';
 import {RankTag} from './rank-tag';
 import {AgentAdjustments,DeferredRecommendations} from './agent-adjustments';
@@ -21,27 +21,33 @@ import {SessionSummary,RecallChecklist,type SessionReceipt} from './session-summ
 import {PageHeading,CardTitle,Bar,Picker,Blank} from './common';
 export function CommandCard({start,navigate,compact=false}:{start:(r:Recommendation,mode?:'summary')=>void;navigate:(id:string)=>void;compact?:boolean}) {
  const {state}=useSystem();
- const next=recommendations(state)[0],active=state.activeFocus;
+ const [available,setAvailable]=useState<StudyTimeChoice|null>(null);
+ const next=(available===null?recommendations(state)[0]:recommendationForTime(state,available))??undefined,active=state.activeFocus;
+ const activeDungeon=state.activeDungeon;
  const {ref:motionRef,visible:motionVisible}=useVisibleMotion<HTMLDivElement>();
  const [entering,setEntering]=useState(false);
  const entryTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(entryTimer.current!==null)clearTimeout(entryTimer.current);},[]);
  const enter=()=>{
   if(entryTimer.current!==null)return;
-  if(state.preferences.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){start(next);return;}
+  if(activeDungeon){navigate('simulations');return;}
+  if(active){start(next!);return;}
+  if(!next)return;
+  if(state.preferences.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){start(next!);return;}
   setEntering(true);
-  entryTimer.current=setTimeout(()=>{entryTimer.current=null;setEntering(false);start(next);},220);
+  entryTimer.current=setTimeout(()=>{entryTimer.current=null;setEntering(false);start(next!);},220);
  };
  return <div ref={motionRef} data-motion-visible={motionVisible} className={compact?'command-embedded':'panel command-panel'}>
   <div className="command-label"><Radio size={15} aria-hidden="true"/><span className="eyebrow">COMANDO DO SISTEMA</span>{!compact&&<button className="text-link command-queue-link" onClick={()=>navigate('agent')}>Ver fila<ArrowUpRight size={15}/></button>}</div>
-  {next||active?<div className="command-target-row">
+  {!active&&!activeDungeon&&<fieldset className="study-time-selector"><legend>Quanto tempo você tem agora?</legend><div className="button-row">{studyTimeChoices.map(minutes=><button type="button" key={minutes} className={`btn ${available===minutes?'primary':'secondary'}`} aria-pressed={available===minutes} onClick={()=>setAvailable(minutes)}>{minutes} min</button>)}{available!==null&&<button type="button" className="text-link" onClick={()=>setAvailable(null)}>Seguir fila</button>}</div><p className="small muted">{available===null?'Escolha um tempo para receber uma ação concreta.':'Sugestão ajustada ao tempo escolhido. Você pode salvar antes ou continuar além da meta.'}</p></fieldset>}
+  {activeDungeon?<div className="command-target-copy"><h2>Dungeon em andamento</h2><p className="muted">Retome o simulado antes de abrir outra sessão.</p><button type="button" className="btn primary" onClick={()=>navigate('simulations')}>Retomar Dungeon</button></div>:next||active?<div className="command-target-row">
    <div className="command-target-copy">
-    <h2>{active?.title??next.title}</h2>
-    <div className="command-meta"><p className="command-subtitle">{active?.subtitle??next.subtitle}</p>{next&&!active&&<RankTag rank={next.rank}/>}</div>
-    <p className="command-objective"><strong>Objetivo:</strong> {active?.objective??next?.objective}</p>
-    {active?<p className="command-resume-note">Caçada em andamento · {Math.floor(active.accumulatedMs/60000)} min contabilizados</p>:<details className="command-details" key={next.id}><summary>Por que este tema?<ChevronDown size={14} aria-hidden="true"/></summary><p className="command-reason">{next.reason}</p><AgentAdjustments next={next} start={start}/></details>}
+    <h2>{active?.title??next?.title}</h2>
+    <div className="command-meta"><p className="command-subtitle">{active?.subtitle??next?.subtitle}</p>{next&&!active&&<RankTag rank={next.rank}/>}</div>
+    <p className="command-objective"><strong>Objetivo:</strong> {active?.objective??next?.objective??(next?.kind==='recall'?'Tente lembrar antes de consultar o material.':'Estude este conteúdo e registre o que conseguiu explicar.')}</p>{!active&&next?.goalMinutes&&<p className="small muted">Meta de {next.goalMinutes} min · progresso só depois de salvar</p>}
+    {active?<p className="command-resume-note">Caçada em andamento · {Math.floor(active.accumulatedMs/60000)} min contabilizados</p>:<details className="command-details" key={next!.id}><summary>Por que este tema?<ChevronDown size={14} aria-hidden="true"/></summary><p className="command-reason">{next?.reason}</p><AgentAdjustments next={next!} start={start}/></details>}
    </div>
-   <button type="button" className={`portal-entry ${entering?'is-entering':''}`} disabled={entering} aria-label={active?'Retomar caçada':`Preparar portal: ${next.title}`} onClick={enter}>
+   <button type="button" className={`portal-entry ${entering?'is-entering':''}`} disabled={entering} aria-label={active?'Retomar caçada':`Preparar portal: ${next?.title}`} onClick={enter}>
     <span className="portal-entry-art" aria-hidden="true"><span className="portal-entry-ring ring-outer"/><span className="portal-entry-ring ring-inner"/><span className="portal-entry-core"><Play size={22}/></span></span>
     <span className="portal-entry-label">{entering?'Preparando…':active?'Retomar':'Preparar'}</span>
    </button>

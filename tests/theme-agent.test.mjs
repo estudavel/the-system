@@ -65,3 +65,13 @@ test('first session receipt guides only the first saved study, never a discarded
  startFocus(s,item,at+11*60000);openSessionSummary(s,at+12*60000);assert.equal(saveSessionSummary(s).firstStudy,false);
  const {s:empty,item:other}=setup();discardFocus(empty);startFocus(empty,other,at);openSessionSummary(empty,at+60000);assert.equal(saveSessionSummary(empty).firstStudy,true);
 });
+
+test('time recommendation respects an explicit daily theme choice and keeps reviews pending',()=>{
+ const s=applyNotionCatalog(initialState()),queue=themeRecommendations(s),choice=queue.at(-1),other=queue[0];
+ const micro=s.microtopics.find(m=>m.courseId===other.courseId);
+ s.reviews.push({id:'urgent-choice-test',title:micro.title,kind:'recall',subjectId:null,microtopicId:micro.id,stage:0,due:today(),done:false,completedAt:null,answer:'Material'});
+ s.agentChoice={id:choice.id,date:today()};const before=structuredClone(s);
+ const recommendation=recommendationForTime(s,40);
+ assert.equal(recommendation.id,choice.id);assert.equal(recommendation.goalMinutes,40);assert.ok(recommendation.objective);assert.deepEqual(s,before);
+ s.agentChoice=null;assert.equal(recommendationForTime(s,25).kind,'recall');
+});

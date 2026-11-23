@@ -39,7 +39,8 @@ export function themeRecommendations(s:State,date=today(),includeDeferred=false)
 export function recommendationForTime(s:State,available:StudyTimeChoice,date=today()):Recommendation|null {
  const minutes=studyGoalMinutes(available);
  const queue=themeRecommendations(s,date);
- const urgent=queue.find(x=>x.kind==='recall');
+ const chosen=s.agentChoice?.date===date?queue.find(x=>x.id===s.agentChoice?.id):undefined;
+ const urgent=chosen?(chosen.kind==='recall'?chosen:undefined):queue.find(x=>x.kind==='recall');
  if(urgent){
   const ids=(urgent.reviewIds??(urgent.reviewId?[urgent.reviewId]:[])).slice(0,Math.max(1,Math.floor(minutes/5)));
   const titles=ids.map(id=>s.reviews.find(r=>r.id===id)?.title).filter(Boolean);
@@ -47,7 +48,7 @@ export function recommendationForTime(s:State,available:StudyTimeChoice,date=tod
  }
  const mission=daily(s,date);
  const questionsDue=!mission.claimed&&mission.items?.some(x=>x.kind==='questions'&&x.progress<x.target);
- const item=queue.find(x=>x.kind!=='cycle'||(!questionsDue&&studyGoalMinutes(s.cycleBlocks.find(b=>b.id===x.blockId)?.durationMinutes,60)<=minutes))??queue.find(x=>x.kind==='cycle');
+ const item=chosen??queue.find(x=>x.kind!=='cycle'||(!questionsDue&&studyGoalMinutes(s.cycleBlocks.find(b=>b.id===x.blockId)?.durationMinutes,60)<=minutes))??queue.find(x=>x.kind==='cycle');
  if(!item)return null;
  const courseId=item.courseId??s.microtopics.find(m=>m.id===item.microtopicId)?.courseId;
  const micro=s.microtopics.find(m=>m.id===item.microtopicId)??s.microtopics.find(m=>m.courseId===courseId&&!m.done);

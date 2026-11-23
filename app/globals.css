@@ -2390,3 +2390,23 @@ body:has(.refuge-focus) [data-slot="alert-dialog-overlay"]{background:#101418b3;
 .security-toolbar,.security-heading,.security-control-heading,.security-expiry{display:flex;align-items:center;gap:.75rem}.security-toolbar{justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap}.security-lock{max-width:36rem;margin:1rem auto}.security-lock>svg,.security-heading>svg{color:var(--primary);flex:none}.security-lock .form-stack{margin-top:1rem}.security-lock input{min-width:0;width:100%}.security-expiry{margin-top:1rem}.security-summary{margin-bottom:1rem}.security-heading h2{margin:0}.security-heading p{margin:.3rem 0}.security-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.security-metrics>div{display:flex;flex-direction:column;gap:.35rem}.security-metrics strong{font-size:1.6rem;color:var(--primary)}.security-metrics span{font-size:.82rem;color:var(--muted-foreground)}.security-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.security-filters .is-selected{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent)}.security-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.security-control-grid .settings-panel{margin:0;min-width:0}.security-control-heading{align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.security-control h2{font-size:1.05rem;margin:0}.security-state{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;border:1px solid var(--border);border-radius:999px;padding:.3rem .55rem;white-space:normal}.security-state.state-reviewed{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 45%,transparent)}.security-control p{overflow-wrap:anywhere}.security-lock button{max-width:100%;white-space:normal}.security-lock input:focus-visible,.security-filters button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}@media(max-width:640px){.security-control-grid{grid-template-columns:1fr}.security-metrics{gap:.6rem}.security-metrics strong{font-size:1.3rem}.security-metrics span{font-size:.74rem}.security-heading{align-items:flex-start}.security-toolbar .btn{white-space:normal}}html[data-contrast="true"] .security-state{border-color:currentColor}
 
 .account-device-copies{grid-column:1/-1}.mfa-qr{max-width:100%;height:auto;background:white;padding:8px;border-radius:8px}.mfa-secret{overflow-wrap:anywhere;font-family:ui-monospace,monospace}.account-mfa select{max-width:100%}
+
+/* Study flow, command hierarchy and weekly capacity — 2.5 */
+.study-time-selector{border:0;padding:0;margin:1rem 0;min-width:0}
+.study-time-selector legend{font-size:.875rem;font-weight:600;margin-bottom:.6rem}
+.study-time-selector .button-row{flex-wrap:wrap;gap:.5rem}
+.study-time-selector .btn{min-height:44px;min-width:64px}
+.study-time-selector p{margin:.6rem 0 0;line-height:1.6}
+.hub-next-links{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1.25rem 1rem}
+.hub-next-links .btn{flex:1;white-space:normal;min-height:44px}
+.hub-overview{border-top:1px solid var(--border)}
+.hub-overview>summary{padding:1rem 1.25rem;cursor:pointer;font-size:.875rem;color:var(--muted-foreground)}
+.hub-overview>summary:focus-visible,.forecast-method>summary:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.hub-overview .hub-stat-grid{border-top:0}
+.week-forecast-day.is-over-capacity{border-style:dashed}
+.forecast-warning{font-size:.875rem;color:var(--foreground);font-weight:600}
+.planning-links{flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.forecast-method{margin-top:1rem}
+.forecast-method summary{cursor:pointer;font-size:.875rem}
+.week-forecast-day{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.hub-next-links{padding-inline:1rem}.study-time-selector .button-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study-time-selector .text-link{grid-column:1/-1}.planning-links{align-items:stretch;flex-direction:column}}

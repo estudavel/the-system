@@ -2,7 +2,7 @@ import {createClient} from 'npm:@supabase/supabase-js@2.116.0';
 import {createSecurityHandler} from './handler.js';
 const url=Deno.env.get('SUPABASE_URL'),key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 const admin=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
-Deno.serve(createSecurityHandler({admin,reauthenticate:async(user,password)=>{
+Deno.serve(createSecurityHandler({admin,budgetSecret:key,reauthenticate:async(user,password)=>{
  const isolated=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
   const {data,error}=await isolated.auth.signInWithPassword({email:user.email,password});

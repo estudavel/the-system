@@ -1,8 +1,9 @@
+import {enforceBudget,trafficAddress,budgetResponse} from '../_shared/abuse.js';
 import {digest,equalHash,passwordAllowed,passwordHash,randomHex} from './crypto.js';
 import {auditDate,controls} from './controls.js';
 import {adminMfaError} from '../_shared/admin-mfa.js';
 const origins=new Set(['https://thesystem.estudavel.chatgpt.site','https://www.estudavel.app']);
-export function createSecurityHandler({admin,reauthenticate,now=()=>Date.now()}){
+export function createSecurityHandler({admin,reauthenticate,now=()=>Date.now(),budgetSecret}){
  return async request=>{
   const origin=request.headers.get('origin')??'';
   const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff',...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info, x-admin-session','Access-Control-Allow-Methods':'POST, OPTIONS'}:{})};
@@ -10,11 +11,14 @@ export function createSecurityHandler({admin,reauthenticate,now=()=>Date.now()})
   if(request.method==='OPTIONS')return new Response(null,{status:origins.has(origin)?204:403,headers});
   if(request.method!=='POST'||!origins.has(origin))return reply({error:'Origem não autorizada.'},403);
   try{
+   if(!budgetSecret)return reply({error:'Serviço temporariamente indisponível.'},503);
+   const ingress=await enforceBudget(admin,'security-ip',trafficAddress(request),budgetSecret);if(ingress)return budgetResponse(ingress,headers);
    const token=(request.headers.get('authorization')??'').replace(/^Bearer /i,'');
    if(!token||token.length>8192)return reply({error:'Entre na sua conta administrativa.'},401);
    const {data,error}=await admin.auth.getUser(token);
    if(error||!data?.user)return reply({error:'Entre novamente na sua conta.'},401);
    const user=data.user;
+   const budget=await enforceBudget(admin,'security-user',user.id,budgetSecret);if(budget)return budgetResponse(budget,headers);
    const {data:member,error:memberError}=await admin.from('app_members').select('role,active,invitation_expires_at').eq('user_id',user.id).single();
    if(memberError||!member?.active||member.role!=='admin'||(member.invitation_expires_at&&Date.parse(member.invitation_expires_at)<=now()))return reply({error:'Acesso exclusivo da administração.'},403);
    // Decode session_id only after the Auth server has validated the JWT.

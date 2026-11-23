@@ -1,5 +1,6 @@
 'use client';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
+import {syncRetryDelay} from '@/lib/cloud/sync-backoff';
 import {cloudClient} from '@/lib/cloud/client';
 import {createSnapshotCache,readRemoteChange} from '@/lib/cloud/sync-cache';
 import {type State,validateBackup} from '@/lib/system/model';
@@ -26,10 +27,10 @@ export function CloudSync({userId,email,admin,initial,children}:CloudAccountProp
  const [exitOpen,setExitOpen]=useState(false),[exiting,setExiting]=useState(false),[exitError,setExitError]=useState(''),[exportRequested,setExportRequested]=useState(false),[exportConfirmed,setExportConfirmed]=useState(false);
  useEffect(()=>{
   if(!ready)return;
-  let mounted=true;
+  let mounted=true,nextAttempt=0,failures=0;
   const report=(s:string)=>{if(mounted)setStatus(s);};
   async function sync(){
-   if(busy.current||blocked.current||storageError||leaving.current)return;
+   if(busy.current||blocked.current||storageError||leaving.current||Date.now()<nextAttempt)return;
    busy.current=true;
    try{
     const {snapshot,serialized}=snapshotFor(live.current);
@@ -45,7 +46,8 @@ export function CloudSync({userId,email,admin,initial,children}:CloudAccountProp
      const {data,error}=await cloudClient().rpc('save_study_state',{p_payload:p.state,p_expected_revision:p.revision,p_mutation_id:p.id});
      // A late response must not erase the recovery queue after leaving the account.
      if(!mounted||leaving.current)return;
-     if(error){if(error.code==='40001'){blocked.current=true;if(mounted)setConflict(true);report('Conflito · cópia local preservada');return;}throw error;}
+     if(error){failures++;nextAttempt=Date.now()+syncRetryDelay(error,failures);if(error.message?.includes('STUDY_RATE_LIMIT')){report('Aguardando para sincronizar · cópia local preservada');return;}if(error.code==='40001'){blocked.current=true;if(mounted)setConflict(true);report('Conflito · cópia local preservada');return;}throw error;}
+     failures=0;nextAttempt=0;
      rev.current=data[0].revision;baseline.current=JSON.stringify(p.state);pending.current=undefined;
      // Save edits made while the request was in flight before clearing the queue.
      const {snapshot:latest,serialized:latestSerialized}=snapshotFor(live.current);
@@ -59,7 +61,7 @@ export function CloudSync({userId,email,admin,initial,children}:CloudAccountProp
       const remote=validateBackup(data.payload);rev.current=data.revision;baseline.current=snapshotFor(remote).serialized;replace(remote);report('Atualizado da conta');
      }
     }
-   }catch{report('Pendente · tentando novamente');}finally{busy.current=false;}
+   }catch{if(Date.now()>=nextAttempt){failures++;nextAttempt=Date.now()+syncRetryDelay({},failures);}report('Pendente · tentando novamente');}finally{busy.current=false;}
   }
   runSync.current=()=>void sync();
   // Edits are debounced below. This lightweight timer only retries failed

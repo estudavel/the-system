@@ -26,6 +26,12 @@ export function productReleaseForAudience(release:ProductRelease,admin=false):Pr
 /** Historical numbers are retrospective; dates are verified project records, not GitHub release dates. */
 export const productReleases = [
  {
+  version:'2.5.1',title:'Mais proteção e estabilidade',date:'2026-11-23',
+  summary:'Medidas adicionais de segurança para manter o Sistema mais protegido e estável.',
+  changes:{improved:['Proteção reforçada contra uso excessivo e solicitações automatizadas.','Sincronização mais cuidadosa em períodos de indisponibilidade, preservando a cópia local dos estudos.']}
+ },
+
+ {
   version:'2.5.0',title:'Um próximo passo mais claro',date:'2026-11-23',
   summary:'Estudos, painel e planejamento mais conectados para organizar o próximo passo da sua rotina.',
   changes:{new:['Escolha de tempo no Comando do Sistema e no painel, com sugestão de atividade e objetivo concreto.','Calendário compara a carga prevista com a disponibilidade das metas semanais.'],improved:['Totais históricos do painel reunidos em uma visão recolhível, com acesso direto às revisões e ao planejamento.','Atalhos entre calendário, metas e ciclo, com explicação das estimativas.'],fixed:['A sugestão por tempo respeita o tema escolhido para hoje.','Revisões do calendário respeitam o objetivo atual e conteúdos arquivados.']}
@@ -114,3 +120,4 @@ export const productVersion:ProductVersion = currentProductRelease.version;
 export const productVersionLabel = formatProductVersion(productVersion);
 // Production keeps a stable title; the numbered title belongs to the Sites laboratory.
 export const productTitle = 'The System';
+

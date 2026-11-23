@@ -4,12 +4,13 @@ import {readFile} from 'node:fs/promises';
 import {invitationActions} from '../supabase/functions/account-admin/invitations.js';
 import {adminMfaError,boundedJson} from '../supabase/functions/_shared/admin-mfa.js';
 import {PGlite} from '@electric-sql/pglite';
+import {enforceBudget,trafficAddress,budgetResponse} from '../supabase/functions/_shared/abuse.js';
 const sql=await readFile(new URL('../supabase/schema/access-requests.sql',import.meta.url),'utf8');
 const code=(await readFile(new URL('../supabase/functions/account-admin/index.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
-function handler(client){let fn;new Function('Deno','createClient','invitationActions','adminMfaError','boundedJson',code)({env:{get:()=> 'synthetic-service-key'},serve:f=>fn=f},()=>client,invitationActions,adminMfaError,boundedJson);return fn;}
+function handler(client){let fn;new Function('Deno','createClient','invitationActions','adminMfaError','boundedJson','enforceBudget','trafficAddress','budgetResponse',code)({env:{get:()=> 'synthetic-service-key'},serve:f=>fn=f},()=>client,invitationActions,adminMfaError,boundedJson,enforceBudget,trafficAddress,budgetResponse);return fn;}
 const request=body=>new Request('https://example.test',{method:'POST',headers:{Origin:'https://estudavel.app','Content-Type':'application/json'},body:JSON.stringify(body)});
 test('anonymous requests cannot read the queue or approve users; validation precedes storage',async()=>{
- let submissions=0;const run=handler({auth:{getUser:async()=>({data:{user:null},error:true})},rpc:async(name)=>{if(name==='reserve_access_request')return {data:true,error:null};submissions++;return {error:null};}});
+ let submissions=0;const run=handler({auth:{getUser:async()=>({data:{user:null},error:true})},rpc:async(name)=>{if(name==='reserve_abuse_budget')return {data:0,error:null};submissions++;return {error:null};}});
  assert.equal((await run(request({action:'request-access',name:'Ana',email:'ana@example.test'}))).status,200);
  assert.equal(submissions,1);
  assert.equal((await run(request({action:'request-access',name:'',email:'invalid'}))).status,400);
@@ -17,7 +18,7 @@ test('anonymous requests cannot read the queue or approve users; validation prec
  for(const action of ['requests','approve-request','decline-request','invite'])assert.equal((await run(request({action}))).status,401);
 });
 test('an authenticated member cannot review access requests',async()=>{
- const run=handler({auth:{getUser:async()=>({data:{user:{id:'member'}},error:null})},from:()=>({select:()=>({eq:()=>({single:async()=>({data:{role:'member',active:true},error:null})})})})});
+ const run=handler({rpc:async()=>({data:0}),auth:{getUser:async()=>({data:{user:{id:'member'}},error:null})},from:()=>({select:()=>({eq:()=>({single:async()=>({data:{role:'member',active:true},error:null})})})})});
  for(const action of ['requests','approve-request','decline-request'])assert.equal((await run(request({action}))).status,403);
 });
 test('request queue deduplicates email without granting membership or anonymous table access',async()=>{

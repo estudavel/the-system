@@ -1,3 +1,4 @@
+import {enforceBudget,trafficAddress,budgetResponse} from '../_shared/abuse.js';
 import { createClient } from 'npm:@supabase/supabase-js@2.116.0';
 import {invitationActions} from './invitations.js';
 import {appendAccessEvent} from './audit.js';
@@ -15,18 +16,14 @@ Deno.serve(async req=>{
  const audit=async(admin,actor,body,outcome,result)=>{try{await appendAccessEvent(admin,actor,body,outcome,result);return true;}catch{console.error('Administrative history unavailable');return false;}};
  try{
   const admin=createClient(Deno.env.get('SUPABASE_URL'),Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
+  const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const ingress=await enforceBudget(admin,'account-ip',trafficAddress(req),secret);if(ingress)return budgetResponse(ingress,headers);
   const body=await boundedJson(req);
   if(body.action==='request-access'){
    const name=String(body.name||'').trim(),email=String(body.email||'').trim().toLowerCase();
    if(body.website)return reply({ok:true});
    if(!name||name.length>80||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply({error:'Informe seu nome e um e-mail válido.'},400);
-   // Gateway-provided address is used only for throttling, never authorization.
-   const address=(req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()||'unknown').slice(0,200);
-   const signingKey=await crypto.subtle.importKey('raw',new TextEncoder().encode(Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')), {name:'HMAC',hash:'SHA-256'},false,['sign']);
-   const signed=await crypto.subtle.sign('HMAC',signingKey,new TextEncoder().encode('access-request:'+address));
-   const fingerprint=Array.from(new Uint8Array(signed),b=>b.toString(16).padStart(2,'0')).join('');
-   const limit=await admin.rpc('reserve_access_request',{p_fingerprint:fingerprint});
-   if(limit.error||limit.data!==true)return reply({error:'Não foi possível registrar agora. Aguarde alguns minutos.'},429);
+   for(const [scope,identity] of [['access-global','all'],['access-ip',trafficAddress(req)],['access-email',email]]){const budget=await enforceBudget(admin,scope,identity,secret);if(budget)return budgetResponse(budget,headers);}
    const {error}=await admin.rpc('submit_access_request',{p_name:name,p_email:email});
    return error?reply({error:'Não foi possível registrar agora. Tente novamente em alguns minutos.'},429):reply({ok:true});
   }
@@ -35,6 +32,7 @@ Deno.serve(async req=>{
   if(authError||!user)return reply({error:'Entre novamente na sua conta.'},401);
   const {data:actor,error:memberError}=await admin.from('app_members').select('role,active,invitation_expires_at').eq('user_id',user.id).single();
   if(memberError||!actor?.active||(actor.invitation_expires_at&&Date.parse(actor.invitation_expires_at)<=Date.now()))return reply({error:'Acesso não autorizado.'},403);
+  const actorBudget=await enforceBudget(admin,'account-user',user.id,secret);if(actorBudget)return budgetResponse(actorBudget,headers);
   if(body.action==='password-configured'){
    const {error:acceptError}=await admin.rpc('manage_invitation',{p_actor:user.id,p_action:'accept',p_data:{}});
    if(acceptError)return reply({error:acceptError.message},400);

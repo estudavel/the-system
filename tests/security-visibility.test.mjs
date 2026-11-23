@@ -76,7 +76,7 @@ test('ordinary and anonymous release/about interfaces disclose no administrative
 test('current release notes use general security wording for administrators and the laboratory',()=>{
  const admin=updatesFixture(true),lab=updatesFixture(false);
  for(const html of [renderToStaticMarkup(createElement(admin.ProductAboutCard)),renderToStaticMarkup(createElement(admin.ProductUpdates)),renderToStaticMarkup(createElement(lab.ProductUpdates,{laboratory:true}))]){
-  assert.match(html,/Acesso mais fluido/);
+  assert.match(html,/Mais proteção e estabilidade/);
   assert.doesNotMatch(html,/12 frentes|senha exclusiva|limite de tentativas|desbloqueio temporário|até dez minutos/);
  }
 });
@@ -85,3 +85,4 @@ test('public projection preserves versions/history and cannot mutate the adminis
  for(const release of releases.productReleases){const safe=releases.productReleaseForAudience(release);assert.equal(safe.version,release.version);assert.equal(safe.date,release.date);assert.equal('publicNotes' in safe,false);}
  assert.equal(JSON.stringify(releases.productReleases),before);
 });
+

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialState} from '../lib/system/model.ts';
+import {syncRetryDelay} from '../lib/cloud/sync-backoff.ts';
 import {createSnapshotCache,readRemoteChange} from '../lib/cloud/sync-cache.ts';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -34,7 +35,8 @@ test('unchanged remote revision never downloads the payload; changed reads use t
 // timers and transport. No credentials or production study records are used.
 function harness(){
  const slots=[],effects=[],timeouts=new Map(),intervals=new Map(),listeners=new Map(),storage=new Map();
- let cursor=0,timerId=0,output,dirty=false;
+ let cursor=0,timerId=0,output,dirty=false,clock=Date.now();
+ class Clock extends Date {static now(){return clock;}}
  const state=initialState(),system={state,ready:true,storageError:'',storageKey:'the-system:account:a',pauseForExit(){system.state=pausedExitState(system.state);render();return system.state;},replace(next){system.state=next;render();}};
  const sent=[],signOuts=[],downloads=[];let storageFailure=false,downloadFailure=false,signOut=async()=>({error:null});let send=async()=>({data:[{revision:1}],error:null});let read=async()=>null;
  const hooks={createContext:()=>({Provider:'Provider'}),useContext:()=>null,
@@ -48,13 +50,13 @@ function harness(){
  const client={rpc:async(_name,args)=>{sent.push(args);return send(args);},auth:{signOut:async(options)=>{signOuts.push(options);return signOut();}}};
  const exports={};
  const source=ts.transpileModule(readFileSync(new URL('../components/system/cloud-sync.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
- vm.runInNewContext(source,{exports,require(id){if(id==='react')return hooks;if(id==='react/jsx-runtime')return {jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})};if(id.endsWith('/client'))return {cloudClient:()=>client};if(id.endsWith('/exit-recovery'))return {pausedExitState,preserveAccountExit,exitContentSignature};if(id.startsWith('@/components/ui/'))return new Proxy({},{get:(_,name)=>String(name)});if(id.endsWith('/sync-cache'))return {createSnapshotCache,readRemoteChange:(...a)=>read(...a)};if(id.endsWith('/model'))return {validateBackup:v=>v};if(id.endsWith('/store'))return {useSystem:()=>system,downloadBackup:s=>{if(downloadFailure)throw Error('synthetic download failure');downloads.push(s);}};throw Error(id);},crypto,Date,JSON,document,navigator,window:{...events,location:{hash:'',reload(){}}},localStorage:{setItem:(k,v)=>{if(storageFailure)throw Error('synthetic quota');storage.set(k,v);},removeItem:k=>storage.delete(k)},setTimeout(fn){timeouts.set(++timerId,fn);return timerId;},clearTimeout:id=>timeouts.delete(id),setInterval(fn){intervals.set(++timerId,fn);return timerId;},clearInterval:id=>intervals.delete(id)});
+ vm.runInNewContext(source,{exports,require(id){if(id==='react')return hooks;if(id==='react/jsx-runtime')return {jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})};if(id.endsWith('/client'))return {cloudClient:()=>client};if(id.endsWith('/exit-recovery'))return {pausedExitState,preserveAccountExit,exitContentSignature};if(id.startsWith('@/components/ui/'))return new Proxy({},{get:(_,name)=>String(name)});if(id.endsWith('/sync-backoff'))return {syncRetryDelay};if(id.endsWith('/sync-cache'))return {createSnapshotCache,readRemoteChange:(...a)=>read(...a)};if(id.endsWith('/model'))return {validateBackup:v=>v};if(id.endsWith('/store'))return {useSystem:()=>system,downloadBackup:s=>{if(downloadFailure)throw Error('synthetic download failure');downloads.push(s);}};throw Error(id);},crypto,Date:Clock,JSON,document,navigator,window:{...events,location:{hash:'',reload(){}}},localStorage:{setItem:(k,v)=>{if(storageFailure)throw Error('synthetic quota');storage.set(k,v);},removeItem:k=>storage.delete(k)},setTimeout(fn){timeouts.set(++timerId,fn);return timerId;},clearTimeout:id=>timeouts.delete(id),setInterval(fn){intervals.set(++timerId,fn);return timerId;},clearInterval:id=>intervals.delete(id)});
  const props={userId:'a',email:'a@example.test',admin:false,initial:{state,revision:0},children:null};
  function render(){cursor=0;dirty=false;output=exports.CloudSync(props);while(effects.length)effects.shift()();}
  async function settle(){for(let i=0;i<12;i++){await Promise.resolve();if(dirty)render();}}
  async function tick(){for(const [id,fn] of [...timeouts]){timeouts.delete(id);fn();}await settle();}
  render();
- return {system,sent,signOuts,downloads,storage,document,navigator,tree:()=>output,signOut:()=>output.props.value.signOut(),failStorage:value=>storageFailure=value,failDownload:value=>downloadFailure=value,setSignOut:fn=>signOut=fn,edit(name){system.state={...system.state,profile:{...system.state.profile,name}};render();},setSend:fn=>send=fn,setRead:fn=>read=fn,tick,settle,async event(name){listeners.get(name)?.();await settle();},status:()=>output.props.value.status};
+ return {advance:ms=>clock+=ms,system,sent,signOuts,downloads,storage,document,navigator,tree:()=>output,signOut:()=>output.props.value.signOut(),failStorage:value=>storageFailure=value,failDownload:value=>downloadFailure=value,setSignOut:fn=>signOut=fn,edit(name){system.state={...system.state,profile:{...system.state.profile,name}};render();},setSend:fn=>send=fn,setRead:fn=>read=fn,tick,settle,async event(name){listeners.get(name)?.();await settle();},status:()=>output.props.value.status};
 }
 
 test('offline edit survives hidden tab; retry keeps mutation id and queues edits made during the request',async()=>{
@@ -119,4 +121,13 @@ test('a settled account leaves this session without signing out other devices',a
 test('opening the exit flow pauses the device clock and preserves its notes without recording study',async()=>{
  const h=harness();h.system.state={...h.system.state,activeFocus:{id:'synthetic-focus',startedAt:Date.now()-1500,accumulatedMs:0,lastSeenAt:Date.now(),notes:'Synthetic notes'}};h.edit('Focus in progress');h.signOut();await h.settle();
  assert.equal(h.system.state.activeFocus.startedAt,null);assert.equal(h.system.state.activeFocus.notes,'Synthetic notes');assert.equal(h.system.state.sessions.length,0);assert.equal(h.signOuts.length,0);
+});
+
+test('rate limiting keeps the exact pending mutation, waits despite edits/online events, then saves newer edits',async()=>{
+ const h=harness();h.setSend(async()=>({data:null,error:{code:'P0001',message:'STUDY_RATE_LIMIT',details:'60'}}));h.edit('First pending');await h.tick();
+ const pending=JSON.parse(h.storage.get('the-system:pending:a'));assert.match(h.status(),/cópia local preservada/);
+ h.edit('Latest edit');await h.tick();await h.event('online');assert.equal(h.sent.length,1);assert.equal(JSON.parse(h.storage.get('the-system:pending:a')).id,pending.id);
+ h.advance(62001);h.setSend(async()=>({data:[{revision:1}],error:null}));await h.event('online');assert.equal(h.sent[1].p_mutation_id,pending.id);
+ const next=JSON.parse(h.storage.get('the-system:pending:a'));assert.equal(next.state.profile.name,'Latest edit');assert.equal(next.revision,1);
+ h.setSend(async()=>({data:[{revision:2}],error:null}));await h.event('online');assert.equal(h.storage.has('the-system:pending:a'),false);assert.equal(h.status(),'Salvo na conta');
 });
